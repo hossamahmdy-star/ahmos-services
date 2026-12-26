@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أحمس — 20 أداة قابلة للتجربة</title>
+<meta name="description" content="20 أداة عملية من أحمس: سلامة، إعلانات، منيو، كتالوج، تدريب، ردود عملاء، عروض سعر وتسليم.">
+<style>
+:root{--bg:#07131f;--card:#10283d;--card2:#0b1d2e;--line:#28506f;--text:#f5f8fb;--muted:#b8c7d4;--gold:#ffd166;--green:#25d366;--red:#ff7b7b;--blue:#63b3ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,Tahoma,Arial,sans-serif;background:linear-gradient(180deg,#07131f,#0a1c2c);color:var(--text);margin:0;line-height:1.7}
+.wrap{max-width:1120px;margin:auto;padding:22px 16px 60px}header{padding:34px 0 18px}.eyebrow{color:var(--gold);font-weight:800}h1{font-size:clamp(34px,7vw,64px);line-height:1.15;margin:8px 0}h2{font-size:clamp(24px,4vw,36px);margin:4px 0 8px}h3{margin:18px 0 6px}.lead{font-size:19px;color:var(--muted);max-width:850px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.nav a{color:#fff;text-decoration:none;background:#12334d;border:1px solid var(--line);padding:8px 12px;border-radius:999px}.nav a:hover{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.tool{background:rgba(16,40,61,.96);border:1px solid var(--line);border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.tag{display:inline-block;background:#3a2d08;color:var(--gold);border:1px solid #7a5b12;padding:3px 10px;border-radius:999px;font-weight:800;font-size:14px}.muted{color:var(--muted)}.limit{background:#2a1d08;border:1px solid #7a5b12;border-radius:14px;padding:12px 14px;margin:14px 0}.ok{background:#0d2b1b;border-color:#1f7a45}.danger{background:#331416;border-color:#8c3038}
+label{display:block;font-weight:700;margin:12px 0 5px}input,select,textarea{width:100%;background:#071827;color:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}textarea{min-height:96px;resize:vertical}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+button,.btn{display:inline-block;border:0;cursor:pointer;background:var(--gold);color:#231a00;font-weight:900;padding:12px 18px;border-radius:999px;text-decoration:none;margin:10px 4px 4px 0;font:inherit}button.secondary{background:#173b58;color:#fff;border:1px solid var(--line)}button.green,.btn.green{background:var(--green);color:#052b16}button:disabled{opacity:.55;cursor:not-allowed}
+.out{white-space:pre-wrap;background:#04101c;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:14px;min-height:70px;overflow-wrap:anywhere}.ltr{direction:ltr;text-align:left}.small{font-size:14px}.price{color:var(--gold);font-size:28px;font-weight:900}
+img.preview{max-width:100%;max-height:420px;border-radius:16px;border:1px solid var(--line);display:none;margin-top:12px}.menu-item,.catalog-item{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px}.menu-item button{width:100%}
+#qrBox{background:#fff;color:#111;border-radius:18px;padding:16px;text-align:center;max-width:330px;margin:16px auto}#qrBox img{width:260px;height:260px;image-rendering:pixelated}.check{display:flex;gap:9px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.check input{width:auto;margin-top:7px}
+.timer{font-size:52px;font-weight:900;color:var(--gold);text-align:center}.cert{background:#fff8e6;color:#251b00;border:8px double #b8860b;border-radius:18px;padding:28px;text-align:center;margin-top:16px;display:none}
+footer{color:var(--muted);text-align:center;padding:30px 0}.toast{position:fixed;bottom:18px;right:18px;background:#0d2b1b;color:#fff;border:1px solid #25d366;padding:12px 16px;border-radius:14px;display:none;z-index:9}
+@media print{body{background:#fff;color:#111}.nav,button,.btn,header,.limit{display:none!important}.tool{box-shadow:none;border:0}.out{background:#fff;color:#111}}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+<div class="eyebrow">أحمس ١ — جرّب قبل ما تشتري</div>
+<h1>20 أداة خارج الصندوق</h1>
+<p class="lead">سلامة وإعلانات ومنيو وكتالوج وتدريب وردود عملاء وعروض سعر وتسليم، كلها في صفحة واحدة. الأدوات بتشتغل في متصفحك، وبياناتك ما بتتبعتش لخادم من الصفحة دي.</p>
+<a class="btn" href="samples.html">مكتبة العينات</a>
+<a class="btn green" href="https://wa.me/201277793709">كلمنا واتساب 01277793709</a>
+<nav class="nav" aria-label="الأدوات">
+<a href="#voice-report">1 تقرير بصوتك</a><a href="#one-photo-ad">2 إعلان من صورة</a><a href="#talking-menu">3 منيو بيكلم</a><a href="#shift-assistant">4 مساعد وردية</a>
+<a href="#hazard-photo">5 كشف خطر بالصورة</a><a href="#catalog">6 كتالوج واتساب</a><a href="#training">7 تدريب 60 ثانية</a><a href="#replies">8 ردود تعليقات</a>
+<a href="#quote">9 عرض سعر دقيقة</a><a href="#client-card">10 بطاقة عميل وتسليم</a><a href="#product-post">11 منشور من صورة</a><a href="#hook-test">12 اختبار هوك</a><a href="#invoice">13 فاتورة وعربون</a><a href="#followup">14 متابعة عميل</a><a href="#credit">15 حاسبة كريديت</a><a href="#hook-bank">16 بنك هوكات</a><a href="#prompt-gate">17 فحص برومبت</a><a href="#safety-rates">18 LTIFR وTRIR</a><a href="#weekly-plan">19 منظم نشر أسبوعي</a><a href="#terms">20 مصطلحات سلامة</a>
+</nav>
+<div class="limit ok"><b>حدود عامة بصراحة:</b> دي أدوات قوالب محلية للتجربة والبيع، مش ذكاء حر ولا بديل لمراجعة الإنسان. أي سعر أو معلومة سلامة أو بيانات عميل لازم تتأكد قبل الإرسال أو النشر.</div>
+</header>
+
+<section class="tool" id="voice-report">
+<span class="tag">1 — سلامة</span><h2>تقرير سلامة بصوتك</h2>
+<p class="muted">سجّل أو ارفع صوت عربي، واكتب أو راجع النص المسموع، والأداة تحوله محليًا لقالب تقرير إنجليزي.</p>
+<div class="row"><div><label>تسجيل مباشر</label><button id="recBtn" type="button">ابدأ التسجيل</button><button id="stopRecBtn" class="secondary" type="button" disabled>وقف</button></div>
+<div><label for="voiceFile">أو ارفع ملف صوت</label><input id="voiceFile" type="file" accept="audio/*"></div></div>
+<audio id="voiceAudio" controls style="width:100%;margin-top:12px;display:none"></audio>
+<label for="voiceText">النص العربي المسموع — راجعه وعدّله</label>
+<textarea id="voiceText" placeholder="مثال: في الوردية المسائية عند مكبس ٧ عامل شغال من غير مهمات وقاية، وقفته وعملت توعية وخليته يلبسها"></textarea>
+<div class="row"><div><label for="voiceLike">الاحتمالية 1–5</label><input id="voiceLike" type="number" min="1" max="5" value="2"></div>
+<div><label for="voiceSev">الشدة 1–5</label><input id="voiceSev" type="number" min="1" max="5" value="3"></div>
+<div><label for="voiceDue">تاريخ المتابعة</label><input id="voiceDue" type="date"></div></div>
+<button type="button" onclick="runVoice()">حوّل لتقرير إنجليزي</button>
+<button class="secondary" type="button" onclick="fillVoiceSample()">مثال جاهز</button>
+<button class="secondary" type="button" onclick="copyOut('voiceOut')">نسخ التقرير</button>
+<button class="secondary" type="button" onclick="downloadOut('voiceOut','HSE_voice_report.txt')">تنزيل</button>
+<div id="voiceOut" class="out ltr">Your English report will appear here.</div>
+<div class="limit"><b>الحدود:</b> التعرف على الكلام يعتمد على المتصفح والميكروفون واللهجة، وقد يرسل الصوت لخدمة المتصفح حسب إعداداته. الملف المرفوع يُشغّل محليًا ولا يُفرّغ تلقائيًا في هذه الصفحة؛ اكتب النص أو الصقه. التحويل للقالب نفسه محلي، ولازم تراجع الأسماء والأرقام.</div>
+</section>
+
+<section class="tool" id="one-photo-ad">
+<span class="tag">2 — إعلانات</span><h2>إعلان من صورة واحدة</h2>
+<p class="muted">ارفع صورة المنتج واملأ البيانات، وخد باقة 8 ثواني: هوك، خطة لقطات، برومبت، صوت، كابشن وأول تعليق.</p>
+<label for="adImage">صورة المنتج</label><input id="adImage" type="file" accept="image/*"><img id="adPreview" class="preview" alt="معاينة صورة المنتج">
+<div class="row"><div><label for="adBrand">البراند</label><input id="adBrand" value="Villa Bella Rosa"></div>
+<div><label for="adProduct">المنتج</label><input id="adProduct" value="صينية مشكل عائلية"></div>
+<div><label for="adBenefit">أقوى ميزة</label><input id="adBenefit" value="لمة العيلة على أصولها"></div></div>
+<div class="row"><div><label for="adAudience">الجمهور</label><input id="adAudience" value="العائلات في بنها"></div>
+<div><label for="adOffer">العرض أو السعر إن وجد</label><input id="adOffer" placeholder="اتركه فارغًا لو غير مؤكد"></div>
+<div><label for="adCta">الدعوة لاتخاذ إجراء</label><input id="adCta" value="احجز دلوقتي على واتساب"></div></div>
+<button type="button" onclick="runAd()">جهّز باقة 8 ثواني</button>
+<button class="secondary" type="button" onclick="copyOut('adOut')">نسخ الباقة</button>
+<button class="secondary" type="button" onclick="downloadOut('adOut','ahmos_8s_ad_pack.txt')">تنزيل الباقة</button>
+<div id="adOut" class="out">باقة الإعلان هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الأداة لا تولّد فيديو بنفسها. هي تجهز برومبت وخطة تنفيذ لـFlow أو Google Vids أو المونتاج، والتوليد محتاج حساب/كريديت ومراجعة صورة المنتج والشعار.</div>
+</section>
+
+<section class="tool" id="talking-menu">
+<span class="tag">3 — مطاعم</span><h2>منيو بيكلم</h2>
+<p class="muted">امسح QR أو اضغط أي صنف، والمتصفح ينطق اقتراحًا بالمصري. المثال ببيانات عامة من تصميمات Bella Rosa السابقة.</p>
+<div id="qrBox"><img id="menuQr" alt="QR لفتح المنيو المتكلم" src="data:image/png;base64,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zuIN4w2ZGLmLkYmRiZGJkYkzOYvPyMRn5CxGJr4nZ/GG8YZMjNzFyMTIxMjEyMSZnMVnZOIzchYjE9+Ts3jDeEMmRu5iZGJkYmRiZOJMzuIzMvEZOYuRie/JWbxhvCETI3cxMjEyMTIxMnEmZ/EZmfiMnMXIxPfkLN4w3pCJkbsYmRiZGJkYmTiTs/iMTHxGzmJk4ntyFm8Yb8jEyF2MTIxMjEyMTJzJWXxGJj4jZzEy8T05izeMN2Ri5C5GJkYmRiZGJs7kLD4jE5+RsxiZ+J6cxRvGGzIxchcjEyMTIxMjE2dyFp+Ric/IWYxMfE/O4g3jDZkYuYuRiZGJkYmRiTM5i8/IxGfkLEYmvidn8YbxhkyM3MXIxMjEyMTIxJmcxWdk4jNyFiMT35OzeMN4QyZG7mJkYmRiZGJk4kzO4jMy8Rk5i5GJ78lZvGG8IRPfk4k7+UyMTNzJXZzJxMjEyMTIxMjEnUy8YbwhE9+TiTv5TIxM3MldnMnEyMTIxMjEyMSdTLxhvCET35OJO/lMjEzcyV2cycTIxMjEyMTIxJ1MvGG8IRPfk4k7+UyMTNzJXZzJxMjEyMTIxMjEnUy8YbwhE9+TiTv5TIxM3MldnMnEyMTIxMjEyMSdTLxhvCET35OJO/lMjEzcyV2cycTIxMjEyMTIxJ1MvGG8IRPfk4k7+UyMTNzJXZzJxMjEyMTIxMjEnUy8YbwhE9+TiTv5TIxM3MldnMnEyMTIxMjEyMSdTLxhvCET35OJO/lMjEzcyV2cycTIxMjEyMTIxJ1MvGG8IRPfk4k7+UyMTNzJXZzJxMjEyMTIxMjEnUy8YbwhE9+TiTv5TIxM3MldnMnEyMTIxMjEyMSdTLxhvCET35OJO/lMjEzcyV2cycTIxMjEyMTIxJ1MvGG8Ie/FyFmM3MXIxMjEyFmMTJzJWZzJWYxMjNzFG8Yb8l6MnMXIXYxMjEyMnMXIxJmcxZmcxcjEyF28Ybwh78XIWYzcxcjEyMTIWYxMnMlZnMlZjEyM3MUbxhvyXoycxchdjEyMTIycxcjEmZzFmZzFyMTIXbxhvCHvxchZjNzFyMTIxMhZjEycyVmcyVmMTIzcxRvGG/JejJzFyF2MTIxMjJzFyMSZnMWZnMXIxMhdvGG8Ie/FyFmM3MXIxMjEyFmMTJzJWZzJWYxMjNzFG8Yb8l6MnMXIXYxMjEyMnMXIxJmcxZmcxcjEyF28Ybwh78XIWYzcxcjEyMTIWYxMnMlZnMlZjEyM3MUbxhvyXoycxchdjEyMTIycxcjEmZzFmZzFyMTIXbxhvCHvxchZjNzFyMTIxMhZjEycyVmcyVmMTIzcxRvGG/JejJzFyF2MTIxMjJzFyMSZnMWZnMXIxMhdvGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vGH8/Lxh/Py8Yfz8vPEfCQTJHlRhAAwAAAAASUVORK5CYII="><div><b>امسح لفتح المنيو</b></div><div class="small ltr" id="menuUrl"></div></div>
+<div class="grid" id="menuGrid"></div>
+<button class="secondary" type="button" onclick="stopSpeech()">وقف الصوت</button>
+<button type="button" onclick="speakText('أهلا بيك في بيلا روزا. لو اللمة كبيرة، الصينية المشكل هي الاختيار اللي يجمع الكل على ترابيزة واحدة.')">اسمع الترحيب</button>
+<div id="menuOut" class="out">نص الصوت هيظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الصوت من محرك نطق المتصفح، واللهجة المصرية غير مضمونة في كل جهاز. الأسعار التجريبية الظاهرة من تصميمات سابقة ولازم صاحب المكان يؤكدها قبل الطباعة أو النشر. لا توجد أرقام عميل خاصة هنا.</div>
+</section>
+
+<section class="tool" id="shift-assistant">
+<span class="tag">4 — سلامة</span><h2>مساعد الوردية</h2>
+<p class="muted">سجّل مواعيد انتهاء التصاريح وفحص الطفايات والتدريب والمعايرة، وشوف المتأخر والقريب. الحفظ محلي في متصفحك.</p>
+<div class="row"><div><label for="shiftType">النوع</label><select id="shiftType"><option>تصريح عمل</option><option>فحص طفاية</option><option>تدريب سلامة</option><option>معايرة جهاز</option><option>فحص سقالة</option><option>فحص ونش</option></select></div>
+<div><label for="shiftName">الاسم / المكان</label><input id="shiftName" placeholder="مثال: طفاية مكبس ٧"></div>
+<div><label for="shiftDate">تاريخ الاستحقاق</label><input id="shiftDate" type="date"></div></div>
+<button type="button" onclick="addShift()">أضف تنبيه</button>
+<button class="secondary" type="button" onclick="seedShift()">أمثلة تجريبية</button>
+<button class="secondary" type="button" onclick="clearShift()">مسح الكل</button>
+<div id="shiftOut" class="out">لا توجد تنبيهات بعد.</div>
+<div class="limit"><b>الحدود:</b> التنبيه يظهر عند فتح الصفحة فقط؛ لا توجد إشعارات خلفية أو مزامنة بين الأجهزة في هذه النسخة.</div>
+</section>
+
+<section class="tool" id="hazard-photo">
+<span class="tag">5 — سلامة</span><h2>كشف خطر بالصورة — أسئلة موجهة</h2>
+<p class="muted">ارفع صورة للمعاينة، وجاوب الأسئلة، والأداة تحسب خطورة مبدئية وتكتب خطوات فورية وتقريرًا.</p>
+<label for="hazardImage">صورة الخطر</label><input id="hazardImage" type="file" accept="image/*"><img id="hazardPreview" class="preview" alt="معاينة صورة الخطر">
+<div class="row"><div><label for="hazardType">نوع الخطر</label><select id="hazardType"><option value="ppe">مهمات وقاية ناقصة</option><option value="oil">تسرب زيت / انزلاق</option><option value="guard">حاجز ماكينة مفقود</option><option value="electric">كهرباء مكشوفة</option><option value="confined">مكان مغلق</option><option value="height">عمل على ارتفاع</option><option value="fire">حريق / طفاية</option><option value="chemical">كيماويات</option></select></div>
+<div><label for="hazardPlace">المكان</label><input id="hazardPlace" value="Press No. 7"></div>
+<div><label for="hazardPeople">مين معرض؟</label><input id="hazardPeople" value="مشغل الوردية"></div></div>
+<div class="row"><div><label for="hazardLive">الخطر شغال ولا متوقف؟</label><select id="hazardLive"><option value="live">شغال الآن</option><option value="stopped">متوقف ومعزول</option></select></div>
+<div><label for="hazardLike">الاحتمالية 1–5</label><input id="hazardLike" type="number" min="1" max="5" value="3"></div>
+<div><label for="hazardSev">الشدة 1–5</label><input id="hazardSev" type="number" min="1" max="5" value="4"></div></div>
+<button type="button" onclick="runHazard()">قيّم واكتب التقرير</button>
+<button class="secondary" type="button" onclick="copyOut('hazardOut')">نسخ</button>
+<div id="hazardOut" class="out">نتيجة التقييم هتظهر هنا.</div>
+<div class="limit danger"><b>الحدود والسلامة:</b> الأداة لا ترى الصورة ولا تحللها بالذكاء؛ النتيجة من إجاباتك فقط. لو الخطر فوري، وقّف الشغل واعزل مصدر الطاقة وبلّغ المسؤول واتصل بالطوارئ عند الحاجة قبل أي تقرير.</div>
+</section>
+
+<section class="tool" id="catalog">
+<span class="tag">6 — بيع</span><h2>كتالوج منتجات صفحة واحدة واتساب</h2>
+<p class="muted">اكتب كل منتج في سطر بصيغة: الاسم | السعر | وصف قصير. هتطلع بطاقات وروابط طلب واتساب ونص بيع جاهز.</p>
+<div class="row"><div><label for="catBusiness">اسم النشاط</label><input id="catBusiness" value="أحمس — خدمات سريعة"></div>
+<div><label for="catPhone">رقم واتساب الطلب</label><input id="catPhone" value="01277793709"></div></div>
+<label for="catItems">المنتجات</label>
+<textarea id="catItems">إعلان 30 ثانية | 150 جنيه | هوك وصوت مصري وكابشن وتعديل واحد
+فيديو كمية حتى 10 ثواني | 250 جنيه | مناسب للمحلات والمنتجات
+مساعد سلامة للشركات | 1999 جنيه | نسخة باسم الشركة مرة واحدة</textarea>
+<button type="button" onclick="runCatalog()">ابنِ الكتالوج</button>
+<button class="secondary" type="button" onclick="copyOut('catalogText')">نسخ نص البيع</button>
+<button class="secondary" type="button" onclick="downloadCatalog()">تنزيل صفحة كتالوج HTML</button>
+<div id="catalogGrid" class="grid" style="margin-top:14px"></div>
+<div id="catalogText" class="out">نص الكتالوج هيظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> لا توجد بوابة دفع أو مخزون أو تأكيد طلب تلقائي؛ الزر يفتح واتساب برسالة جاهزة فقط، والأسعار مسؤولية صاحب النشاط.</div>
+</section>
+
+<section class="tool" id="training">
+<span class="tag">7 — تدريب</span><h2>تدريب سلامة 60 ثانية</h2>
+<p class="muted">اختر موضوعًا، شغّل المؤقت، اقرأ النقاط، جاوب 3 أسئلة، وخد شهادة إتمام داخلية قابلة للطباعة.</p>
+<div class="row"><div><label for="trainTopic">الموضوع</label><select id="trainTopic"><option value="ppe">مهمات الوقاية PPE</option><option value="loto">عزل الطاقة LOTO</option><option value="confined">الأماكن المغلقة</option><option value="electric">السلامة الكهربائية</option></select></div>
+<div><label for="trainName">اسم المتدرب</label><input id="trainName" placeholder="اكتب الاسم للشهادة"></div></div>
+<div class="timer" id="trainTimer">60</div>
+<button type="button" onclick="startTraining()">ابدأ 60 ثانية</button>
+<button class="secondary" type="button" onclick="speakText(trainingData[document.getElementById('trainTopic').value].script)">اسمع الشرح</button>
+<div id="trainOut" class="out">نقاط الدرس والأسئلة هتظهر هنا.</div>
+<div id="quizBox"></div>
+<button type="button" onclick="gradeTraining()">صحّح واعرض الشهادة</button>
+<div id="certBox" class="cert"></div>
+<div class="limit"><b>الحدود:</b> دي توعية داخلية قصيرة وشهادة إتمام من الأداة، وليست اعتمادًا رسميًا أو بديلًا لتدريب معتمد وتقييم عملي.</div>
+</section>
+
+<section class="tool" id="replies">
+<span class="tag">8 — خدمة عملاء</span><h2>رد جاهز على تعليقات العملاء</h2>
+<p class="muted">الصق تعليق العميل، والأداة تصنفه وتقترح 3 ردود مصرية مهذبة تختار منها.</p>
+<label for="commentText">تعليق العميل</label>
+<textarea id="commentText" placeholder="مثال: بكام الإعلان وبيتسلم امتى؟"></textarea>
+<div class="row"><div><label for="replyBusiness">اسم النشاط</label><input id="replyBusiness" value="أحمس"></div>
+<div><label for="replyPrice">السعر المؤكد إن وجد</label><input id="replyPrice" value="150 جنيه لإعلان 30 ثانية"></div>
+<div><label for="replyTone">النبرة</label><select id="replyTone"><option value="warm">ودودة</option><option value="short">مختصرة</option><option value="formal">رسمية خفيفة</option></select></div></div>
+<button type="button" onclick="runReplies()">اكتب 3 ردود</button>
+<button class="secondary" type="button" onclick="copyOut('replyOut')">نسخ الردود</button>
+<div id="replyOut" class="out">الردود هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> التصنيف بكلمات مفتاحية، ولا ينشر الرد تلقائيًا. راجع السعر والوعد وبيانات العميل قبل الرد، خصوصًا في الشكاوى.</div>
+</section>
+
+<section class="tool" id="quote">
+<span class="tag">9 — مبيعات</span><h2>عرض سعر في دقيقة</h2>
+<p class="muted">اختر الخدمة والكمية، والأداة تحسب عرضًا واضحًا بالدفع والتسليم والتعديلات.</p>
+<div class="row"><div><label for="quoteService">الخدمة</label><select id="quoteService">
+<option value="ad30">إعلان 30 ثانية — 150 جنيه</option>
+<option value="bulk10">فيديو كمية حتى 10 ثواني — 250 جنيه</option>
+<option value="bulk20">باقة 20 فيديو أسبوعيًا — 4500 جنيه</option>
+<option value="design5">5 تصميمات — 300 جنيه</option>
+<option value="safety">مساعد سلامة شركة — 1999 جنيه</option>
+<option value="custom">خدمة مخصصة — سعر يدوي</option></select></div>
+<div><label for="quoteQty">الكمية</label><input id="quoteQty" type="number" min="1" value="1"></div>
+<div><label for="quoteCustom">السعر اليدوي للوحدة</label><input id="quoteCustom" type="number" min="0" value="0"></div></div>
+<div class="row"><div><label for="quoteClient">اسم العميل</label><input id="quoteClient" placeholder="اسم العميل أو النشاط"></div>
+<div><label for="quoteDays">مدة التسليم بالأيام</label><input id="quoteDays" type="number" min="1" value="1"></div>
+<div><label for="quoteRush">استعجال</label><select id="quoteRush"><option value="0">عادي</option><option value="25">مستعجل +25%</option><option value="50">نفس اليوم +50%</option></select></div></div>
+<button type="button" onclick="runQuote()">احسب واكتب العرض</button>
+<button class="secondary" type="button" onclick="copyOut('quoteOut')">نسخ العرض</button>
+<button class="secondary" type="button" onclick="downloadOut('quoteOut','ahmos_quote.txt')">تنزيل</button>
+<div id="quoteOut" class="out">عرض السعر هيظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الأسعار الجاهزة من عروض حسام الحالية، والسعر النهائي يتأكد بعد رؤية المنتج والمدة والكريديت المطلوب. لا وعد بتسليم قبل تأكيد الدفع والمواد.</div>
+</section>
+
+<section class="tool" id="client-card">
+<span class="tag">10 — إدارة عميل</span><h2>بطاقة عميل وتسليم</h2>
+<p class="muted">بطاقة واحدة فيها العميل والمشروع والدفع والموعد والملفات وخطوات التسليم، ورسائل واتساب جاهزة.</p>
+<div class="row"><div><label for="clientName">العميل</label><input id="clientName" placeholder="اسم العميل"></div>
+<div><label for="clientProject">المشروع</label><input id="clientProject" placeholder="إعلان / منيو / تقرير"></div>
+<div><label for="clientStatus">الحالة</label><select id="clientStatus"><option>بانتظار المواد</option><option>بانتظار الدفع</option><option>قيد التنفيذ</option><option>بانتظار مراجعة العميل</option><option>جاهز للتسليم</option><option>تم التسليم</option></select></div></div>
+<div class="row"><div><label for="clientTotal">الإجمالي جنيه</label><input id="clientTotal" type="number" min="0" value="150"></div>
+<div><label for="clientPaid">المدفوع جنيه</label><input id="clientPaid" type="number" min="0" value="75"></div>
+<div><label for="clientDeadline">موعد التسليم</label><input id="clientDeadline" type="date"></div></div>
+<label for="clientFiles">روابط أو أسماء ملفات التسليم — كل واحد في سطر</label>
+<textarea id="clientFiles" placeholder="final_video.mp4&#10;cover.jpg&#10;caption.txt"></textarea>
+<div id="clientChecks">
+<label class="check"><input type="checkbox" class="delivery-check"> راجعت النسخة النهائية صورة وصوتًا</label>
+<label class="check"><input type="checkbox" class="delivery-check"> الكابشن وأول تعليق جاهزان</label>
+<label class="check"><input type="checkbox" class="delivery-check"> الغلاف جاهز عند الحاجة</label>
+<label class="check"><input type="checkbox" class="delivery-check"> باقي المبلغ واضح قبل الماستر النظيف</label>
+</div>
+<button type="button" onclick="runClient()">اعمل البطاقة والرسائل</button>
+<button class="secondary" type="button" onclick="copyOut('clientOut')">نسخ</button>
+<button class="secondary" type="button" onclick="saveClient()">حفظ محلي</button>
+<div id="clientOut" class="out">بطاقة العميل هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الحفظ في متصفح هذا الجهاز فقط، وليس نظام CRM أو فواتير رسميًا. لا تضع كلمات سر أو بيانات دفع حساسة.</div>
+</section>
+
+<section class="tool" id="product-post">
+<span class="tag">11 — سوشيال</span><h2>منشور من صورة منتج</h2>
+<p class="muted">ارفع صورة المنتج واكتب ميزته، وخد 3 كابشنات وهاشتاجات وأول تعليق ونصًا مقترحًا على التصميم.</p>
+<label for="postImage">صورة المنتج</label><input id="postImage" type="file" accept="image/*"><img id="postPreview" class="preview" alt="معاينة صورة المنتج">
+<div class="row"><div><label for="postBrand">البراند</label><input id="postBrand" value="Villa Bella Rosa"></div>
+<div><label for="postProduct">المنتج</label><input id="postProduct" value="صينية مشكل عائلية"></div>
+<div><label for="postBenefit">الميزة</label><input id="postBenefit" value="تكفي اللمة وتوصل جاهزة"></div></div>
+<div class="row"><div><label for="postCity">المدينة</label><input id="postCity" value="بنها"></div>
+<div><label for="postOffer">عرض مؤكد إن وجد</label><input id="postOffer" placeholder="اتركه فارغًا لو غير مؤكد"></div></div>
+<button type="button" onclick="runPost()">اكتب المنشور</button>
+<button class="secondary" type="button" onclick="copyOut('postOut')">نسخ</button>
+<button class="secondary" type="button" onclick="downloadOut('postOut','ahmos_product_post.txt')">تنزيل</button>
+<div id="postOut" class="out">الكابشنات هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الأداة لا تعدّل الصورة ولا تنشر تلقائيًا؛ هي تكتب النص وتقترح موضع العنوان، والتصميم النهائي يحتاج مراجعة الهوية والأسعار.</div>
+</section>
+
+<section class="tool" id="hook-test">
+<span class="tag">12 — ريلز وإعلانات</span><h2>اختبار هوك — 3 بدايات</h2>
+<p class="muted">اكتب المنتج ومشكلة العميل، وخد 3 بدايات مختلفة لأول ثانيتين وخطة اختبار بالأرقام.</p>
+<div class="row"><div><label for="hookProduct">المنتج / الخدمة</label><input id="hookProduct" value="إعلان قصير للمحلات"></div>
+<div><label for="hookPain">مشكلة العميل</label><input id="hookPain" value="الناس بتعدي الإعلان من غير ما تقف"></div>
+<div><label for="hookBenefit">النتيجة</label><input id="hookBenefit" value="هوك يوقف المشاهد من أول ثانية"></div></div>
+<div class="row"><div><label for="hookAudience">الجمهور</label><input id="hookAudience" value="أصحاب المحلات والمطاعم"></div>
+<div><label for="hookProof">دليل أو رقم مؤكد إن وجد</label><input id="hookProof" placeholder="لا تخترع رقمًا"></div></div>
+<button type="button" onclick="runHooks()">اكتب 3 بدايات</button>
+<button class="secondary" type="button" onclick="copyOut('hookOut')">نسخ</button>
+<button class="secondary" type="button" onclick="downloadOut('hookOut','ahmos_hook_test.txt')">تنزيل</button>
+<div id="hookOut" class="out">البدايات وخطة الاختبار هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> دي بدايات مقترحة، مش وعد مشاهدات. الحكم للأرقام: ثبات أول ثانيتين، متوسط المشاهدة، التعليقات، والرسائل أو الطلبات.</div>
+</section>
+
+<section class="tool" id="invoice">
+<span class="tag">13 — فلوس</span><h2>فاتورة وعربون</h2>
+<p class="muted">اكتب البنود بصيغة: البند | الكمية | سعر الوحدة. الأداة تحسب الإجمالي والعربون والباقي وتكتب إيصالًا جاهزًا للإرسال.</p>
+<div class="row"><div><label for="invClient">العميل</label><input id="invClient" placeholder="اسم العميل"></div>
+<div><label for="invNo">رقم الفاتورة</label><input id="invNo" value="AHMOS-001"></div>
+<div><label for="invDue">تاريخ استحقاق الباقي</label><input id="invDue" type="date"></div></div>
+<label for="invItems">البنود</label>
+<textarea id="invItems">إعلان 30 ثانية | 1 | 150
+تصميم غلاف | 1 | 60</textarea>
+<div class="row"><div><label for="invDiscount">خصم جنيه</label><input id="invDiscount" type="number" min="0" value="0"></div>
+<div><label for="invPaid">المدفوع / العربون جنيه</label><input id="invPaid" type="number" min="0" value="105"></div>
+<div><label for="invDepositPct">العربون المطلوب %</label><input id="invDepositPct" type="number" min="0" max="100" value="50"></div></div>
+<button type="button" onclick="runInvoice()">احسب واكتب الفاتورة</button>
+<button class="secondary" type="button" onclick="copyOut('invoiceOut')">نسخ</button>
+<button class="secondary" type="button" onclick="downloadOut('invoiceOut','ahmos_invoice.txt')">تنزيل</button>
+<div id="invoiceOut" class="out">الفاتورة هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> ده إيصال/مطالبة تشغيلية من الأداة، وليس فاتورة ضريبية إلكترونية رسمية ولا إثبات دفع بنكي. راجع الأرقام وطريقة الدفع قبل الإرسال.</div>
+</section>
+
+<section class="tool" id="followup">
+<span class="tag">14 — مبيعات</span><h2>متابعة عميل</h2>
+<p class="muted">اكتب آخر تواصل وحالة العميل، وخد أولوية المتابعة و3 رسائل مصرية بمواعيد مقترحة من غير إزعاج.</p>
+<div class="row"><div><label for="folClient">العميل</label><input id="folClient" placeholder="اسم العميل أو النشاط"></div>
+<div><label for="folService">الخدمة المهتم بها</label><input id="folService" value="إعلان 30 ثانية"></div>
+<div><label for="folDate">آخر تواصل</label><input id="folDate" type="date"></div></div>
+<div class="row"><div><label for="folStatus">الحالة</label><select id="folStatus"><option value="sample">استلم عينة</option><option value="price">سأل عن السعر</option><option value="thinking">بيفكر</option><option value="deposit">وعد بعربون</option><option value="silent">سكت بعد الرد</option><option value="done">خلص شغل قبل كده</option></select></div>
+<div><label for="folValue">قيمة الصفقة المتوقعة جنيه</label><input id="folValue" type="number" min="0" value="150"></div></div>
+<button type="button" onclick="runFollowup()">اعمل خطة المتابعة</button>
+<button class="secondary" type="button" onclick="copyOut('followupOut')">نسخ الرسائل</button>
+<button class="secondary" type="button" onclick="saveFollowup()">حفظ محلي</button>
+<div id="followupOut" class="out">خطة المتابعة هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> لا إرسال تلقائي ولا تذكير خلفي؛ المواعيد مقترحة والحفظ محلي. لو العميل طلب وقف التواصل، وقّف فورًا.</div>
+</section>
+
+<section class="tool" id="credit">
+<span class="tag">15 — إنتاج</span><h2>حاسبة كريديت التوليد</h2>
+<p class="muted">احسب ثواني أو كريديت الفيديو قبل ما توعد العميل، مع نسبة إعادة توليد وعدد الفيديوهات اللي تكفيها الحصة.</p>
+<div class="row"><div><label for="credVideos">عدد الفيديوهات</label><input id="credVideos" type="number" min="1" value="20"></div>
+<div><label for="credShots">لقطات لكل فيديو</label><input id="credShots" type="number" min="1" value="1"></div>
+<div><label for="credSeconds">ثواني اللقطة</label><input id="credSeconds" type="number" min="1" value="8"></div></div>
+<div class="row"><div><label for="credRetry">إعادة توليد متوقعة %</label><input id="credRetry" type="number" min="0" max="200" value="20"></div>
+<div><label for="credQuota">الحصة المتاحة بالثواني</label><input id="credQuota" type="number" min="0" value="120"></div>
+<div><label for="credPrice">سعر بيع الفيديو جنيه</label><input id="credPrice" type="number" min="0" value="250"></div></div>
+<div class="row"><div><label for="credCost">تكلفة الثانية/الكريديت جنيه إن عرفتها</label><input id="credCost" type="number" min="0" step="0.01" value="0"></div>
+<div><label for="credAccounts">عدد الحسابات/الحصص</label><input id="credAccounts" type="number" min="1" value="1"></div></div>
+<button type="button" onclick="runCredit()">احسب الكريديت</button>
+<button class="secondary" type="button" onclick="copyOut('creditOut')">نسخ الحساب</button>
+<div id="creditOut" class="out">حساب الكريديت هيظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الحصة والأسعار بتتغير حسب المنصة والحساب؛ راجع الرصيد الحقيقي قبل الوعد. إعادة التوليد تقدير، والجودة قد تحتاج محاولات أكثر.</div>
+</section>
+
+<section class="tool" id="hook-bank">
+<span class="tag">16 — محتوى</span><h2>بنك هوكات أحمس</h2>
+<p class="muted">ابحث وصفِّ هوكات جاهزة، وبدّل المنتج والميزة، وانسخ أو أضف هوكك الخاص محليًا.</p>
+<div class="row"><div><label for="bankProduct">المنتج</label><input id="bankProduct" value="صينية المشكل"></div>
+<div><label for="bankBenefit">الميزة</label><input id="bankBenefit" value="تجمع العيلة كلها"></div>
+<div><label for="bankCat">التصنيف</label><select id="bankCat"><option value="all">الكل</option><option value="food">أكل</option><option value="ads">إعلانات</option><option value="safety">سلامة</option><option value="sales">بيع</option><option value="drama">دراما</option></select></div></div>
+<label for="bankSearch">بحث بكلمة</label><input id="bankSearch" placeholder="مثال: غلطة، سر، قبل">
+<button type="button" onclick="runHookBank()">اعرض الهوكات</button>
+<button class="secondary" type="button" onclick="copyOut('bankOut')">نسخ النتائج</button>
+<label for="bankOwn">أضف هوكك الخاص</label><input id="bankOwn" placeholder="اكتب هوكًا جديدًا">
+<button class="secondary" type="button" onclick="addOwnHook()">حفظ هوكي محليًا</button>
+<div id="bankOut" class="out">الهوكات هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> الهوك قالب بداية، مش ضمان مشاهدات. بدّل الادعاءات بما تقدر تثبته، واختبر بالأرقام.</div>
+</section>
+
+<section class="tool" id="prompt-gate">
+<span class="tag">17 — جودة فيديو</span><h2>فحص برومبت قبل التوليد</h2>
+<p class="muted">الصق برومبت الفيديو، والأداة تفحص الهوك وقفل الهوية والحركة والصوت والنهاية والسلبيات قبل حرق الكريديت.</p>
+<label for="promptText">البرومبت</label>
+<textarea id="promptText" placeholder="Vertical 9:16, first frame..."></textarea>
+<button type="button" onclick="runPromptGate()">افحص البرومبت</button>
+<button class="secondary" type="button" onclick="copyOut('promptOut')">نسخ التقرير</button>
+<div id="promptOut" class="out">نتيجة الفحص هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> فحص كلمات وقواعد، لا يضمن نتيجة التوليد أو ثبات الوجه. جرّب لقطة واحدة وراجع فريماتها قبل إكمال المشروع.</div>
+</section>
+
+<section class="tool" id="safety-rates">
+<span class="tag">18 — سلامة</span><h2>حاسبة LTIFR وTRIR</h2>
+<p class="muted">احسب مؤشرات الإصابات من ساعات العمل وعدد الحالات، مع شرح المعادلة المستخدمة.</p>
+<div class="row"><div><label for="rateHours">ساعات العمل</label><input id="rateHours" type="number" min="1" value="250000"></div>
+<div><label for="rateLti">إصابات فقد وقت LTI</label><input id="rateLti" type="number" min="0" value="1"></div>
+<div><label for="rateRecordable">حالات قابلة للتسجيل</label><input id="rateRecordable" type="number" min="0" value="2"></div></div>
+<button type="button" onclick="runRates()">احسب المؤشرات</button>
+<button class="secondary" type="button" onclick="copyOut('ratesOut')">نسخ</button>
+<div id="ratesOut" class="out">النتيجة هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> LTIFR هنا لكل مليون ساعة، وTRIR لكل 200 ألف ساعة. تعريف الحالات وساعات المقاولين يختلف حسب نظام الشركة؛ راجع سياسة التسجيل قبل الاعتماد الرسمي.</div>
+</section>
+
+<section class="tool" id="weekly-plan">
+<span class="tag">19 — محتوى</span><h2>منظم نشر أسبوعي</h2>
+<p class="muted">اختر هدف الأسبوع، وخد خطة 7 أيام بموضوع وهوك وسؤال نهاية وقياس لكل منشور.</p>
+<div class="row"><div><label for="planGoal">الهدف</label><select id="planGoal"><option value="clients">جلب عملاء إعلانات</option><option value="safety">نمو محتوى السلامة</option><option value="food">تسويق مطعم/منتج</option><option value="drama">دراما قصيرة</option></select></div>
+<div><label for="planBrand">البراند / القناة</label><input id="planBrand" value="أحمس"></div>
+<div><label for="planDays">عدد أيام النشر</label><input id="planDays" type="number" min="1" max="7" value="5"></div></div>
+<button type="button" onclick="runWeekly()">اعمل خطة الأسبوع</button>
+<button class="secondary" type="button" onclick="copyOut('weeklyOut')">نسخ الخطة</button>
+<button class="secondary" type="button" onclick="downloadOut('weeklyOut','ahmos_weekly_plan.txt')">تنزيل</button>
+<div id="weeklyOut" class="out">الخطة هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> خطة مقترحة لا تنشر تلقائيًا. عدّلها حسب الأرقام والمواد الجاهزة، ولا تنشر حلقة ضعيفة لمجرد ملء الجدول.</div>
+</section>
+
+<section class="tool" id="terms">
+<span class="tag">20 — سلامة وإنجليزي</span><h2>مصطلحات سلامة عربي ↔ إنجليزي</h2>
+<p class="muted">ابحث بالمصطلح العربي أو الإنجليزي، وانسخ جملة جاهزة للتقرير.</p>
+<label for="termSearch">بحث</label><input id="termSearch" placeholder="مثال: تصريح، LOTO، طفاية، confined">
+<button type="button" onclick="runTerms()">ابحث</button>
+<button class="secondary" type="button" onclick="copyOut('termsOut')">نسخ النتائج</button>
+<div id="termsOut" class="out">المصطلحات هتظهر هنا.</div>
+<div class="limit"><b>الحدود:</b> قاموس عملي مختصر، وليس ترجمة معتمدة لكل سياق. راجع مصطلحات شركتك وإجراءاتها الرسمية.</div>
+</section>
+
+<section class="tool">
+<h2>عايز نسخة باسم نشاطك؟</h2>
+<p>نركّب الأداة على منتجاتك وأسعارك وهويتك، أو ننفذ الشغل نفسه: إعلان، منيو، كتالوج، تقرير أو تدريب.</p>
+<div class="grid">
+<div class="menu-item"><h3>إعلان 30 ثانية</h3><div class="price">150 جنيه</div><p>هوك وصوت مصري وكابشن وتعديل واحد.</p></div>
+<div class="menu-item"><h3>فيديو كمية</h3><div class="price">250 جنيه</div><p>حتى 10 ثواني، وباقة 20 فيديو 4500 جنيه مقدمًا.</p></div>
+<div class="menu-item"><h3>مساعد سلامة شركة</h3><div class="price">1999 جنيه</div><p>نسخة باسم الشركة مرة واحدة.</p></div>
+</div>
+<a class="btn green" href="https://wa.me/201277793709">كلمنا واتساب 01277793709</a>
+<a class="btn" href="samples.html">شوف العينات</a>
+</section>
+<footer>أحمس ١ — أدوات تجريبية قابلة للتخصيص. راجع كل نتيجة قبل الإرسال أو النشر.</footer>
+</div>
+<div class="toast" id="toast">اتنسخ</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const val=id=>{const e=$(id);return e?String(e.value||'').trim():''};
+const num=id=>{const n=Number(val(id));return Number.isFinite(n)?n:0};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2});
+function toast(msg){const t=$('toast');if(!t)return;t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}
+async function copyText(text){try{await navigator.clipboard.writeText(text);toast('اتنسخ')}catch(e){const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('اتنسخ')}}
+function copyOut(id){copyText($(id).innerText)}
+function downloadText(name,text,type='text/plain;charset=utf-8'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function downloadOut(id,name){downloadText(name,$(id).innerText)}
+function bindPreview(inputId,imgId){const i=$(inputId),im=$(imgId);if(!i||!im)return;i.addEventListener('change',()=>{const f=i.files&&i.files[0];if(!f)return;im.src=URL.createObjectURL(f);im.style.display='block'})}
+function normalizeAr(s){return String(s||'').toLowerCase().replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ٰٟ]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+function riskLabel(score){return score>=15?'HIGH':score>=8?'MEDIUM':'LOW'}
+
+/* 1 Voice report */
+const hazardRules=[
+ {keys:['مهمات','خوذه','خوذة','جوانتي','نظاره','ppe'],en:'Workers were observed performing their tasks without the required personal protective equipment (PPE).',action:'The worker was instructed to wear the required PPE and was briefed on the safe work procedure.'},
+ {keys:['زيت','تسرب','انزلاق'],en:'An oil leak was observed on the floor, creating a slip hazard.',action:'The area was barricaded, the leak source was isolated, and the spill was cleaned using the approved spill kit.'},
+ {keys:['حاجز','واقي ماكينه','واقي ماكينة','guard'],en:'A machine guard was missing or removed while the equipment was in use.',action:'The machine was stopped, locked out, and the guard was reinstalled and verified before restart.'},
+ {keys:['كهربا','كهرباء','سلك مكشوف','لوحه'],en:'Exposed electrical parts were observed, creating an electric shock hazard.',action:'The circuit was isolated, locked out, tagged, and referred to the electrical maintenance team.'},
+ {keys:['مكان مغلق','خزان','confined'],en:'Confined-space work was observed without full compliance with the entry permit requirements.',action:'Work was stopped until the permit, gas test, attendant, and rescue arrangements were verified.'},
+ {keys:['ارتفاع','سقاله','سقالة','حزام امان'],en:'Work at height was observed without adequate fall protection.',action:'Work was stopped until a safe access method and fall-protection system were provided and inspected.'},
+ {keys:['طفايه','طفاية','حريق'],en:'A fire extinguisher was missing, blocked, or overdue for inspection.',action:'Access was cleared and the extinguisher was replaced or sent for inspection and tagging.'},
+ {keys:['فوركلفت','كلارك','رافعه','رافعة'],en:'Unsafe forklift operation was observed in the work area.',action:'The operator was stopped, briefed, and the pedestrian route and load-handling procedure were reinforced.'},
+ {keys:['كيماويات','ماده كيميائيه','sds'],en:'A chemical container was unlabeled or stored without the required safety data sheet (SDS).',action:'The container was labeled, segregated, and the SDS was made available to the users.'},
+ {keys:['تصريح','permit'],en:'Work was being performed without a valid permit to work.',action:'Work was stopped until the permit was issued, risks were assessed, and controls were verified.'}
+];
+function parseVoiceText(text){
+ const t=normalizeAr(text);let location='Production Area';
+ const press=t.match(/مكبس\s*(\d+)/);if(press)location='Press No. '+press[1];
+ else if(t.includes('مخزن'))location='Warehouse';else if(t.includes('ورشه')||t.includes('ورشة'))location='Workshop';else if(t.includes('خط انتاج'))location='Production Line';
+ let shift='Day shift';if(t.includes('مسائي')||t.includes('مسا'))shift='Evening shift';else if(t.includes('ليلي')||t.includes('ليل'))shift='Night shift';
+ const rule=hazardRules.find(r=>r.keys.some(k=>t.includes(normalizeAr(k))))||{en:'An unsafe condition was observed during the inspection. Details require confirmation by the inspector.',action:'Immediate corrective action was taken and follow-up was assigned.'};
+ return{location,shift,hazard:rule.en,action:rule.action,matched:rule!==undefined};
+}
+function buildVoiceReport(text,like,sev,due){
+ const p=parseVoiceText(text);const score=Math.max(1,Math.min(5,like))*Math.max(1,Math.min(5,sev));
+ const date=new Date().toISOString().slice(0,10);
+ return `SAFETY INSPECTION REPORT\nThe Arab Company for Aluminum Manufacturing and Coating\nHealth, Safety & Environment (HSE) Department\n\nDate: ${date} — ${p.shift}\nDepartment / Location: ${p.location}\nPrepared by: Hossam Hamdy – HSE Specialist\n\n1. Introduction\nA routine safety inspection was conducted in ${p.location} to identify hazards, verify compliance with HSE procedures, and ensure a safe working environment for all workers.\n\n2. Hazard / Observation\n${p.hazard}\n\n3. Risk Assessment\nLikelihood (1–5): ${like}\nSeverity (1–5): ${sev}\nRisk rating: ${score} — ${riskLabel(score)}\n\n4. Immediate / Corrective Action\n${p.action}\n\n5. Responsibility & Follow-up\nResponsible person: Hossam Hamdy Abu El-Soud\nDue date: ${due||'To be confirmed'}\nStatus: Open\nReference: ISO 45001:2018, Clause 8.1 (Operational planning and control)\n\nThe HSE Department will follow up on the implementation of the corrective action and verify its effectiveness before closing this report.\n\nPrepared by:\nHossam Hamdy – HSE Specialist`;
+}
+function fillVoiceSample(){$('voiceText').value='في الوردية المسائية عند مكبس ٧ عامل شغال من غير مهمات وقاية، وقفته وعملت توعية وخليته يلبسها';runVoice()}
+function runVoice(){$('voiceOut').textContent=buildVoiceReport(val('voiceText'),num('voiceLike')||1,num('voiceSev')||1,val('voiceDue'))}
+let mediaRecorder=null,recordChunks=[],recognition=null;
+async function startRecording(){
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};
+  mediaRecorder.onstop=()=>{const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});const a=$('voiceAudio');a.src=URL.createObjectURL(blob);a.style.display='block';stream.getTracks().forEach(t=>t.stop());$('recBtn').disabled=false;$('stopRecBtn').disabled=true};
+  mediaRecorder.start();$('recBtn').disabled=true;$('stopRecBtn').disabled=false;
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(SR){recognition=new SR();recognition.lang='ar-EG';recognition.interimResults=true;recognition.continuous=true;recognition.onresult=e=>{let s='';for(const r of e.results)s+=r[0].transcript+' ';$('voiceText').value=s.trim()};recognition.onerror=()=>toast('التعرف الصوتي غير متاح، اكتب النص يدويًا');try{recognition.start()}catch(e){}}
+  else toast('المتصفح لا يدعم التعرف الصوتي، سجل واكتب النص');
+ }catch(e){toast('تعذر فتح الميكروفون')}
+}
+function stopRecording(){if(mediaRecorder&&mediaRecorder.state!=='inactive')mediaRecorder.stop();if(recognition){try{recognition.stop()}catch(e){}}}
+
+/* 2 One-photo ad */
+function buildAdPack(d){
+ const offer=d.offer?`\nالعرض المؤكد: ${d.offer}`:'';
+ return `باقة إعلان 8 ثواني — ${d.brand}\nالمنتج: ${d.product}\nالميزة: ${d.benefit}\nالجمهور: ${d.audience}${offer}\n\nالهوك الصوتي (أول ثانية):\n«استنى! ${d.product} دي مش هتعدي عليك كده!»\n\nخطة اللقطات:\n0–2 ث: لقطة قريبة صادمة للمنتج وهو يظهر/يُفتح/يتحرك، والمنتج يملأ الكادر.\n2–5 ث: إظهار الميزة عمليًا: ${d.benefit}، مع حركة واحدة واضحة فقط.\n5–8 ث: لقطة بطولية أخيرة ومساحة علوية للشعار، وصوت: «${d.cta}».\n\nبرومبت التوليد بالإنجليزية:\nVertical 9:16 photorealistic 8-second product ad. Use the uploaded product photo as the exact product reference: preserve its shape, colors, packaging, proportions and details; do not redesign it. First frame: extreme close-up of ${d.product} filling the frame with an immediate visual surprise. One smooth camera move only. Show this benefit clearly: ${d.benefit}. End on a clean hero shot with empty space at the top for a logo added in editing. Bright appetizing commercial lighting, realistic motion, no people unless required, no readable text, no logo, no watermark, no morphing, no extra products, no distorted hands.\n\nالصوت المصري المقترح:\n«استنى! ${d.benefit}. ${d.cta}»\n\nالكابشن:\n${d.product} من ${d.brand} 😍 ${d.benefit}. ${d.cta}\n#${d.brand.replace(/\s+/g,'')} #مصر #إعلان\n\nأول تعليق:\nتحب تجربه لوحدك ولا مع اللمة؟ اكتب كلمة واحدة 👇\n\nقائمة قبل التوليد:\n- صورة منتج واضحة وحقوق استخدامها مؤكدة\n- الشعار والنص يتركبان في المونتاج لا داخل التوليد\n- لقطة اختبار واحدة أولًا ومراجعة الفريمات\n- لا وعد بسعر أو عرض غير مؤكد`;
+}
+function runAd(){$('adOut').textContent=buildAdPack({brand:val('adBrand'),product:val('adProduct'),benefit:val('adBenefit'),audience:val('adAudience'),offer:val('adOffer'),cta:val('adCta')})}
+
+/* 3 Talking menu */
+const menuItems=[
+ {name:'صينية مشكل عائلية',desc:'لللمة الكبيرة — سعر تجريبي 240/260 جنيه حسب الحجم',say:'لو اللمة كبيرة، الصينية المشكل العائلية هي الاختيار اللي يجمع الكل. اسأل عن الحجم المناسب لعددكم.'},
+ {name:'وجبات عائلية',desc:'سعر تجريبي 120/190 جنيه من تصميم سابق',say:'الوجبة العائلية حل عملي لو عايز أكل جاهز من غير ما تشيل هم التحضير.'},
+ {name:'مشويات',desc:'اختيار الشوي الطازج',say:'لو مزاجك مشويات، اسأل عن تشكيلة اليوم ووقت التحضير قبل ما تطلب.'},
+ {name:'طواجن',desc:'سعر تجريبي 200 جنيه من تصميم سابق',say:'الطاجن اختيار دافي ومشبع، وينفع يتشارك على الترابيزة.'},
+ {name:'كوفي شوب وحلويات',desc:'بعد الأكل أو لقعدة خفيفة',say:'خلصت أكل؟ كمل القعدة بمشروب أو حلو من الكوفي شوب.'},
+ {name:'بوكسات أفراح وكاترينج',desc:'للمناسبات والتجمعات',say:'عندك مناسبة؟ بوكسات الأفراح والكاترينج بتتجهز حسب العدد، اسأل عن التفاصيل قبل الحجز.'}
+];
+function speakText(text){$('menuOut').textContent=text;if(!('speechSynthesis' in window)){toast('النطق غير متاح في هذا المتصفح');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-EG';u.rate=.95;const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}
+function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function renderMenu(){$('menuGrid').innerHTML=menuItems.map((m,i)=>`<div class="menu-item"><h3>${esc(m.name)}</h3><p>${esc(m.desc)}</p><button type="button" onclick="speakText(menuItems[${i}].say)">اسمع الاقتراح</button></div>`).join('')}
+
+/* 4 Shift assistant */
+function shiftStatus(items,today=new Date()){
+ const base=new Date(today);base.setHours(0,0,0,0);
+ return items.map(x=>{const d=new Date(x.date+'T00:00:00');const days=Math.round((d-base)/86400000);return{...x,days,state:days<0?'متأخر':days===0?'اليوم':days<=7?'قريب':'مجدول'}}).sort((a,b)=>a.days-b.days);
+}
+function loadShift(){try{return JSON.parse(localStorage.getItem('ahmos_shift_v1')||'[]')}catch(e){return[]}}
+function saveShift(items){localStorage.setItem('ahmos_shift_v1',JSON.stringify(items))}
+function renderShift(){const items=shiftStatus(loadShift());$('shiftOut').textContent=items.length?items.map(x=>`${x.state==='متأخر'?'🔴':x.state==='اليوم'?'🟠':x.state==='قريب'?'🟡':'🟢'} ${x.type} — ${x.name} — ${x.date} (${x.days<0?'متأخر '+Math.abs(x.days)+' يوم':x.days===0?'اليوم':'بعد '+x.days+' يوم'})`).join('\n'):'لا توجد تنبيهات بعد.'}
+function addShift(){if(!val('shiftName')||!val('shiftDate')){toast('اكتب الاسم والتاريخ');return}const items=loadShift();items.push({type:val('shiftType'),name:val('shiftName'),date:val('shiftDate')});saveShift(items);renderShift()}
+function seedShift(){const f=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};saveShift([{type:'فحص طفاية',name:'طفاية مكبس ٧ — مثال',date:f(-1)},{type:'تصريح عمل',name:'تصريح صيانة — مثال',date:f(0)},{type:'تدريب سلامة',name:'تدريب الوردية — مثال',date:f(5)}]);renderShift()}
+function clearShift(){saveShift([]);renderShift()}
+
+/* 5 Hazard photo */
+const hazardData={
+ ppe:{ar:'مهمات وقاية ناقصة',en:'Missing PPE',steps:'وقف المهمة، وفّر مهمات الوقاية المناسبة، وتأكد من لبسها وملاءمتها قبل الاستئناف.'},
+ oil:{ar:'تسرب زيت / انزلاق',en:'Oil leak / slip hazard',steps:'حوّط المنطقة، اعزل مصدر التسرب، نظّف بمواد امتصاص معتمدة، وتخلص من المخلفات بأمان.'},
+ guard:{ar:'حاجز ماكينة مفقود',en:'Missing machine guard',steps:'أوقف الماكينة واعزل الطاقة وعلّق بطاقة، وركّب الحاجز وتحقق منه قبل التشغيل.'},
+ electric:{ar:'كهرباء مكشوفة',en:'Exposed electrical parts',steps:'ابعد الأشخاص، اعزل الدائرة بواسطة مختص، واقفل وعلّق بطاقة حتى الإصلاح والاختبار.'},
+ confined:{ar:'مكان مغلق',en:'Confined space',steps:'امنع الدخول، تحقق من التصريح وقياس الغازات والمراقب وخطة الإنقاذ قبل أي دخول.'},
+ height:{ar:'عمل على ارتفاع',en:'Work at height',steps:'أوقف العمل، وفّر وسيلة وصول آمنة ونظام منع سقوط مفحوص ونقطة تثبيت معتمدة.'},
+ fire:{ar:'حريق / طفاية',en:'Fire / extinguisher issue',steps:'أخلِ المنطقة عند الخطر، فعّل الإنذار، ولا تستخدم طفاية غير مناسبة أو منتهية.'},
+ chemical:{ar:'كيماويات',en:'Chemical hazard',steps:'اعزل المادة، راجع SDS، استخدم مهمات الوقاية المناسبة، وسمِّ العبوة وافصل غير المتوافق.'}
+};
+function assessHazard(d){const score=d.like*d.sev;const h=hazardData[d.type];return{score,level:riskLabel(score),...h,urgent:d.live==='live'&&score>=12}}
+function runHazard(){const d={type:val('hazardType'),place:val('hazardPlace'),people:val('hazardPeople'),live:val('hazardLive'),like:num('hazardLike')||1,sev:num('hazardSev')||1};const r=assessHazard(d);
+ $('hazardOut').textContent=`نتيجة مبدئية من إجاباتك — ليست تحليلًا للصورة\nالخطر: ${r.ar}\nالمكان: ${d.place}\nالمعرضون: ${d.people}\nالحالة: ${d.live==='live'?'شغال الآن':'متوقف ومعزول'}\nالخطورة: ${r.score}/25 — ${r.level}${r.urgent?'\n⚠️ أولوية فورية: أوقف واعزل وبلّغ الآن.':''}\n\nخطوات فورية:\n${r.steps}\n\nEnglish summary:\nHazard: ${r.en} at ${d.place}. Risk rating: ${r.score} — ${r.level}. Immediate action and follow-up are required before closing the report.`}
+
+/* 6 Catalog */
+function parseCatalog(text){return String(text||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());return{name:p[0]||'',price:p[1]||'',desc:p[2]||''}}).filter(x=>x.name)}
+function waNumber(phone){let p=String(phone||'').replace(/\D/g,'');if(p.startsWith('0'))p='20'+p.slice(1);return p}
+function catalogText(business,phone,items){return `${business}\nاطلب واتساب: ${phone}\n\n`+items.map((x,i)=>`${i+1}. ${x.name} — ${x.price}\n${x.desc}`).join('\n\n')+'\n\nابعت اسم المنتج وهنأكد السعر والتوفر قبل التنفيذ.'}
+function runCatalog(){const items=parseCatalog(val('catItems'));const phone=waNumber(val('catPhone'));
+ $('catalogGrid').innerHTML=items.map(x=>`<div class="catalog-item"><h3>${esc(x.name)}</h3><div class="price">${esc(x.price)}</div><p>${esc(x.desc)}</p><a class="btn green" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${encodeURIComponent('أهلا، عايز أطلب: '+x.name)}">اطلب واتساب</a></div>`).join('');
+ $('catalogText').textContent=catalogText(val('catBusiness'),val('catPhone'),items)}
+function downloadCatalog(){const items=parseCatalog(val('catItems'));const phone=waNumber(val('catPhone'));
+ const html=`<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(val('catBusiness'))}</title><style>body{font-family:system-ui,Tahoma;background:#07131f;color:#fff;margin:0;padding:24px}.wrap{max-width:900px;margin:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{background:#10283d;border:1px solid #28506f;border-radius:18px;padding:18px}.price{color:#ffd166;font-size:26px;font-weight:900}a{display:inline-block;background:#25d366;color:#052b16;padding:11px 16px;border-radius:999px;font-weight:900;text-decoration:none}</style><div class="wrap"><h1>${esc(val('catBusiness'))}</h1><div class="grid">${items.map(x=>`<div class="card"><h2>${esc(x.name)}</h2><div class="price">${esc(x.price)}</div><p>${esc(x.desc)}</p><a href="https://wa.me/${phone}?text=${encodeURIComponent('أهلا، عايز أطلب: '+x.name)}">اطلب واتساب</a></div>`).join('')}</div><p>الأسعار والتوفر يتأكدان قبل التنفيذ.</p></div></html>`;
+ downloadText('ahmos_catalog.html',html,'text/html;charset=utf-8')}
+
+/* 7 Training */
+const trainingData={
+ ppe:{title:'مهمات الوقاية PPE',script:'مهمات الوقاية آخر خط دفاع، مش أول حل. اختار المهمة المناسبة للخطر، افحصها قبل اللبس، والبسها صح طول المهمة. لو تالفة أو مش مناسبة، وقف وبلغ المشرف.',points:['قيّم الخطر واختر PPE المناسبة','افحص قبل الاستخدام','البسها صح وطوال المهمة','استبدل التالف وبلّغ'],quiz:[['أول خطوة قبل لبس PPE؟',['فحصها واختيار المناسبة','لبس أي واحدة','تجاهل التلف'],0],['لو الخوذة مشروخة؟',['أكمل الشغل','أوقف وأبلغ وأستبدلها','ألصقها'],1],['PPE تعتبر؟',['بديل إزالة الخطر','آخر خط دفاع','اختيارية'],1]]},
+ loto:{title:'عزل الطاقة LOTO',script:'قبل الصيانة: بلغ، حدد مصادر الطاقة، أوقف، اعزل، اقفل وعلق بطاقة، فرغ الطاقة المخزنة، وتأكد من انعدام الطاقة قبل الشغل.',points:['تحديد كل مصادر الطاقة','عزل وقفل وبطاقة','تفريغ الطاقة المخزنة','تحقق من انعدام الطاقة'],quiz:[['بعد العزل والقفل؟',['أبدأ فورًا','أفرغ وأتحقق من انعدام الطاقة','أشيل القفل'],1],['مين يشيل القفل؟',['أي عامل','صاحب القفل حسب الإجراء','المشرف دائمًا'],1],['الطاقة المخزنة تشمل؟',['ضغط وحرارة وحركة','كهرباء فقط','لا شيء'],0]]},
+ confined:{title:'الأماكن المغلقة',script:'ممنوع دخول مكان مغلق من غير تصريح وقياس غازات ومراقب بره وخطة إنقاذ جاهزة. لو الإنذار ضرب، اخرج فورًا وما تدخلش تنقذ من غير تجهيز.',points:['تصريح دخول ساري','قياس غازات وتهوية','مراقب خارجي','خطة ومعدات إنقاذ'],quiz:[['قبل الدخول لازم؟',['تصريح وقياس غازات','دخول سريع','إغلاق التهوية'],0],['المراقب مكانه؟',['داخل المكان','خارج المكان','بعيد عن الموقع'],1],['عند إنذار الغاز؟',['أكمل دقيقة','أخرج فورًا','أدخل للإنقاذ بلا تجهيز'],1]]},
+ electric:{title:'السلامة الكهربائية',script:'عامل أي سلك كأنه مكهرب لحد ما مختص يعزل ويختبر. ابعد الميه، ما تلمسش أجزاء مكشوفة، وبلغ الصيانة الكهربائية فورًا.',points:['اعتبره مكهربًا حتى الاختبار','عزل بواسطة مختص','إبعاد الماء','إبلاغ فوري عن التلف'],quiz:[['سلك مكشوف؟',['ألمسه بحذر','أبعد وأبلغ مختصًا','أغطيه بيدي'],1],['الماء مع الكهرباء؟',['آمن','خطر ويجب إبعاده','يقلل الخطر'],1],['التأكد من انعدام الجهد يكون؟',['بالنظر','بجهاز اختبار مناسب ومختص','بلمسة سريعة'],1]]}
+};
+let trainInterval=null;
+function renderTraining(){const d=trainingData[val('trainTopic')];$('trainOut').textContent=d.title+'\n\n'+d.points.map((p,i)=>(i+1)+'. '+p).join('\n')+'\n\nالشرح:\n'+d.script;
+ $('quizBox').innerHTML=d.quiz.map((q,qi)=>`<div class="menu-item" style="margin:10px 0"><b>${qi+1}. ${esc(q[0])}</b>${q[1].map((a,ai)=>`<label class="check"><input type="radio" name="quiz${qi}" value="${ai}"> ${esc(a)}</label>`).join('')}</div>`).join('')}
+function startTraining(){renderTraining();let left=60;$('trainTimer').textContent=left;clearInterval(trainInterval);trainInterval=setInterval(()=>{left--;$('trainTimer').textContent=Math.max(0,left);if(left<=0)clearInterval(trainInterval)},1000)}
+function gradeQuiz(topic,answers){const d=trainingData[topic];return answers.reduce((s,a,i)=>s+(a===d.quiz[i][2]?1:0),0)}
+function gradeTraining(){const topic=val('trainTopic');const answers=trainingData[topic].quiz.map((_,i)=>{const e=document.querySelector(`input[name="quiz${i}"]:checked`);return e?Number(e.value):-1});const score=gradeQuiz(topic,answers);const name=val('trainName')||'المتدرب';
+ if(score>=2){$('certBox').style.display='block';$('certBox').innerHTML=`<h2>شهادة إتمام توعية داخلية</h2><p>تشهد أداة أحمس بأن</p><h3>${esc(name)}</h3><p>أتم تدريب 60 ثانية في: <b>${esc(trainingData[topic].title)}</b></p><p>النتيجة: ${score} من 3 — التاريخ: ${new Date().toISOString().slice(0,10)}</p><p class="small">شهادة توعية داخلية، ليست اعتمادًا رسميًا.</p><button type="button" onclick="window.print()">اطبع الشهادة</button>`}
+ else{$('certBox').style.display='block';$('certBox').innerHTML=`<h3>النتيجة ${score} من 3</h3><p>راجع النقاط وحاول مرة ثانية قبل الشهادة.</p>`}}
+
+/* 8 Replies */
+function classifyComment(text){const t=normalizeAr(text);
+ if(/غالي|سعر|بكام|كام/.test(t))return'price';if(/توصيل|شحن|يوصل|امتى|متي/.test(t))return'delivery';
+ if(/وحش|سيئ|مشكله|شكوي|تاخير|غلط/.test(t))return'complaint';if(/فين|مكان|عنوان|لوكيشن/.test(t))return'location';
+ if(/موجود|متاح|فيه|عندك/.test(t))return'availability';if(/حلو|جميل|ممتاز|شكرا|برافو/.test(t))return'praise';return'general'}
+function buildReplies(comment,business,price,tone){const kind=classifyComment(comment);const p=price||'السعر بيتأكد حسب التفاصيل';
+ const map={
+ price:[`أهلا بيك 🌹 ${p}. ابعتلنا تفاصيل طلبك وهنأكدلك السعر النهائي قبل أي تنفيذ.`,`السعر ${p}، ولو تبعت التفاصيل نحسبها لك بدقة من غير مفاجآت.`,`تمام يا فندم، ${p}. تحب نبدأ بعينة/تفاصيل صغيرة الأول؟`],
+ delivery:[`أهلا بيك، مدة التنفيذ والتسليم بتتأكد حسب الطلب والمواد الجاهزة. ابعتلنا التفاصيل وهنقولك موعد واضح قبل ما نبدأ.`,`تمام، هنأكد موعد التسليم بعد مراجعة الطلب، ومش هنوعد بموعد غير لما نكون جاهزين له.`,`ابعت التفاصيل على واتساب وهنرد عليك بالمدة والسعر معًا.`],
+ complaint:[`حقك علينا، آسفين إن التجربة ما كانتش على المستوى المطلوب. ابعتلنا التفاصيل على الخاص وهنراجعها ونصلح اللي نقدر عليه.`,`شكرًا إنك قلت لنا، دي ملحوظة مهمة. هنراجع المشكلة ونرد عليك بحل واضح.`,`نعتذر لحضرتك، وهنسجل الملاحظة ونراجعها مع الفريق. ابعتلنا رقم/تفاصيل الطلب على الخاص.`],
+ location:[`أهلا بيك، ابعتلنا منطقتك وهنقولك أقرب طريقة للطلب أو التسليم.`,`تمام، التعامل والطلب عن طريق واتساب، وهنأكد إمكانية الخدمة في منطقتك قبل التنفيذ.`,`ابعت المدينة أو المنطقة وهنرد عليك بالتفاصيل.`],
+ availability:[`أهلا بيك، ابعتلنا الصنف أو الخدمة المطلوبة وهنأكد التوفر والسعر قبل التنفيذ.`,`تمام، هنشيك على التوفر ونرد عليك، ومش هنأكد طلب غير لما نتأكد.`,`ابعتلنا التفاصيل على واتساب وهنقولك المتاح والبديل لو فيه.`],
+ praise:[`شكرًا جدًا لكلامك الحلو 🌹 ده بيشجعنا نكمل ونطور.`,`تسلم يا فندم، سعداء إن الشغل عجبك.`,`ألف شكر، ولو احتجت حاجة تانية إحنا جاهزين.`],
+ general:[`أهلا بيك في ${business} 🌹 ابعتلنا تفاصيل طلبك وهنرد عليك بالسعر والمدة.`,`تمام يا فندم، ابعت التفاصيل وهنساعدك تختار الأنسب.`,`شكرًا لتواصلك، كلمنا واتساب وهنرد عليك بسرعة.`]};
+ let arr=map[kind];if(tone==='short')arr=arr.map(x=>x.split('،')[0]+'.');if(tone==='formal')arr=arr.map(x=>x.replace('أهلا بيك','أهلًا بحضرتك').replace('ابعتلنا','يرجى إرسال'));
+ return{kind,replies:arr}}
+function runReplies(){const r=buildReplies(val('commentText'),val('replyBusiness'),val('replyPrice'),val('replyTone'));$('replyOut').textContent='التصنيف: '+r.kind+'\n\n'+r.replies.map((x,i)=>(i+1)+'. '+x).join('\n\n')}
+
+/* 9 Quote */
+const quotePrices={ad30:{name:'إعلان 30 ثانية',price:150,note:'هوك وسكريبت وصوت مصري وكابشن وتعديل واحد'},bulk10:{name:'فيديو كمية حتى 10 ثواني',price:250,note:'تعديل واحد لكل فيديو'},bulk20:{name:'باقة 20 فيديو أسبوعيًا',price:4500,note:'دفع مقدم وتعديل واحد لكل فيديو'},design5:{name:'5 تصميمات',price:300,note:'تصميمات سوشيال/منيو حسب المواد'},safety:{name:'مساعد سلامة للشركات',price:1999,note:'نسخة باسم الشركة مرة واحدة'},custom:{name:'خدمة مخصصة',price:0,note:'حسب الاتفاق'}};
+function calcQuote(service,qty,custom,rush){const s=quotePrices[service];const unit=service==='custom'?custom:s.price;const subtotal=unit*qty;const total=subtotal*(1+rush/100);return{name:s.name,note:s.note,unit,qty,subtotal,rush,total,deposit:total/2}}
+function runQuote(){const q=calcQuote(val('quoteService'),Math.max(1,num('quoteQty')),num('quoteCustom'),num('quoteRush'));const client=val('quoteClient')||'العميل';
+ $('quoteOut').textContent=`عرض سعر — أحمس\nإلى: ${client}\nالخدمة: ${q.name}\nالكمية: ${q.qty}\nسعر الوحدة: ${money(q.unit)} جنيه\nالإجمالي قبل الاستعجال: ${money(q.subtotal)} جنيه${q.rush?`\nاستعجال: +${q.rush}%`:''}\nالإجمالي: ${money(q.total)} جنيه\nالدفع: ${q.total>=4500?'مقدمًا بالكامل للباقة':'50% عربون = '+money(q.deposit)+' جنيه، والباقي قبل الماستر النظيف'}\nمدة التسليم المقترحة: ${num('quoteDays')||1} يوم بعد تأكيد الدفع والمواد\nيشمل: ${q.note}\n\nالسعر النهائي يتأكد بعد مراجعة المواد والمدة المطلوبة. العرض ساري 7 أيام.\nللحجز واتساب: 01277793709`}
+
+/* 10 Client card */
+function clientSummary(d){const balance=Math.max(0,d.total-d.paid);const pct=d.total?Math.round(d.paid/d.total*100):0;return{balance,pct,ready:d.checks===4&&balance>=0}}
+function runClient(){const checks=document.querySelectorAll('.delivery-check:checked').length;const d={name:val('clientName')||'العميل',project:val('clientProject')||'المشروع',status:val('clientStatus'),total:num('clientTotal'),paid:num('clientPaid'),deadline:val('clientDeadline')||'غير محدد',files:val('clientFiles')||'لا ملفات بعد',checks};const s=clientSummary(d);
+ $('clientOut').textContent=`بطاقة عميل وتسليم — أحمس\nالعميل: ${d.name}\nالمشروع: ${d.project}\nالحالة: ${d.status}\nموعد التسليم: ${d.deadline}\nالإجمالي: ${money(d.total)} جنيه\nالمدفوع: ${money(d.paid)} جنيه (${s.pct}%)\nالباقي: ${money(s.balance)} جنيه\nفحص التسليم: ${checks}/4\n\nملفات التسليم:\n${d.files}\n\nرسالة متابعة:\nأهلا ${d.name}، مشروع ${d.project} حالته دلوقتي: ${d.status}. موعد التسليم المقترح ${d.deadline}، والباقي ${money(s.balance)} جنيه. لو فيه تعديل أو مادة ناقصة ابعتهالي هنا.\n\nرسالة تسليم:\nأهلا ${d.name}، ${d.project} جاهز للمراجعة. هبعتلك النسخة والكابشن، وبعد اعتمادك وتسوية الباقي ${money(s.balance)} جنيه تستلم الماستر النظيف.`}
+function saveClient(){runClient();localStorage.setItem('ahmos_client_card_v1',$('clientOut').innerText);toast('اتحفظت البطاقة محليًا')}
+
+/* 11 Product post */
+function buildPost(d){const offer=d.offer?` ${d.offer}.`:'';const tag=d.brand.replace(/\s+/g,'');
+ return `منشور منتج — ${d.brand}\n\nكابشن 1:\n${d.product} وصلت 😍 ${d.benefit}.${offer} اطلبها دلوقتي في ${d.city}.\n\nكابشن 2:\nلو بتدور على حاجة تجمع اللمة، جرّب ${d.product} من ${d.brand}. ${d.benefit}.\n\nكابشن 3:\nسؤال سريع: ${d.product} تتاكل لوحدك ولا مع اللمة؟ 👇\n\nأول تعليق:\nاكتب «عايز» وهنبعتلك التفاصيل والسعر المؤكد.\n\nهاشتاجات:\n#${tag} #${d.city} #مصر #أكل #منتجات\n\nنص مقترح على التصميم:\nعنوان كبير أعلى الصورة: ${d.product}\nسطر أصغر: ${d.benefit}\nزر/شريط سفلي: اطلب دلوقتي\n\nملحوظة: لا تنشر سعرًا أو عرضًا غير مؤكد من صاحب النشاط.`}
+function runPost(){$('postOut').textContent=buildPost({brand:val('postBrand'),product:val('postProduct'),benefit:val('postBenefit'),city:val('postCity'),offer:val('postOffer')})}
+
+/* 12 Hook test */
+function buildHooks(d){const proof=d.proof?`\nالدليل المؤكد: ${d.proof}`:'';
+ return `اختبار هوك — ${d.product}\nالجمهور: ${d.audience}\nالمشكلة: ${d.pain}\nالنتيجة: ${d.benefit}${proof}\n\nبداية A — صدمة/غلطة:\n«استنى! أكبر غلطة بتخلي ${d.pain} هي أول ثانيتين.»\nالصورة: المنتج/النتيجة تملأ الكادر فورًا، حركة واحدة.\n\nبداية B — سؤال/تحدي:\n«تقدر تقول لي ليه ${d.product} ممكن ${d.benefit}؟»\nالصورة: وجه/منتج قريب وسؤال مكتوب كبير.\n\nبداية C — قبل/بعد:\n«قبل: ${d.pain}. بعد: ${d.benefit}.»\nالصورة: قطع سريع قبل/بعد في أول ثانيتين.\n\nخطة الاختبار:\n- نفس المنتج والمدة والكابشن قدر الإمكان، وغيّر البداية فقط.\n- انشر في أوقات متقاربة أو جرّب نسخًا لجمهور مشابه.\n- قارن: توقف أول ثانيتين، متوسط المشاهدة، إكمال الفيديو، التعليقات، الرسائل/الطلبات.\n- الفائز يتعاد استخدامه، والخاسر يتعدل فيه عنصر واحد فقط.\n- لا تحكم من المشاهدات وحدها لو الهدف مبيعات.`}
+function runHooks(){$('hookOut').textContent=buildHooks({product:val('hookProduct'),pain:val('hookPain'),benefit:val('hookBenefit'),audience:val('hookAudience'),proof:val('hookProof')})}
+
+/* 13 Invoice */
+function parseInvoice(text){return String(text||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split('|').map(x=>x.trim());const qty=Number(p[1])||1;const price=Number(p[2])||0;return{name:p[0]||'بند',qty,price,total:qty*price}})}
+function calcInvoice(items,discount,paid,depositPct){const subtotal=items.reduce((s,x)=>s+x.total,0);const total=Math.max(0,subtotal-discount);const depositDue=total*depositPct/100;return{subtotal,discount,total,paid,balance:Math.max(0,total-paid),depositDue,depositRemaining:Math.max(0,depositDue-paid)}}
+function runInvoice(){const items=parseInvoice(val('invItems'));const r=calcInvoice(items,num('invDiscount'),num('invPaid'),num('invDepositPct'));
+ $('invoiceOut').textContent=`فاتورة / مطالبة — أحمس\nرقم: ${val('invNo')}\nالعميل: ${val('invClient')||'العميل'}\nالتاريخ: ${new Date().toISOString().slice(0,10)}\nاستحقاق الباقي: ${val('invDue')||'عند التسليم'}\n\nالبنود:\n${items.map((x,i)=>`${i+1}. ${x.name} — ${x.qty} × ${money(x.price)} = ${money(x.total)} جنيه`).join('\n')}\n\nالمجموع: ${money(r.subtotal)} جنيه\nالخصم: ${money(r.discount)} جنيه\nالإجمالي: ${money(r.total)} جنيه\nالعربون المطلوب (${num('invDepositPct')}%): ${money(r.depositDue)} جنيه\nالمدفوع: ${money(r.paid)} جنيه\nباقي العربون: ${money(r.depositRemaining)} جنيه\nالباقي الكلي: ${money(r.balance)} جنيه\n\nملحوظة: إيصال تشغيلي، وليس فاتورة ضريبية رسمية. الشغل يبدأ بعد تأكيد العربون والمواد.`}
+
+/* 14 Follow-up */
+function followupPlan(status,lastDate,value,today=new Date()){const base=new Date(today);base.setHours(0,0,0,0);const last=lastDate?new Date(lastDate+'T00:00:00'):base;const days=Math.max(0,Math.round((base-last)/86400000));
+ const priority=(status==='deposit'||value>=1000||days>=7)?'عالية':days>=3?'متوسطة':'عادية';
+ const next=new Date(base);next.setDate(next.getDate()+(priority==='عالية'?1:priority==='متوسطة'?2:3));
+ return{days,priority,next:next.toISOString().slice(0,10)}}
+function runFollowup(){const p=followupPlan(val('folStatus'),val('folDate'),num('folValue'));const c=val('folClient')||'العميل';const s=val('folService');
+ $('followupOut').textContent=`خطة متابعة — ${c}\nالخدمة: ${s}\nآخر تواصل من: ${p.days} يوم\nالأولوية: ${p.priority}\nالمتابعة المقترحة: ${p.next}\n\nرسالة 1 — خفيفة:\nأهلا ${c}، حبيت أطمن وصلتك تفاصيل ${s} ولا تحب ألخصها لك في سطرين؟\n\nرسالة 2 — قيمة:\nأهلا ${c}، أقدر أبدأ بعينة/خطوة صغيرة عشان تشوف الأسلوب قبل ما تلتزم بباقة كاملة. تحب نبدأ بإيه؟\n\nرسالة 3 — إغلاق مهذب:\nأهلا ${c}، لو التوقيت مش مناسب دلوقتي تمام، هقفل المتابعة من عندي. ولو احتجت ${s} بعدين ابعتلي وأنا جاهز.\n\nقاعدة: رسالة واحدة في المرة، ولو طلب وقف التواصل وقّف فورًا.`}
+function saveFollowup(){runFollowup();localStorage.setItem('ahmos_followup_v1',$('followupOut').innerText);toast('اتحفظت المتابعة محليًا')}
+
+/* 15 Credit */
+function calcCredit(d){const base=d.videos*d.shots*d.seconds;const total=Math.ceil(base*(1+d.retry/100));const quotaTotal=d.quota*d.accounts;const perVideo=Math.ceil(d.shots*d.seconds*(1+d.retry/100));const maxVideos=perVideo?Math.floor(quotaTotal/perVideo):0;const revenue=d.videos*d.price;const genCost=total*d.cost;return{base,total,quotaTotal,perVideo,maxVideos,shortage:Math.max(0,total-quotaTotal),revenue,genCost,margin:revenue-genCost}}
+function runCredit(){const d={videos:Math.max(1,num('credVideos')),shots:Math.max(1,num('credShots')),seconds:Math.max(1,num('credSeconds')),retry:num('credRetry'),quota:num('credQuota'),price:num('credPrice'),cost:num('credCost'),accounts:Math.max(1,num('credAccounts'))};const r=calcCredit(d);
+ $('creditOut').textContent=`حاسبة كريديت التوليد\nالفيديوهات: ${d.videos} × ${d.shots} لقطة × ${d.seconds} ثانية = ${r.base} ثانية أساسية\nمع إعادة توليد ${d.retry}%: ${r.total} ثانية/وحدة كريديت مطلوبة\nالحصة المتاحة: ${r.quotaTotal} (${d.quota} × ${d.accounts} حساب/حصة)\nالاستهلاك للفيديو الواحد تقريبًا: ${r.perVideo}\nأقصى فيديوهات بالحصة: ${r.maxVideos}\n${r.shortage?`⚠️ ناقص ${r.shortage} ثانية/وحدة — لا توعد بالكمية دي قبل حصة إضافية أو دفع العميل مقدمًا.`:'✅ الحصة تكفي حسب التقدير.'}\n\nإيراد البيع المتوقع: ${money(r.revenue)} جنيه\nتكلفة التوليد المدخلة: ${money(r.genCost)} جنيه\nالهامش قبل وقتك ومصاريف أخرى: ${money(r.margin)} جنيه\n\nراجع رصيد المنصة الحقيقي قبل تأكيد الطلب.`}
+
+/* 16 Hook bank */
+const hookBank=[
+ ['food','استنى! {product} دي هتخلي اللمة كلها تقف عندها.'],['food','أكبر غلطة وانت بتطلب {product} إنك تختار الحجم الغلط.'],['food','قبل ما تطلب، شوف {product} وهي {benefit}.'],['food','لو جعان بجد، أول لقطة دي مش هتعدي عليك.'],
+ ['ads','إعلانك بيعدي؟ المشكلة غالبًا في أول ثانيتين.'],['ads','صورة منتج واحدة ممكن تتحول لإعلان 8 ثواني.'],['ads','قبل ما تصرف على إعلان، اختبر 3 بدايات.'],['ads','العميل مش بيكره الإعلان، بيكره البداية المملة.'],
+ ['safety','ثانية استسهال ممكن تكلفك عمرك.'],['safety','قبل ما تشغل الماكينة، اسأل: الحاجز فين؟'],['safety','الخوذة مش منظر، دي آخر خط دفاع.'],['safety','لو شفت الخطر وسكت، بقيت جزء منه.'],
+ ['sales','عايز عميل يرد؟ اديله سبب واضح في أول سطر.'],['sales','السعر من غير قيمة بيخوف، والقيمة من غير سعر بتتوه.'],['sales','عينة صغيرة صح أحسن من وعد كبير فاضي.'],['sales','آخر مرة عميل سكت، كان محتاج متابعة مش خصم.'],
+ ['drama','الأكل برد يا كريم، وانت لسه مشغول؟'],['drama','بيضحك مع الكل، ودمعته دايمًا على خده.'],['drama','ساب البشر كلهم وراح يكلم الآلة.'],['drama','آخر مرة كلمت أمك إمتى؟']
+];
+function filterHooks(cat,search,product,benefit,own=[]){const all=hookBank.concat(own.map(x=>['own',x]));const q=normalizeAr(search);
+ return all.filter(([c,h])=>(cat==='all'||c===cat||c==='own')&&(!q||normalizeAr(h).includes(q))).map(([c,h])=>({cat:c,text:h.replaceAll('{product}',product).replaceAll('{benefit}',benefit)}))}
+function ownHooks(){try{return JSON.parse(localStorage.getItem('ahmos_own_hooks_v1')||'[]')}catch(e){return[]}}
+function runHookBank(){const r=filterHooks(val('bankCat'),val('bankSearch'),val('bankProduct'),val('bankBenefit'),ownHooks());
+ $('bankOut').textContent=r.length?r.map((x,i)=>`${i+1}. [${x.cat}] ${x.text}`).join('\n'):'لا توجد هوكات مطابقة. جرّب كلمة أبسط.'}
+function addOwnHook(){const h=val('bankOwn');if(!h){toast('اكتب الهوك أولًا');return}const arr=ownHooks();arr.push(h);localStorage.setItem('ahmos_own_hooks_v1',JSON.stringify(arr));$('bankOwn').value='';runHookBank();toast('اتحفظ الهوك محليًا')}
+
+/* 17 Prompt gate */
+function checkPrompt(text){const t=String(text||'');const low=t.toLowerCase();const checks=[
+ ['نسبة/اتجاه واضح',/9:16|vertical|16:9|horizontal|square|1:1/.test(low)],
+ ['هوك أول فريم/ثانية',/first frame|first second|opening|hook|extreme close/.test(low)],
+ ['قفل منتج/شخصية',/exact|preserve|same face|same product|reference|do not redesign|consistent/.test(low)],
+ ['حركة كاميرا واحدة/محدودة',/one .*camera|single .*move|smooth push|static camera|slow zoom/.test(low)],
+ ['صوت/حوار محدد',/voice|dialogue|says|audio|sound/.test(low)],
+ ['نهاية/دعوة واضحة',/end|final|hero shot|call to action|cta|question/.test(low)],
+ ['سلبيات',/no watermark|no text|no logo|no morphing|negative|avoid/.test(low)],
+ ['مدة محددة',/\b\d+[\s-]*(s|sec|second)/.test(low)]];
+ const score=checks.filter(x=>x[1]).length;return{score,total:checks.length,checks,verdict:score>=7?'جاهز لاختبار لقطة واحدة':score>=5?'قريب — صلّح الناقص قبل التوليد':'لا تولّد بعد — البرومبت ناقص عناصر أساسية'}}
+function runPromptGate(){const r=checkPrompt(val('promptText'));
+ $('promptOut').textContent=`فحص برومبت قبل التوليد\nالنتيجة: ${r.score}/${r.total}\nالحكم: ${r.verdict}\n\n`+r.checks.map(x=>`${x[1]?'✅':'❌'} ${x[0]}`).join('\n')+'\n\nقبل الكريديت: صورة مرجعية واضحة، لقطة اختبار واحدة، مراجعة فريمات، وعدم وعد العميل بنتيجة مطابقة 100%.'}
+
+/* 18 Safety rates */
+function calcRates(hours,lti,recordable){return{ltifr:hours?lti*1000000/hours:0,trir:hours?recordable*200000/hours:0}}
+function runRates(){const h=num('rateHours'),l=num('rateLti'),r=num('rateRecordable');const x=calcRates(h,l,r);
+ $('ratesOut').textContent=`مؤشرات السلامة\nساعات العمل: ${money(h)}\nLTI: ${l}\nحالات قابلة للتسجيل: ${r}\n\nLTIFR = LTI × 1,000,000 ÷ ساعات العمل = ${x.ltifr.toFixed(2)}\nTRIR = الحالات القابلة للتسجيل × 200,000 ÷ ساعات العمل = ${x.trir.toFixed(2)}\n\nراجع تعريف الحالات وساعات المقاولين حسب نظام شركتك قبل الاعتماد الرسمي.`}
+
+/* 19 Weekly plan */
+const weeklyTemplates={
+ clients:[['عينة إعلان 8 ثواني','استنى! صورة واحدة عملت الإعلان ده','تحب عينة لمنتجك؟'],['قبل/بعد مونتاج','الفرق بين فيديو بيعدي وفيديو بيوقفك','أي نسخة وقفتك؟'],['سعر وخدمة واضحة','إعلان 30 ثانية بكام وليه؟','ابعت منتجك ونحسبها'],['غلطة إعلان شائعة','أكبر غلطة في أول ثانيتين','بتعملها في إعلانك؟'],['عرض باقة كمية','20 فيديو من غير ما تحرق ميزانيتك','محتاج كام فيديو أسبوعيًا؟'],['كواليس تنفيذ','من صورة منتج لباقة إعلان','تحب تشوف الخطوات؟'],['سؤال عملاء','إيه أصعب حاجة في تسويق محلك؟','اكتب مشكلتك']],
+ safety:[['خطر يومي','ثانية استسهال ممكن تكلفك عمرك','منشن زميلك اللي بيستسهل'],['معدة وقاية','الخوذة مش منظر','بتلبسها صح؟'],['تصريح عمل','قبل الشغل، التصريح فين؟','مين بيوقف الشغل الخطر؟'],['حادث وشيك','المرة دي عدت، المرة الجاية؟','بلغت عن Near Miss قبل كده؟'],['عزل طاقة','الماكينة ساكتة مش معناها آمنة','بتقفل وبتعلق بطاقة؟'],['فحص سريع','3 حاجات تبص عليها قبل الوردية','إيه أول حاجة بتشيك عليها؟'],['سؤال سلامة','إيه أخطر عادة في موقعك؟','اكتبها في تعليق']],
+ food:[['صينية اللمة','اللمة كبيرة؟ الصينية دي معمولة عشانها','تكفي كام واحد عندكم؟'],['مشويات طازجة','صوت الشوي ده مش هيعدي','مزاجك مشويات ولا طواجن؟'],['طاجن دافي','الطاجن ده بيتشارك ولا لوحدك؟','تختار إيه؟'],['بوكس مناسبة','مناسبتك من غير ما تشيل هم الأكل','عدد ضيوفك كام؟'],['كوفي وحلو','بعد الأكل، القعدة لسه مخلصتش','قهوة ولا حلو؟'],['عرض مؤكد','عرض اليوم بعد تأكيد صاحب المكان','تحب نحجز لك؟'],['سؤال جمهور','أكتر أكلة بتحبها عندنا إيه؟','اكتب اسمها']],
+ drama:[['مكالمة أم','الأكل برد يا كريم','آخر مرة كلمت أمك إمتى؟'],['ضحكة موجوعة','بيضحك مع الكل ودمعته على خده','مين بيضحك وهو موجوع؟'],['رجل والآلة','ساب البشر وراح يكلم الآلة','الآلة قالت له إيه؟'],['قرار صعب','لو مكانك، هتختار إيه؟','اكتب اختيارك'],['رسالة لم ترسل','كتب الرسالة ومسحها 10 مرات','تبعتها ولا لا؟'],['عودة للبيت','رجع بعد غياب، بس الباب كان مقفول','هيعمل إيه؟'],['سؤال الحلقة','إيه الجملة اللي مش قادر تقولها؟','اكتب كلمة واحدة']]}
+function buildWeekly(goal,brand,days){const arr=weeklyTemplates[goal].slice(0,Math.max(1,Math.min(7,days)));
+ return `خطة نشر أسبوعية — ${brand}\nالهدف: ${goal}\n\n`+arr.map((x,i)=>`يوم ${i+1}: ${x[0]}\nالهوك: ${x[1]}\nسؤال النهاية: ${x[2]}\nالقياس: توقف أول ثانيتين + متوسط مشاهدة + تعليقات + رسائل/طلبات`).join('\n\n')+'\n\nقاعدة أحمس: لا تنشر حلقة ضعيفة لمجرد الجدول. راجع أرقام كل منشور واصلح نقطة واحدة في اللي بعده.'}
+function runWeekly(){$('weeklyOut').textContent=buildWeekly(val('planGoal'),val('planBrand'),num('planDays')||5)}
+
+/* 20 Terms */
+const safetyTerms=[
+ ['تصريح عمل','Permit to Work (PTW)','Work shall not start without a valid permit to work.'],
+ ['عزل الطاقة وقفل وبطاقة','Lockout / Tagout (LOTO)','The equipment was isolated, locked out, and tagged before maintenance.'],
+ ['مكان مغلق','Confined Space','Confined-space entry requires a permit, gas testing, an attendant, and rescue arrangements.'],
+ ['مهمات وقاية شخصية','Personal Protective Equipment (PPE)','Workers shall wear the required PPE for the task.'],
+ ['حادث وشيك','Near Miss','The near miss was reported and investigated to prevent recurrence.'],
+ ['تقييم مخاطر','Risk Assessment','The risk assessment shall be reviewed before starting the task.'],
+ ['محاضرة سلامة قصيرة','Toolbox Talk','A toolbox talk was conducted before starting the shift.'],
+ ['طفاية حريق','Fire Extinguisher','Fire extinguishers shall be accessible, inspected, and tagged.'],
+ ['حاجز ماكينة','Machine Guard','Machine guards shall remain in place during operation.'],
+ ['صحيفة بيانات السلامة','Safety Data Sheet (SDS)','The SDS shall be available where chemicals are used or stored.'],
+ ['عمل على ارتفاع','Work at Height','Work at height requires a safe access method and fall protection.'],
+ ['إجراء تصحيحي','Corrective Action','The corrective action shall be verified for effectiveness before closure.'],
+ ['معدل إصابات فقد الوقت','LTIFR','LTIFR is calculated per one million working hours.'],
+ ['معدل الحالات القابلة للتسجيل','TRIR','TRIR is calculated per 200,000 working hours.']
+];
+function searchTerms(q){const t=normalizeAr(q);if(!t)return safetyTerms;return safetyTerms.filter(x=>normalizeAr(x.join(' ')).includes(t))}
+function runTerms(){const r=searchTerms(val('termSearch'));
+ $('termsOut').textContent=r.length?r.map(x=>`${x[0]} = ${x[1]}\n${x[2]}`).join('\n\n'):'لا توجد نتيجة. جرّب: تصريح، LOTO، طفاية، PPE.'}
+
+/* Init */
+function initIdeas(){
+ bindPreview('adImage','adPreview');bindPreview('hazardImage','hazardPreview');bindPreview('postImage','postPreview');
+ const menuUrl='https://hossamahmdy-star.github.io/ahmos-services/ideas.html#talking-menu';if($('menuUrl'))$('menuUrl').textContent=menuUrl;
+ renderMenu();renderShift();renderTraining();runHookBank();runTerms();
+ const rb=$('recBtn'),sb=$('stopRecBtn');if(rb)rb.addEventListener('click',startRecording);if(sb)sb.addEventListener('click',stopRecording);
+ const vf=$('voiceFile');if(vf)vf.addEventListener('change',()=>{const f=vf.files&&vf.files[0];if(!f)return;const a=$('voiceAudio');a.src=URL.createObjectURL(f);a.style.display='block';toast('الصوت اتحمل محليًا، اكتب أو راجع النص')});
+ const tt=$('trainTopic');if(tt)tt.addEventListener('change',renderTraining);
+}
+if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',initIdeas);
+const AhmosIdeas={parseVoiceText,buildVoiceReport,buildAdPack,menuItems,shiftStatus,assessHazard,parseCatalog,catalogText,trainingData,gradeQuiz,classifyComment,buildReplies,calcQuote,clientSummary,buildPost,buildHooks,parseInvoice,calcInvoice,followupPlan,calcCredit,filterHooks,checkPrompt,calcRates,buildWeekly,searchTerms};
+if(typeof window!=='undefined')window.AhmosIdeas=AhmosIdeas;
+if(typeof module!=='undefined')module.exports=AhmosIdeas;
+</script>
+</body>
+</html>
