@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Ahmos eye mark">
+  <title>Ahmos 1 — eye mark (original geometric drawing)</title>
+  <g fill="none" stroke="#C9A227" stroke-width="20" stroke-linecap="round">
+    <path d="M180 360 Q400 180 620 360 Q400 540 180 360 Z"/>
+    <path d="M200 210 Q400 110 600 210"/>
+    <path d="M300 470 L300 620"/>
+    <path d="M430 500 Q620 560 540 660"/>
+  </g>
+  <circle cx="400" cy="360" r="62" fill="#C9A227"/>
+</svg>

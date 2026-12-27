@@ -1,0 +1,2 @@
+ticket_id,date,user,place,device,symptom,impact,steps_tried,error_message,solution,verified_by,status
+IT-0001,2026-12-27,example,office,PC-01,slow boot,work delayed,checked startup apps,,disabled heavy startup,example,closed
