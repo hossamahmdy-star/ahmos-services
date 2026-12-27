@@ -1,0 +1,1 @@
+</main><footer class="site-footer"><div class="wrap"><strong>أحمس — Hossam Hamdy</strong><p>إعلانات قصيرة، تصميم، وأدوات سلامة عربية.</p><p><a href="https://wa.me/201277793709">واتساب 01277793709</a></p></div></footer><?php wp_footer(); ?></body></html>

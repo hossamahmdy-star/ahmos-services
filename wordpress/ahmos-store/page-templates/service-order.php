@@ -1,0 +1,1 @@
+<?php /* Template Name: طلب خدمة أحمس */ get_header(); ?><section class="wrap section"><h1>اطلب خدمة</h1><p class="lead">املأ الطلب، وسنراجع التفاصيل والسعر قبل التنفيذ. لا دفع داخل النموذج.</p><?php echo do_shortcode('[ahmos_service_form]'); ?></section><?php get_footer(); ?>

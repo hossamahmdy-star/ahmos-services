@@ -1,0 +1,1 @@
+<?php /* Template Name: متجر أحمس */ get_header(); ?><section class="wrap section"><h1>المتجر</h1><?php echo do_shortcode('[products limit="24" columns="4" paginate="true"]'); ?></section><?php get_footer(); ?>

@@ -1,0 +1,1 @@
+<?php /* Template Name: دفع أحمس */ get_header(); ?><section class="wrap section"><h1>إتمام الطلب</h1><p class="notice">راجع الطلب والسعر قبل الدفع. بوابات الدفع تُفعّل من إعدادات WooCommerce فقط.</p><?php echo do_shortcode('[woocommerce_checkout]'); ?></section><?php get_footer(); ?>

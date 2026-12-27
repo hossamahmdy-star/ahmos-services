@@ -1,0 +1,29 @@
+/*
+Theme Name: Ahmos Store
+Theme URI: https://github.com/hossamahmdy-star/ahmos-wordpress-templates
+Author: Hossam Hamdy — Ahmos
+Description: Professional Arabic RTL WordPress and WooCommerce theme for Ahmos services and products.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: ahmos-store
+Tags: rtl-language-support, e-commerce, custom-logo, featured-images, translation-ready
+*/
+:root{--ink:#172033;--gold:#c9a227;--burgundy:#6e142e;--cream:#fff8ec;--muted:#667085;--line:#e7dfd2}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.8}
+a{color:var(--burgundy);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{width:min(1180px,92%);margin:auto}.site-header{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.96);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}.brand{font-size:1.5rem;font-weight:900;color:var(--ink)}.brand span{color:var(--gold)}
+.main-nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}.hero{padding:72px 0 48px;background:linear-gradient(135deg,#fff8ec,#f7e8c8)}
+.hero h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.2;margin:.2em 0}.eyebrow{color:var(--burgundy);font-weight:800}.lead{font-size:1.15rem;color:var(--muted);max-width:720px}
+.btn,.button,.wp-block-button__link{display:inline-block;background:var(--burgundy)!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:12px 24px!important;font-weight:800;cursor:pointer}
+.btn.alt{background:var(--gold)!important;color:#241a00!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:36px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 12px 30px rgba(60,40,0,.06)}.price{font-size:1.6rem;font-weight:900;color:var(--burgundy)}
+.section{padding:48px 0}.site-footer{background:#172033;color:#fff;padding:36px 0;margin-top:56px}.site-footer a{color:#f3d27a}
+.woocommerce ul.products{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}.woocommerce ul.products li.product{width:auto!important;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+.woocommerce table.shop_table,.woocommerce-checkout #payment{background:#fff;border-radius:18px}.woocommerce form .form-row input.input-text,.woocommerce form .form-row textarea,select,input[type=text],input[type=email],input[type=tel]{width:100%;padding:12px;border:1px solid #d8d0c2;border-radius:12px;background:#fff}
+.service-form{display:grid;gap:14px;background:#fff;padding:26px;border-radius:22px;border:1px solid var(--line)}.notice{background:#fff3cd;border:1px solid #f0d48a;padding:14px;border-radius:14px}
+@media(max-width:760px){.header-in{align-items:flex-start;flex-direction:column}.main-nav ul{flex-wrap:wrap}.hero{padding-top:42px}}
