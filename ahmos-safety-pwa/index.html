@@ -1,0 +1,1486 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0b5d52">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="سلامة أحمس">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" type="image/png" href="icon.svg">
+
+<title>أداة أحمس الشاملة للسلامة</title>
+<style>
+:root{
+  --bg:#eef2f1; --surface:#ffffff; --surface2:#e6edeb; --ink:#14201e; --muted:#52635f;
+  --line:#cfdbd7; --brand:#0b5d52; --brand2:#083f39; --accent:#e86a17; --accent-ink:#9a3d02;
+  --warn-bg:#fff3e0; --warn:#8a4b00; --danger:#b42318; --danger-bg:#fdecea;
+  --ok:#137547; --ok-bg:#e6f4ec; --chip:#dce8e4; --input:#ffffff; --shadow:0 8px 28px rgba(8,63,57,.10);
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0d1514;--surface:#16211f;--surface2:#1d2b28;--ink:#edf4f1;--muted:#a9bcb6;--line:#2c3f3a;
+  --brand:#2fbfa5;--brand2:#123f38;--accent:#ff8a3d;--accent-ink:#ffb27a;--warn-bg:#3a2a12;--warn:#ffcf8a;
+  --danger:#ff9a8f;--danger-bg:#3d1b17;--ok:#7ddba8;--ok-bg:#173528;--chip:#223833;--input:#101a18;--shadow:none}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,h4{font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.35;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+/* hero */
+.hero{background:linear-gradient(150deg,var(--brand2),#0b5d52 62%,#0a7a68);color:#fff;padding:34px 0 26px;margin-bottom:18px}
+@media(prefers-color-scheme:dark){.hero{background:linear-gradient(150deg,#0a2e2a,#0d4a41 65%,#0b5d52)}}
+.hero .wrap{padding-bottom:0}
+.hero h1{font-size:clamp(28px,6vw,44px);font-weight:900}
+.hero p{margin:8px 0 0;max-width:760px;color:#dff2ec;font-size:16px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hero-badges span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:600}
+.notice{background:var(--warn-bg);color:var(--warn);border:1px solid currentColor;border-radius:var(--r);padding:12px 16px;font-weight:600;font-size:14.5px;margin:0 0 18px}
+/* search + nav */
+.searchbox{display:flex;gap:10px;align-items:center;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:8px 14px;box-shadow:var(--shadow)}
+.searchbox svg{flex:none;color:var(--brand)}
+.searchbox input{flex:1;min-width:0;border:0;background:transparent;outline:none;min-height:40px;font-size:16px}
+#searchCount{font-size:13px;color:var(--muted);white-space:nowrap}
+nav.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+nav.chips a{text-decoration:none;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:999px;
+  padding:8px 15px;font-weight:700;font-size:14px;min-height:40px;display:inline-flex;align-items:center}
+nav.chips a:hover{border-color:var(--brand);color:var(--brand)}
+section{margin-top:38px;scroll-margin-top:14px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.sec-head h2{font-size:clamp(22px,4.5vw,30px);font-weight:900}
+.sec-head .tag{background:var(--accent);color:#fff;border-radius:8px;padding:1px 10px;font-size:13px;font-weight:800}
+.sec-sub{color:var(--muted);margin:0 0 16px;max-width:820px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+@media(max-width:560px){.grid,.grid2{grid-template-columns:1fr}}
+/* permit selector */
+.permit-types{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:560px){.permit-types{grid-template-columns:repeat(2,1fr)}}
+.ptype{background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px 12px;text-align:right;min-height:64px}
+.ptype b{display:block;font-family:Cairo;font-size:15.5px}
+.ptype small{color:var(--muted);font-size:12.5px;line-height:1.5;display:block}
+.ptype[aria-pressed="true"]{border-color:var(--accent);background:var(--warn-bg);box-shadow:inset 0 0 0 1px var(--accent)}
+/* forms */
+form .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+@media(max-width:560px){form .fgrid{grid-template-columns:1fr}}
+label.f{display:block;font-weight:700;font-size:14px}
+label.f span{display:block;margin-bottom:4px}
+label.f input,label.f select,label.f textarea{width:100%;background:var(--input);border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;min-height:44px;font-weight:500}
+label.f textarea{min-height:76px;resize:vertical}
+label.f input:focus,label.f select:focus,label.f textarea:focus{outline:2px solid var(--brand);border-color:transparent}
+.f-wide{grid-column:1/-1}
+fieldset{border:1.5px dashed var(--line);border-radius:14px;padding:14px;margin:16px 0 0}
+legend{font-family:Cairo;font-weight:800;padding:0 8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{border:0;border-radius:12px;padding:11px 20px;min-height:46px;font-weight:800;font-family:Cairo;font-size:15px;background:var(--brand);color:#fff}
+@media(prefers-color-scheme:dark){.btn{color:#06231f}}
+.btn.alt{background:var(--surface2);color:var(--ink);border:1.5px solid var(--line)}
+.btn.hot{background:var(--accent);color:#fff}
+.btn:active{transform:translateY(1px)}
+/* checklist */
+.check{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.check li button{width:100%;text-align:right;display:flex;gap:10px;align-items:flex-start;background:var(--surface2);
+  border:1.5px solid var(--line);border-radius:11px;padding:10px 13px;min-height:44px;font-weight:600;font-size:14.5px}
+.check .box{flex:none;width:24px;height:24px;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;font-weight:900;color:transparent;margin-top:1px}
+.check li.done button{border-color:var(--ok);background:var(--ok-bg)}
+.check li.done .box{background:var(--ok);border-color:var(--ok);color:#fff}
+.progress{font-weight:800;color:var(--brand);font-size:14px;margin-top:10px}
+/* sheet preview */
+.sheet{display:none;margin-top:18px;background:#fff;color:#14201e;border:2px solid #14201e;border-radius:6px;padding:22px}
+.sheet.show{display:block}
+.sheet h3{text-align:center;font-size:22px;border-bottom:3px double #14201e;padding-bottom:10px}
+.sheet .meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin:14px 0;font-size:14.5px}
+@media(max-width:560px){.sheet .meta{grid-template-columns:1fr}}
+.sheet h4{margin:14px 0 4px;font-size:16px}
+.sheet p,.sheet li{font-size:14.5px}
+.sheet ul{margin:4px 0;padding-inline-start:20px}
+.sheet .sigs{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px;font-size:14.5px}
+.sheet .sigs div{border-top:1.5px solid #14201e;padding-top:6px}
+.sheet .stamp{margin-top:16px;border:1.5px dashed #b42318;color:#b42318;border-radius:8px;padding:8px 12px;font-weight:700;font-size:13.5px;text-align:center}
+/* details cards */
+details.card{padding:0;overflow:hidden}
+details.card summary{cursor:pointer;padding:16px 18px;font-family:Cairo;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:52px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"＋";color:var(--accent);font-weight:900;flex:none}
+details.card[open] summary::after{content:"－"}
+details.card .body{padding:0 18px 18px}
+details.card .body h4{font-size:15px;color:var(--brand);margin:12px 0 2px}
+details.card .body p,details.card .body li{font-size:14.5px}
+ul.tight{margin:4px 0;padding-inline-start:20px}
+/* tables */
+.tblwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:11px 13px;text-align:right;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--surface2);font-family:Cairo}
+tr:last-child td{border-bottom:0}
+@media(max-width:640px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:0;padding:5px 13px}
+  td::before{content:attr(data-l)": ";font-weight:800;color:var(--brand)}
+}
+/* ghs */
+.ghs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:560px){.ghs{grid-template-columns:repeat(2,1fr)}}
+.ghs .g{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.diamond{width:74px;height:74px;margin:4px auto 10px;transform:rotate(45deg);border:4px solid #d92d20;border-radius:8px;background:#fff;display:grid;place-items:center}
+.diamond span{transform:rotate(-45deg);font-size:30px;line-height:1;color:#14201e;font-weight:900}
+.ghs b{font-family:Cairo;display:block;font-size:14.5px}
+.ghs small{color:var(--muted);font-size:12.5px;line-height:1.55;display:block}
+/* risk matrix */
+.matrix{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:430px}
+.matrix div{aspect-ratio:1.25;display:grid;place-items:center;border-radius:9px;font-weight:900;font-family:Cairo;color:#14201e;border:2px solid transparent}
+.matrix .sel{border-color:var(--ink);box-shadow:0 0 0 2px var(--surface),0 0 0 4.5px var(--ink)}
+.r1{background:#a6e3b8}.r2{background:#d9ed9a}.r3{background:#ffe08a}.r4{background:#ffb26b}.r5{background:#ff8a7a}
+.risk-out{font-size:17px;font-weight:800;margin-top:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 14px;color:#14201e;font-family:Cairo}
+/* steps */
+.steps{counter-reset:st;display:grid;gap:10px}
+.step{display:flex;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.step::before{counter-increment:st;content:counter(st);flex:none;width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-family:Cairo;font-weight:900}
+@media(prefers-color-scheme:dark){.step::before{color:#06231f}}
+.step b{font-family:Cairo}
+.step p{margin:2px 0 0;font-size:14.5px;color:var(--muted)}
+.callout{border-radius:var(--r);padding:14px 17px;font-weight:600;font-size:14.5px;margin:14px 0}
+.callout.danger{background:var(--danger-bg);color:var(--danger);border:1px solid currentColor}
+.callout.ok{background:var(--ok-bg);color:var(--ok);border:1px solid currentColor}
+.toast{position:fixed;inset-inline:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:50;
+  background:var(--brand2);color:#fff;border-radius:13px;padding:13px 18px;font-weight:800;text-align:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:opacity .25s;max-width:520px;margin:0 auto}
+.toast.show{opacity:1}
+.hidden-by-search{display:none!important}
+footer{margin-top:52px;color:var(--muted);font-size:13.5px;text-align:center}
+@media print{
+  body{background:#fff}
+  .hero,.searchbox,nav.chips,.actions,.toast,footer,.no-print{display:none!important}
+  section{margin-top:10px}
+  .card,details.card,.tblwrap{box-shadow:none;break-inside:avoid}
+  .sheet{display:block;border-color:#000}
+  body.print-sheet section{display:none!important}
+  body.print-sheet section.sheet-host{display:block!important}
+  body.print-sheet section.sheet-host>*:not(.sheet){display:none!important}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>أداة أحمس الشاملة للسلامة</h1>
+    <p>كل اللي يحتاجه أخصائي السلامة في المصنع في صفحة واحدة: تصاريح عمل بكل أنواعها، إرشادات المخاطر، شرح الكيماويات وSDS، تقييم مخاطر، تقارير، قوائم تفتيش، وقوالب جاهزة للنسخ والطباعة.</p>
+    <div class="hero-badges">
+      <span>١٠ أنواع تصاريح</span><span>١٢ نوع خطر</span><span>SDS بـ١٦ قسم</span>
+      <span>مصفوفة مخاطر ٥×٥</span><span>قوالب قابلة للطباعة</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <p class="notice">تنبيه مهم: دي أداة قوالب وإرشاد للمساعدة في الشغل، مش تصريح رسمي صادر من جهة. التصريح الحقيقي لازم يصدر ويتوقّع حسب نظام شركتك وإجراءاتها المعتمدة، وأي مادة كيميائية لازم ترجع لنشرة السلامة SDS الأصلية بتاعة المورّد.</p>
+
+  <div class="searchbox no-print">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+    <input id="search" type="search" placeholder="دوّر… مثال: لحام، غاز، SDS" aria-label="بحث في الأداة">
+    <span id="searchCount" aria-live="polite"></span>
+  </div>
+
+  <nav class="chips no-print" aria-label="أقسام الأداة">
+    <a href="#permits">تصاريح العمل</a><a href="#hazards">إرشادات المخاطر</a><a href="#chemicals">الكيماويات وSDS</a>
+    <a href="#risk">تقييم المخاطر ٥×٥</a><a href="#rootcause">تحليل الأسباب HAZOP وعظمة السمكة</a><a href="#incident">تقرير حادث</a><a href="#inspection">قوائم التفتيش</a>
+    <a href="#loto">العزل LOTO</a><a href="#confined">الأماكن المغلقة</a><a href="#height">العمل على ارتفاع</a>
+    <a href="#ppe">مهمات الوقاية</a><a href="#fire">طفايات الحريق</a><a href="#emergency">الطوارئ</a>
+    <a href="#firstaid">إسعافات أولية</a><a href="#toolbox">حديث السلامة</a><a href="#training">سجل التدريب</a><a href="#kpi">مؤشرات KPI</a>
+  </nav>
+
+  <!-- ============ PERMITS ============ -->
+  <section id="permits" class="sheet-host">
+    <div class="sec-head"><h2>تصاريح العمل</h2><span class="tag">١٠ أنواع</span></div>
+    <p class="sec-sub">اختار نوع التصريح، املأ البيانات، راجع قائمة التحقق الخاصة بيه، وبعدين اعرض نسخة التصريح للطباعة أو انسخ الملخص أو نزّله ملف نصي. المخاطر والضوابط ومهمات الوقاية بتتملى تلقائيًا حسب النوع وتقدر تعدّلها.</p>
+    <div class="permit-types no-print" id="permitTypes" role="group" aria-label="نوع التصريح"></div>
+
+    <form class="card no-print" id="permitForm">
+      <h3 id="permitTitle" style="font-size:20px;margin-bottom:14px"></h3>
+      <div class="fgrid">
+        <label class="f"><span>اسم الشركة / المصنع</span><input name="company" placeholder="مثال: الشركة العربية لتصنيع ودهان الألومنيوم"></label>
+        <label class="f"><span>الموقع / القسم</span><input name="site" placeholder="مثال: عنبر الإنتاج – خط الدهان"></label>
+        <label class="f"><span>رقم التصريح</span><input name="pno" placeholder="مثال: PTW-2026-001"></label>
+        <label class="f"><span>تاريخ العمل</span><input name="date" type="date"></label>
+        <label class="f"><span>صالح من (الوقت)</span><input name="from" type="time"></label>
+        <label class="f"><span>صالح حتى (الوقت)</span><input name="to" type="time"></label>
+        <label class="f f-wide"><span>مكان العمل بالتفصيل</span><input name="location" placeholder="مثال: مكبس ٧ – بجوار لوحة الكهرباء الرئيسية"></label>
+        <label class="f f-wide"><span>وصف العمل</span><textarea name="work" placeholder="اكتب الشغلانة بالظبط: هيتعمل إيه، بإيه، وعلى إيه"></textarea></label>
+        <label class="f"><span>أسماء العمال المنفذين</span><textarea name="workers" placeholder="اسم في كل سطر"></textarea></label>
+        <label class="f"><span>المشرف المسؤول</span><input name="supervisor" placeholder="الاسم / المسمى"></label>
+        <label class="f f-wide"><span>المخاطر المتوقعة</span><textarea name="hazards"></textarea></label>
+        <label class="f f-wide"><span>إجراءات التحكم</span><textarea name="controls"></textarea></label>
+        <label class="f"><span>مهمات الوقاية PPE</span><textarea name="ppe"></textarea></label>
+        <label class="f"><span>العزل وفصل مصادر الطاقة</span><textarea name="iso"></textarea></label>
+        <label class="f f-wide" id="extraWrap"><span id="extraLabel">بيانات إضافية</span><textarea name="extra"></textarea></label>
+        <label class="f f-wide"><span>إجراءات الطوارئ والإنقاذ</span><textarea name="emergency"></textarea></label>
+      </div>
+
+      <fieldset id="gasBox">
+        <legend>قياس الغازات قبل وأثناء العمل</legend>
+        <div class="fgrid">
+          <label class="f"><span>الأكسجين O₂ % (المقبول عادة ١٩.٥–٢٣.٥)</span><input name="o2" inputmode="decimal" placeholder="مثال: 20.9"></label>
+          <label class="f"><span>الغازات القابلة للاشتعال LEL %</span><input name="lel" inputmode="decimal" placeholder="مثال: 0"></label>
+          <label class="f"><span>كبريتيد الهيدروجين H₂S (ppm)</span><input name="h2s" inputmode="decimal" placeholder="مثال: 0"></label>
+          <label class="f"><span>أول أكسيد الكربون CO (ppm)</span><input name="co" inputmode="decimal" placeholder="مثال: 0"></label>
+          <label class="f"><span>اسم القائم بالقياس</span><input name="gasby"></label>
+          <label class="f"><span>وقت القياس</span><input name="gastime" type="time"></label>
+        </div>
+        <p style="margin:10px 0 0;font-size:13.5px;color:var(--muted)">الحدود المقبولة بتتحدد حسب إجراء شركتك ونوع الغاز — القياس لازم يتعمل بجهاز معاير قبل الدخول ويتكرر أثناء الشغل.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend id="checkLegend">قائمة التحقق قبل بدء العمل</legend>
+        <ul class="check" id="permitCheck"></ul>
+        <p class="progress" id="permitProgress" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="fgrid" style="margin-top:16px">
+        <label class="f"><span>مُصدر التصريح (الاسم)</span><input name="issuer"></label>
+        <label class="f"><span>مستلم التصريح / منفذ العمل (الاسم)</span><input name="receiver"></label>
+        <label class="f"><span>مسؤول السلامة (الاسم)</span><input name="safety"></label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn hot" id="showSheet">عرض نسخة التصريح للطباعة</button>
+        <button type="button" class="btn" id="copyPermit">نسخ ملخص التصريح</button>
+        <button type="button" class="btn alt" id="dlPermit">تنزيل ملف نصي</button>
+        <button type="button" class="btn alt" id="clearPermit">تفريغ الحقول</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--muted);margin:12px 0 0">للطباعة أو الحفظ PDF: اعرض نسخة التصريح وبعدين استخدم طباعة المتصفح أو الجهاز (مشاركة ← طباعة / حفظ PDF). البيانات اللي بتكتبها بتفضل في الصفحة دي بس طول ما هي مفتوحة — نزّل الملف النصي لو عايز تحتفظ بيها.</p>
+    </form>
+
+    <div class="sheet" id="permitSheet" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ HAZARDS ============ -->
+  <section id="hazards">
+    <div class="sec-head"><h2>إرشادات كل أنواع المخاطر</h2><span class="tag">١٢ نوع</span></div>
+    <p class="sec-sub">افتح أي نوع خطر تلاقي أمثلة من المصنع، الضرر اللي ممكن يحصل، إجراءات التحكم بالترتيب الهرمي (إزالة ← استبدال ← هندسي ← إداري ← مهمات وقاية)، ومهمات الوقاية، والتصرف في الطوارئ.</p>
+    <div class="grid2" id="hazardGrid"></div>
+  </section>
+
+  <!-- ============ CHEMICALS / SDS ============ -->
+  <section id="chemicals" class="sheet-host">
+    <div class="sec-head"><h2>المواد الكيميائية ونشرة السلامة SDS</h2><span class="tag">١٦ قسم</span></div>
+    <p class="sec-sub">إزاي تقرأ نشرة السلامة قسم قسم، وتفهم علامات الخطر GHS والملصق، وتتعامل مع الكيماويات الشائعة في المصانع. دي إرشادات عامة للتوعية — المرجع الملزم دايمًا هو SDS الأصلية بتاعة مورّد المادة نفسها، والأداة دي ما بتغنيش عنها أبدًا.</p>
+
+    <h3 style="font-size:20px;margin:6px 0 12px">أقسام SDS الستاشر — كل قسم بيقولك إيه وتدور فيه على إيه</h3>
+    <div class="tblwrap searchable" data-search="sds أقسام نشرة السلامة">
+      <table>
+        <thead><tr><th style="width:56px">القسم</th><th>اسمه</th><th>هتلاقي فيه إيه وتستفيد بيه إزاي</th></tr></thead>
+        <tbody id="sdsBody"></tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:20px;margin:28px 0 6px">علامات الخطر GHS التسعة</h3>
+    <p class="sec-sub">العلامة بتيجي جوه معيّن أحمر على ملصق العبوة. شوف العلامة تعرف نوع الخطر من أول نظرة قبل ما تفتح SDS.</p>
+    <div class="ghs" id="ghsGrid"></div>
+
+    <div class="card searchable" style="margin-top:16px" data-search="ملصق ghs كلمة تنبيه عبارات خطورة احتياطية label">
+      <h3 style="font-size:18px;margin-bottom:8px">عناصر ملصق GHS — اقرأها بالترتيب ده</h3>
+      <ul class="tight">
+        <li><b>اسم المنتج ومعرّفاته:</b> اتأكد إن العبوة هي المادة المطلوبة فعلًا، مش عبوة منقولة من غير ملصق.</li>
+        <li><b>علامات الخطر (المعيّنات الحمراء):</b> نوع الخطر بسرعة — قابل للاشتعال؟ آكّال؟ سام؟</li>
+        <li><b>كلمة التنبيه:</b> «خطر» (Danger) معناها خطر أعلى من «تحذير» (Warning).</li>
+        <li><b>عبارات الخطورة (H):</b> بتوصف الضرر نفسه، مثال H225 سائل وبخار سريع الاشتعال.</li>
+        <li><b>العبارات الاحتياطية (P):</b> بتقولك تعمل إيه: وقاية وتخزين وتعامل وتخلّص، مثال P210 ابعد عن الحرارة والشرر.</li>
+        <li><b>بيانات المورّد:</b> الاسم ورقم الطوارئ — دي اللي ترجع لها وقت الحادث.</li>
+      </ul>
+      <p class="callout danger" style="margin-bottom:0">قاعدة ثابتة: أي عبوة من غير ملصق واضح = مادة مجهولة، ما تستخدمهاش وما تشمّهاش، وبلّغ السلامة فورًا.</p>
+    </div>
+
+    <h3 style="font-size:20px;margin:28px 0 12px">كيماويات شائعة في المصانع — التعامل العام معاها</h3>
+    <div class="grid2" id="chemGrid"></div>
+
+    <h3 style="font-size:20px;margin:28px 0 6px">بطاقة مادة كيميائية (تتملى من SDS الأصلية)</h3>
+    <p class="sec-sub">انسخ البيانات من نشرة المورّد نفسها، وبعدين اعرض البطاقة للطباعة وحطها عند مكان التخزين أو الاستخدام.</p>
+    <form class="card no-print" id="chemForm">
+      <div class="fgrid">
+        <label class="f"><span>اسم المادة التجاري</span><input name="cname"></label>
+        <label class="f"><span>الاسم الكيميائي / CAS</span><input name="ccas"></label>
+        <label class="f"><span>المورّد ورقم طوارئه</span><input name="csupplier"></label>
+        <label class="f"><span>مكان التخزين / الاستخدام</span><input name="cplace"></label>
+        <label class="f f-wide"><span>المخاطر (من عبارات H في SDS)</span><textarea name="chaz"></textarea></label>
+        <label class="f"><span>مهمات الوقاية المطلوبة</span><textarea name="cppe" placeholder="مثال: جوانتي نتريل، نظارة كيميائية، مريلة"></textarea></label>
+        <label class="f"><span>التخزين والمواد غير المتوافقة</span><textarea name="cstore" placeholder="مثال: بعيد عن الأحماض والحرارة، في مكان مهوّى"></textarea></label>
+        <label class="f"><span>التعامل مع الانسكاب</span><textarea name="cspill"></textarea></label>
+        <label class="f"><span>الإسعافات الأولية (من قسم ٤ في SDS)</span><textarea name="cfirst"></textarea></label>
+        <label class="f"><span>إطفاء الحريق (من قسم ٥)</span><textarea name="cfire"></textarea></label>
+        <label class="f"><span>تاريخ إصدار SDS المستخدمة</span><input name="csdsdate" type="date"></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn hot" id="showChem">عرض البطاقة للطباعة</button>
+        <button type="button" class="btn" id="copyChem">نسخ البطاقة</button>
+        <button type="button" class="btn alt" id="dlChem">تنزيل ملف نصي</button>
+      </div>
+    </form>
+    <div class="sheet" id="chemSheet"></div>
+  </section>
+
+  <!-- ============ RISK ============ -->
+  <section id="risk">
+    <div class="sec-head"><h2>تقييم المخاطر ٥×٥</h2><span class="tag">حاسبة</span></div>
+    <p class="sec-sub">درجة الخطر = الاحتمالية × الشدة. اختار القيمتين وشوف الدرجة والمستوى والإجراء المطلوب، وبعدين قيّم تاني بعد تطبيق الضوابط (الخطر المتبقي).</p>
+    <div class="card searchable" data-search="تقييم مخاطر مصفوفة احتمالية شدة 5x5 risk">
+      <form id="riskForm">
+        <div class="fgrid">
+          <label class="f"><span>النشاط / المهمة</span><input name="rtask" placeholder="مثال: لحام قاعدة مكبس"></label>
+          <label class="f"><span>الخطر</span><input name="rhaz" placeholder="مثال: شرر لحام بجوار مواد قابلة للاشتعال"></label>
+          <label class="f"><span>الاحتمالية (١–٥)</span>
+            <select name="rlike">
+              <option value="1">١ – نادر جدًا</option><option value="2">٢ – غير محتمل</option>
+              <option value="3" selected>٣ – ممكن</option><option value="4">٤ – محتمل</option><option value="5">٥ – شبه مؤكد</option>
+            </select></label>
+          <label class="f"><span>الشدة (١–٥)</span>
+            <select name="rsev">
+              <option value="1">١ – إصابة بسيطة / إسعاف أولي</option><option value="2">٢ – إصابة تحتاج علاج</option>
+              <option value="3" selected>٣ – إصابة جسيمة / غياب عن العمل</option><option value="4">٤ – عاهة مستديمة</option><option value="5">٥ – وفاة أو إصابات جماعية</option>
+            </select></label>
+          <label class="f f-wide"><span>إجراءات التحكم المطبقة</span><textarea name="rcontrols" placeholder="اكتب الضوابط: هندسية، إدارية، مهمات وقاية…"></textarea></label>
+          <label class="f"><span>الاحتمالية بعد الضوابط</span>
+            <select name="rlike2"><option value="1">١</option><option value="2" selected>٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option></select></label>
+          <label class="f"><span>الشدة بعد الضوابط</span>
+            <select name="rsev2"><option value="1">١</option><option value="2">٢</option><option value="3" selected>٣</option><option value="4">٤</option><option value="5">٥</option></select></label>
+        </div>
+      </form>
+      <div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:18px;align-items:flex-start">
+        <div>
+          <p style="margin:0 0 8px;font-weight:800;font-family:Cairo">المصفوفة (الصفوف: الشدة من فوق لتحت ٥←١، الأعمدة: الاحتمالية ١←٥)</p>
+          <div class="matrix" id="riskMatrix" aria-hidden="true"></div>
+        </div>
+        <div style="flex:1;min-width:240px">
+          <p class="risk-out" id="riskOut" aria-live="polite"></p>
+          <p id="riskAction" style="margin:6px 0"></p>
+          <p class="risk-out" id="riskOut2" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn" id="copyRisk">نسخ نتيجة التقييم</button>
+        <button type="button" class="btn alt" id="dlRisk">تنزيل ملف نصي</button>
+      </div>
+      <ul class="tight" style="margin-top:16px;font-size:14.5px">
+        <li><b>١–٤ منخفض:</b> مقبول مع المتابعة الدورية.</li>
+        <li><b>٥–٩ متوسط:</b> يحتاج ضوابط مخططة ومتابعة.</li>
+        <li><b>١٠–١٦ عالٍ:</b> ما يبدأش الشغل غير بضوابط فعالة واعتماد مسؤول.</li>
+        <li><b>١٧–٢٥ شديد جدًا:</b> وقّف الشغل فورًا لحد ما الخطر ينزل لمستوى مقبول.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ROOT CAUSE METHODS ============ -->
+  <section id="rootcause" class="sheet-host">
+    <div class="sec-head"><h2>طرق تحليل الأسباب وحل المشكلات</h2><span class="tag">٤ طرق</span></div>
+    <p class="sec-sub">أربع أدوات معروفة عالميًا لتحليل الحوادث والمشكلات: <b>HAZOP</b> و<b>عظمة السمكة (Ishikawa)</b> و<b>Bow-Tie (ربطة الفراشة)</b> و<b>الخمسة لماذا (5 Whys)</b>. كل واحدة فيها شرح وإمتى تستخدمها وخطواتها وقالب يتملى وينسخ ويتطبع.</p>
+
+    <div class="grid2">
+      <details class="card searchable" data-search="hazop هازوب دراسة مخاطر عمليات كلمات إرشادية انحراف">
+        <summary>HAZOP — دراسة المخاطر وقابلية التشغيل</summary>
+        <div class="body">
+          <h4>يعني إيه؟</h4>
+          <p>طريقة منظمة لفريق متعدد التخصصات بيراجع عملية أو خط إنتاج جزء جزء (عقدة عقدة)، ويطبق «كلمات إرشادية» على كل متغير (تدفق، ضغط، حرارة، مستوى…) عشان يكتشف الانحرافات الممكنة عن التصميم قبل ما تتحول لحادث.</p>
+          <h4>إمتى تستخدمها؟</h4>
+          <ul class="tight"><li>قبل تشغيل خط أو معدة جديدة أو تعديل عملية قائمة.</li><li>في العمليات الكيميائية وخطوط الدهان والأنظمة ذات الضغط والحرارة.</li><li>بعد حادث كبير لمراجعة العملية كلها.</li></ul>
+          <h4>الخطوات</h4>
+          <ul class="tight">
+            <li>كوّن فريق: سلامة، تشغيل، صيانة، هندسة/عمليات، ومسجل.</li>
+            <li>قسّم العملية لعقد (Nodes) على مخطط P&amp;ID أو رسم مبسط.</li>
+            <li>لكل عقدة طبّق الكلمات الإرشادية: لا / أكثر / أقل / عكسي / جزء من / بالإضافة إلى / غير ذلك.</li>
+            <li>سجل: الانحراف، السبب، العاقبة، الضوابط الموجودة، والإجراء المطلوب ومسؤوله.</li>
+            <li>تابع تنفيذ الإجراءات لحد الإغلاق.</li>
+          </ul>
+          <p class="callout ok">مثال: عقدة «خزان مذيب» + كلمة «أكثر» + متغير «مستوى» = فيضان مذيب ← عاقبة: انسكاب وخطر حريق ← ضابط: حساس مستوى عالٍ يوقف المضخة.</p>
+        </div>
+      </details>
+
+      <details class="card searchable" data-search="عظمة السمكة ishikawa fishbone سبب جذري">
+        <summary>عظمة السمكة — Ishikawa / Fishbone</summary>
+        <div class="body">
+          <h4>يعني إيه؟</h4>
+          <p>رسم على شكل هيكل سمكة: رأس السمكة هي المشكلة أو الحادث، والعظام الكبيرة هي فئات الأسباب، والعظام الصغيرة أسباب محتملة تحت كل فئة. بيجمع كل الأسباب المحتملة في صورة واحدة قبل ما تحكم على السبب الجذري.</p>
+          <h4>إمتى تستخدمها؟</h4>
+          <ul class="tight"><li>بعد حادث أو شبه حادثة أو عيب جودة متكرر.</li><li>لما الأسباب متشعبة ومحتاج عصف ذهني مع الفريق.</li><li>قبل الخمسة لماذا: عظمة السمكة تجمع الأسباب، والخمسة لماذا تعمق في أهم سبب.</li></ul>
+          <h4>الفئات الستة (6M)</h4>
+          <ul class="tight"><li><b>الإنسان Man:</b> تدريب، خبرة، تعب، التزام.</li><li><b>الماكينة Machine:</b> حالة المعدة، صيانة، حواجز.</li><li><b>الطريقة Method:</b> إجراء العمل، تصريح، إشراف.</li><li><b>الخامة Material:</b> مواد، كيماويات، قطع غيار.</li><li><b>البيئة Environment:</b> إضاءة، حرارة، ضوضاء، ترتيب مكان.</li><li><b>القياس Measurement:</b> أجهزة قياس، معايرة، مؤشرات.</li></ul>
+          <h4>الخطوات</h4>
+          <ul class="tight"><li>اكتب المشكلة بدقة في رأس السمكة.</li><li>اعصف ذهنيًا بالأسباب تحت كل فئة من غير ما تنقد.</li><li>علّم على الأسباب الأرجح واتحقق منها بالدليل في الموقع.</li><li>حوّل الأسباب المؤكدة لإجراءات تصحيحية بمسؤول وموعد.</li></ul>
+        </div>
+      </details>
+
+      <details class="card searchable" data-search="bow tie ربطة فراشة حواجز تهديد عاقبة">
+        <summary>Bow-Tie — ربطة الفراشة</summary>
+        <div class="body">
+          <h4>يعني إيه؟</h4>
+          <p>رسم شكله ربطة فراشة: في النص «الحدث الخطر» (لحظة فقدان السيطرة)، على الشمال التهديدات اللي ممكن تسببه والحواجز الوقائية اللي تمنعها، وعلى اليمين العواقب والحواجز العلاجية اللي تخفف الضرر لو الحدث حصل.</p>
+          <h4>إمتى تستخدمها؟</h4>
+          <ul class="tight"><li>للمخاطر الكبيرة: حريق، انفجار، تسرب غاز، سقوط من ارتفاع.</li><li>لعرض الصورة الكاملة للإدارة والعمال في صفحة واحدة.</li><li>لمراجعة: هل حواجزنا كفاية ومستقلة فعلًا؟</li></ul>
+          <h4>الخطوات</h4>
+          <ul class="tight">
+            <li>حدد الخطر والحدث الخطر بدقة (مثال: اشتعال بخار مذيب في كابينة الدهان).</li>
+            <li>اسرد التهديدات على الشمال (شرر كهرباء، كهرباء ساكنة، سطح ساخن).</li>
+            <li>لكل تهديد اكتب الحواجز الوقائية (تأريض، معدات ضد الانفجار، تهوية).</li>
+            <li>اسرد العواقب على اليمين (حريق، إصابات، توقف إنتاج).</li>
+            <li>لكل عاقبة اكتب الحواجز العلاجية (كشف حريق، إطفاء تلقائي، إخلاء، إسعافات).</li>
+            <li>حدد عوامل إضعاف الحواجز (صيانة متأخرة، تجاوز إنذار) وضوابطها.</li>
+          </ul>
+          <p class="callout ok">حاجز قوي = فعال ومستقل وقابل للفحص. لو حاجزين بيعتمدوا على نفس الشخص أو نفس الكهرباء، فهم مش مستقلين.</p>
+        </div>
+      </details>
+
+      <details class="card searchable" data-search="5 whys خمسة لماذا سبب جذري">
+        <summary>الخمسة لماذا — 5 Whys</summary>
+        <div class="body">
+          <h4>يعني إيه؟</h4>
+          <p>تسأل «ليه؟» خمس مرات ورا بعض، وكل إجابة تبقى سؤال المرة اللي بعدها، لحد ما توصل من العرَض الظاهر للسبب الجذري في النظام نفسه — مش بس «العامل غلط».</p>
+          <h4>إمتى تستخدمها؟</h4>
+          <ul class="tight"><li>حوادث وشبه حوادث بسيطة ومتوسطة.</li><li>أعطال متكررة ومشكلات جودة.</li><li>مع عظمة السمكة: اختار أهم سبب وعمّق فيه بالخمسة لماذا.</li></ul>
+          <h4>الخطوات</h4>
+          <ul class="tight">
+            <li>اكتب المشكلة كحقيقة محددة: مين وإمتى وفين وإيه حصل.</li>
+            <li>اسأل ليه حصل؟ واكتب إجابة مبنية على دليل مش تخمين.</li>
+            <li>كرر السؤال على الإجابة لحد ما توصل لسبب تقدر تصلحه في النظام (إجراء، تدريب، تصميم، صيانة).</li>
+            <li>اختبر السلسلة بالعكس: «وبالتالي…» لو منطقية يبقى التسلسل سليم.</li>
+            <li>حوّل السبب الجذري لإجراء تصحيحي يمنع التكرار، مش مجرد تنبيه.</li>
+          </ul>
+          <p class="callout ok">مثال سريع: الماكينة وقفت ← ليه؟ فيوز ضرب ← ليه؟ حمل زائد ← ليه؟ بلي تالف ← ليه؟ مفيش تزييت ← ليه؟ خطة الصيانة الوقائية مش مطبقة ← ده السبب الجذري.</p>
+        </div>
+      </details>
+    </div>
+
+    <h3 style="font-size:20px;margin:28px 0 6px">قوالب التحليل — املأ وانسخ أو اعرض للطباعة</h3>
+    <div class="permit-types no-print" id="rcTypes" role="group" aria-label="طريقة التحليل"></div>
+    <form class="card no-print" id="rcForm">
+      <h3 id="rcTitle" style="font-size:19px;margin-bottom:12px"></h3>
+      <div class="fgrid" id="rcFields"></div>
+      <div class="actions">
+        <button type="button" class="btn hot" id="showRc">عرض للطباعة</button>
+        <button type="button" class="btn" id="copyRc">نسخ التحليل</button>
+        <button type="button" class="btn alt" id="dlRc">تنزيل ملف نصي</button>
+      </div>
+    </form>
+    <div class="sheet" id="rcSheet"></div>
+  </section>
+
+  <!-- ============ INCIDENT ============ -->
+  <section id="incident" class="sheet-host">
+    <div class="sec-head"><h2>تقرير حادث / شبه حادثة</h2><span class="tag">قالب</span></div>
+    <p class="sec-sub">سجّل الوقائع زي ما حصلت من غير لوم، وحدد الأسباب المباشرة والجذرية والإجراءات التصحيحية بمسؤول وموعد.</p>
+    <form class="card no-print" id="incidentForm">
+      <div class="fgrid">
+        <label class="f"><span>نوع البلاغ</span><select name="itype"><option>حادث بإصابة</option><option>شبه حادثة (Near Miss)</option><option>ضرر ممتلكات / معدة</option><option>تسرب / انسكاب كيميائي</option><option>حريق صغير تمت السيطرة عليه</option><option>ملاحظة خطرة</option></select></label>
+        <label class="f"><span>التاريخ والوقت</span><input name="idate" type="datetime-local"></label>
+        <label class="f"><span>المكان / القسم</span><input name="iplace"></label>
+        <label class="f"><span>المصاب / المعني (الاسم والمسمى)</span><input name="iperson"></label>
+        <label class="f f-wide"><span>وصف اللي حصل بالتفصيل</span><textarea name="idesc" placeholder="تسلسل الأحداث: قبل، أثناء، بعد"></textarea></label>
+        <label class="f"><span>الإصابة / الضرر</span><textarea name="iharm"></textarea></label>
+        <label class="f"><span>الإسعاف / الإجراء الفوري</span><textarea name="ifirst"></textarea></label>
+        <label class="f"><span>الأسباب المباشرة</span><textarea name="idirect" placeholder="مثال: غياب حاجز، عدم استخدام مهمات وقاية"></textarea></label>
+        <label class="f"><span>الأسباب الجذرية</span><textarea name="iroot" placeholder="مثال: ضعف تدريب، صيانة متأخرة، إجراء غير واضح — استخدم عظمة السمكة والخمسة لماذا فوق"></textarea></label>
+        <label class="f f-wide"><span>الإجراءات التصحيحية والوقائية (إجراء — مسؤول — موعد)</span><textarea name="iactions" placeholder="مثال: تركيب حاجز ثابت — الصيانة — خلال أسبوع"></textarea></label>
+        <label class="f"><span>الشهود</span><input name="iwitness"></label>
+        <label class="f"><span>المُبلّغ / المحقق</span><input name="ireporter"></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn hot" id="showIncident">عرض التقرير للطباعة</button>
+        <button type="button" class="btn" id="copyIncident">نسخ التقرير</button>
+        <button type="button" class="btn alt" id="dlIncident">تنزيل ملف نصي</button>
+      </div>
+    </form>
+    <div class="sheet" id="incidentSheet"></div>
+  </section>
+
+  <!-- ============ INSPECTION ============ -->
+  <section id="inspection">
+    <div class="sec-head"><h2>قوائم التفتيش</h2><span class="tag">٥ قوائم</span></div>
+    <p class="sec-sub">اختار قائمة، امشِ في الموقع وعلّم على البنود السليمة، واكتب الملاحظات، وبعدين انسخ النتيجة كتقرير تفتيش.</p>
+    <div class="permit-types no-print" id="inspTypes" role="group" aria-label="نوع التفتيش"></div>
+    <div class="card searchable" data-search="تفتيش فحص قائمة inspection">
+      <h3 id="inspTitle" style="font-size:19px"></h3>
+      <ul class="check" id="inspCheck"></ul>
+      <p class="progress" id="inspProgress" aria-live="polite"></p>
+      <label class="f" style="margin-top:14px"><span>الملاحظات والمخالفات اللي لقيتها (مكان — ملاحظة — إجراء — مسؤول)</span>
+        <textarea id="inspNotes" placeholder="مثال: عنبر الدهان — طفاية منتهية الصلاحية — استبدال فوري — مسؤول السلامة"></textarea></label>
+      <div class="actions">
+        <button type="button" class="btn" id="copyInsp">نسخ تقرير التفتيش</button>
+        <button type="button" class="btn alt" id="dlInsp">تنزيل ملف نصي</button>
+        <button type="button" class="btn alt" id="resetInsp">تصفير العلامات</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LOTO ============ -->
+  <section id="loto">
+    <div class="sec-head"><h2>العزل وقفل مصادر الطاقة LOTO</h2><span class="tag">خطوات</span></div>
+    <p class="sec-sub">Lockout/Tagout: عزل كل مصادر الطاقة عن المعدة وقفلها بقفل شخصي قبل الصيانة، عشان المعدة ما تشتغلش فجأة وحد جواها.</p>
+    <div class="steps searchable" data-search="loto عزل قفل طاقة صيانة lockout tagout">
+      <div class="step"><div><b>الإخطار</b><p>بلّغ المشغلين والمتأثرين إن المعدة هتتعزل وتتوقف، وليه ولمدة قد إيه تقريبًا.</p></div></div>
+      <div class="step"><div><b>تحديد مصادر الطاقة</b><p>كهرباء، هواء مضغوط، هيدروليك، بخار، طاقة مخزنة (نابض، وزن معلق، ضغط متبقي) — من إجراء العزل الخاص بالمعدة.</p></div></div>
+      <div class="step"><div><b>الإيقاف الطبيعي</b><p>وقّف المعدة بالطريقة العادية من لوحة التشغيل.</p></div></div>
+      <div class="step"><div><b>العزل</b><p>افصل كل مصدر من نقطة العزل: قاطع، محبس، فصل فيشة — مش زرار تشغيل بس.</p></div></div>
+      <div class="step"><div><b>القفل والبطاقة</b><p>كل شخص شغال يحط قفله الشخصي وبطاقته باسمه ورقمه على نقطة العزل. مفتاح القفل مع صاحبه بس.</p></div></div>
+      <div class="step"><div><b>تفريغ الطاقة المخزنة</b><p>فرّغ الضغط، نزّل الأجزاء المعلقة أو ثبّتها، واستنى الأجزاء الدوارة تقف تمامًا.</p></div></div>
+      <div class="step"><div><b>التحقق — جرّب تشغّل</b><p>حاول تشغيل المعدة من لوحة التحكم واتأكد إنها ما بتتحركش، وبعدين رجّع المفاتيح لوضع الإيقاف. في الكهرباء: اختبر غياب الجهد بجهاز سليم.</p></div></div>
+      <div class="step"><div><b>تنفيذ الشغل</b><p>اشتغل وانت مطمن إن العزل ثابت، ولو الشغل امتد لوردية تانية سلّم العزل رسميًا.</p></div></div>
+      <div class="step"><div><b>إعادة التشغيل</b><p>اتأكد إن الكل بره المعدة والأدوات اتشالت والحواجز رجعت، كل واحد يشيل قفله بنفسه، بلّغ المشغلين، وبعدين شغّل.</p></div></div>
+    </div>
+    <p class="callout danger searchable" data-search="loto قفل شخصي ممنوع">ممنوع منعًا باتًا: تشيل قفل غيرك، أو تشتغل على معدة معزولة بقفل حد تاني من غير قفلك انت، أو تعتمد على زرار إيقاف الطوارئ كعزل.</p>
+  </section>
+
+  <!-- ============ CONFINED ============ -->
+  <section id="confined">
+    <div class="sec-head"><h2>الأماكن المغلقة</h2><span class="tag">دخول آمن</span></div>
+    <p class="sec-sub">خزانات، صوامع، غرف تفتيش، مجاري، أوعية — أماكن دخولها وخروجها محدود وممكن جوها يبقى قاتل من غير ما تحس.</p>
+    <div class="steps searchable" data-search="أماكن مغلقة خزان دخول غازات confined space">
+      <div class="step"><div><b>تصريح دخول مكتوب</b><p>ما فيش دخول من غير تصريح أماكن مغلقة معتمد ومسؤول دخول محدد.</p></div></div>
+      <div class="step"><div><b>عزل المكان</b><p>افصل واعزل كل الخطوط الداخلة (سوائل، غازات، بخار) بسدّات أو فصل فعلي، واعزل أي أجزاء متحركة LOTO.</p></div></div>
+      <div class="step"><div><b>تنظيف وتهوية</b><p>فضّي ونضّف المكان، وهوّيه بهواء نقي باستمرار قبل وأثناء الدخول.</p></div></div>
+      <div class="step"><div><b>قياس الغازات</b><p>قيس الأكسجين والغازات القابلة للاشتعال والسامة (H₂S وCO) بجهاز معاير من بره قبل الدخول، وكمل قياس أثناء الشغل.</p></div></div>
+      <div class="step"><div><b>مراقب بره طول الوقت</b><p>شخص مراقب (Attendant) واقف بره على اتصال دائم بالداخلين، ممنوع يدخل للإنقاذ بنفسه.</p></div></div>
+      <div class="step"><div><b>خطة ومعدات إنقاذ جاهزة</b><p>حزام وحبل وونش إنقاذ عند الفتحة، وفريق إنقاذ مجهز — أغلب وفيات الأماكن المغلقة من محاولات إنقاذ عشوائية.</p></div></div>
+      <div class="step"><div><b>إخلاء فوري عند أي إنذار</b><p>لو جهاز القياس صفّر أو حد حس بدوخة: الكل يطلع فورًا وما حدش يرجع غير بعد إعادة تقييم.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ HEIGHT ============ -->
+  <section id="height">
+    <div class="sec-head"><h2>العمل على ارتفاع</h2><span class="tag">منع السقوط</span></div>
+    <p class="sec-sub">السقوط من ارتفاع من أكبر أسباب الوفيات في الشغل. القاعدة: امنع السقوط أصلًا قبل ما تفكر توقفه.</p>
+    <div class="grid2">
+      <div class="card searchable" data-search="ارتفاع سقالة سلم حزام سقوط">
+        <h3 style="font-size:18px;margin-bottom:8px">ترتيب الحماية</h3>
+        <ul class="tight">
+          <li><b>تجنّب:</b> اعمل الشغل من الأرض لو ينفع.</li>
+          <li><b>منع:</b> سور حماية، منصة بسقالة سليمة، غطا للفتحات.</li>
+          <li><b>تقييد:</b> حزام مربوط بنقطة تثبيت يمنعك توصل لحافة الخطر.</li>
+          <li><b>إيقاف سقوط:</b> حزام كامل + لانيارد ماص للصدمة + نقطة تثبيت قوية، مع خطة إنقاذ سريعة.</li>
+        </ul>
+      </div>
+      <div class="card searchable" data-search="سلم سقالة فحص ارتفاع">
+        <h3 style="font-size:18px;margin-bottom:8px">قواعد سريعة</h3>
+        <ul class="tight">
+          <li>السلم: زاوية ميل صح (١:٤)، يمتد متر فوق سطح الوصول، وتلات نقاط تلامس وانت طالع.</li>
+          <li>السقالة: تتفحص وتتوسم (أخضر/أحمر)، ألواح كاملة، سور ولوح قدم، وما تتحركش وحد فوقها.</li>
+          <li>اربط الأدوات أو حطها في شنطة — حاجة تقع من فوق ممكن تقتل اللي تحت.</li>
+          <li>اعزل المنطقة تحت الشغل بحواجز ولافتات.</li>
+          <li>ممنوع الشغل على ارتفاع في رياح قوية أو مطر أو إضاءة ضعيفة.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PPE ============ -->
+  <section id="ppe">
+    <div class="sec-head"><h2>دليل مهمات الوقاية PPE</h2><span class="tag">آخر خط دفاع</span></div>
+    <p class="sec-sub">مهمات الوقاية آخر وسيلة في هرم التحكم، مش أولها — بس لما الخطر يفضل موجود، لازم تكون صح ومناسبة ومتلبسة صح.</p>
+    <div class="tblwrap searchable" data-search="مهمات وقاية ppe خوذة جوانتي نظارة كمامة">
+      <table>
+        <thead><tr><th>المهمة</th><th>تحمي من</th><th>اختيار واستخدام صح</th></tr></thead>
+        <tbody>
+          <tr><td data-l="المهمة"><b>خوذة الأمان</b></td><td data-l="تحمي من">سقوط أجسام، صدمات، كهرباء (حسب النوع)</td><td data-l="الاستخدام">مقاس مضبوط وحزام ذقن عند الارتفاع، تتغير بعد أي صدمة قوية، وما تتلبسش بالمقلوب</td></tr>
+          <tr><td data-l="المهمة"><b>نظارة أمان / وجه</b></td><td data-l="تحمي من">رايش، شرر، رذاذ كيميائي، غبار</td><td data-l="الاستخدام">نظارة مغلقة للكيماويات والغبار، واقي وجه كامل للجلخ والصبّ</td></tr>
+          <tr><td data-l="المهمة"><b>حماية سمع</b></td><td data-l="تحمي من">ضوضاء عالية تسبب فقدان سمع تدريجي</td><td data-l="الاستخدام">سدادات أو سماعات حسب مستوى الضوضاء، تتلبس طول مدة التعرض</td></tr>
+          <tr><td data-l="المهمة"><b>حماية تنفس</b></td><td data-l="تحمي من">غبار، أبخرة، غازات</td><td data-l="الاستخدام">فلتر مناسب لنوع الملوث (P2/P3 للغبار، خراطيش للغازات)، اختبار إحكام على الوجه، واللحية بتكسر الإحكام</td></tr>
+          <tr><td data-l="المهمة"><b>جوانتي</b></td><td data-l="تحمي من">قطع، حرارة، كيماويات، كهرباء</td><td data-l="الاستخدام">النوع حسب الخطر: نتريل للكيماويات، جلد للحام، عازل للكهرباء — وممنوع جوانتي واسع جنب أجزاء دوارة</td></tr>
+          <tr><td data-l="المهمة"><b>حذاء أمان</b></td><td data-l="تحمي من">سقوط أجسام، مسامير، انزلاق</td><td data-l="الاستخدام">مقدمة صلب ونعل مقاوم للثقب والانزلاق، يتربط كويس</td></tr>
+          <tr><td data-l="المهمة"><b>حزام أمان كامل</b></td><td data-l="تحمي من">السقوط من ارتفاع</td><td data-l="الاستخدام">يتفحص قبل كل استخدام، يتربط بنقطة تثبيت معتمدة، ومعاه خطة إنقاذ</td></tr>
+          <tr><td data-l="المهمة"><b>سترة عاكسة</b></td><td data-l="تحمي من">عدم الرؤية في مناطق المعدات المتحركة</td><td data-l="الاستخدام">إلزامية في الساحات ومناطق الرافعات والشاحنات</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ FIRE ============ -->
+  <section id="fire">
+    <div class="sec-head"><h2>طفايات الحريق</h2><span class="tag">الأنواع والاستخدام</span></div>
+    <p class="sec-sub">اختار الطفاية الصح لنوع الحريق — الطفاية الغلط ممكن تزود الخطر، خصوصًا المية مع الكهرباء أو الزيوت.</p>
+    <div class="tblwrap searchable" data-search="طفاية حريق إطفاء بودرة co2 رغوة">
+      <table>
+        <thead><tr><th>النوع</th><th>ينفع مع</th><th>ما ينفعش مع / ملاحظات</th></tr></thead>
+        <tbody>
+          <tr><td data-l="النوع"><b>بودرة جافة ABC</b></td><td data-l="ينفع مع">أغلب الحرائق: مواد صلبة، سوائل، غازات، كهرباء</td><td data-l="ملاحظات">الأكثر انتشارًا في المصانع، بتسيب بقايا وبتحجب الرؤية لحظيًا</td></tr>
+          <tr><td data-l="النوع"><b>ثاني أكسيد الكربون CO₂</b></td><td data-l="ينفع مع">كهرباء ولوحات تحكم وسوائل قابلة للاشتعال</td><td data-l="ملاحظات">ما بتسيبش بقايا، بس في مكان مغلق ممكن تخنق — اخرج بعد الاستخدام وهوّي</td></tr>
+          <tr><td data-l="النوع"><b>رغوة Foam</b></td><td data-l="ينفع مع">سوائل قابلة للاشتعال (بنزين، مذيبات) ومواد صلبة</td><td data-l="ملاحظات">ممنوع على الكهرباء الحية</td></tr>
+          <tr><td data-l="النوع"><b>مية Water</b></td><td data-l="ينفع مع">خشب وورق وقماش (مواد صلبة)</td><td data-l="ملاحظات">ممنوع تمامًا على الكهرباء والزيوت والمذيبات</td></tr>
+          <tr><td data-l="النوع"><b>بودرة معادن Class D</b></td><td data-l="ينفع مع">معادن قابلة للاشتعال (مغنيسيوم، صوديوم)</td><td data-l="ملاحظات">نوع متخصص، ما تستخدمش بديل من عندك</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card searchable" style="margin-top:14px" data-search="pass استخدام طفاية حريق">
+      <h3 style="font-size:18px;margin-bottom:8px">طريقة الاستخدام PASS</h3>
+      <ul class="tight">
+        <li><b>P اسحب</b> مسمار الأمان.</li>
+        <li><b>A وجّه</b> الفوهة لقاعدة اللهب مش للهب نفسه.</li>
+        <li><b>S اضغط</b> المقبض.</li>
+        <li><b>S حرّك</b> يمين وشمال على قاعدة الحريق.</li>
+      </ul>
+      <p class="callout danger" style="margin-bottom:0">قاتل الحريق بس لو: صغير ولسه في أوله، وانت مدرب، وضهرك لمخرج هروب، وحد بلّغ الطوارئ. غير كده: اخرج واقفل الباب وراك وبلّغ.</p>
+    </div>
+  </section>
+
+  <!-- ============ EMERGENCY ============ -->
+  <section id="emergency">
+    <div class="sec-head"><h2>الاستجابة للطوارئ</h2><span class="tag">إخلاء وبلاغ</span></div>
+    <p class="sec-sub">في الطوارئ الوقت بيفرق: بلّغ، اخلي، واتجمع في نقطة التجمع — وما ترجعش غير بإذن.</p>
+    <div class="steps searchable" data-search="طوارئ إخلاء حريق تجمع إنذار">
+      <div class="step"><div><b>اكتشف وبلّغ</b><p>فعّل أقرب إنذار حريق وبلّغ غرفة التحكم/الأمن: مكان الحادث ونوعه وعدد المصابين.</p></div></div>
+      <div class="step"><div><b>قيّم بسرعة</b><p>لو الحريق صغير وانت مدرب والطفاية الصح في إيدك والمخرج وراك: حاول. غير كده ما تخاطرش.</p></div></div>
+      <div class="step"><div><b>اخلي بهدوء</b><p>امشِ لأقرب مخرج طوارئ، ما تستخدمش أسانسير، ما تجريش وما ترجعش تجيب حاجتك، وساعد اللي محتاج مساعدة.</p></div></div>
+      <div class="step"><div><b>نقطة التجمع والحصر</b><p>روح نقطة التجمع المحددة واثبت وجودك عند مسؤول الحصر — الحصر هو اللي بيقول لو حد لسه جوه.</p></div></div>
+      <div class="step"><div><b>ما ترجعش</b><p>ممنوع الرجوع للمبنى غير بعد إعلان انتهاء الطارئ من المسؤول.</p></div></div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="card searchable" data-search="أرقام طوارئ مصر إسعاف مطافي"><h3 style="font-size:17px;margin-bottom:6px">أرقام طوارئ مصر</h3>
+        <ul class="tight"><li>النجدة: <b>122</b></li><li>الإسعاف: <b>123</b></li><li>المطافي / الحماية المدنية: <b>180</b></li><li>طوارئ الغاز: <b>129</b></li><li>طوارئ الكهرباء: <b>121</b></li></ul>
+        <p style="font-size:13.5px;color:var(--muted);margin:6px 0 0">ضيف عليهم أرقام طوارئ مصنعك الداخلية وعلّقها في أماكن واضحة.</p></div>
+      <div class="card searchable" data-search="تسرب غاز انسكاب طوارئ كيميائية"><h3 style="font-size:17px;margin-bottom:6px">تسرب أو انسكاب كيميائي</h3>
+        <ul class="tight"><li>ابعد الناس عن المنطقة وهوّي لو آمن.</li><li>اقفل مصدر التسرب بس لو تقدر من غير ما تعرض نفسك للخطر.</li><li>ما تلمسش المادة بإيدك — مهمات وقاية حسب SDS.</li><li>احتوِ الانسكاب برمل أو مواد امتصاص وما تخليهوش يوصل لبلاعات.</li><li>بلّغ السلامة والبيئة وسجل الحادثة.</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ============ FIRST AID ============ -->
+  <section id="firstaid">
+    <div class="sec-head"><h2>إسعافات أولية — مرجع سريع</h2><span class="tag">عام</span></div>
+    <p class="sec-sub">معلومات عامة للتوعية بس، مش بديل عن تدريب إسعافات معتمد ولا عن رأي طبي. في أي حالة خطرة اتصل بالإسعاف 123 فورًا.</p>
+    <div class="grid2" id="firstAidGrid"></div>
+  </section>
+
+  <!-- ============ TOOLBOX ============ -->
+  <section id="toolbox" class="sheet-host">
+    <div class="sec-head"><h2>حديث السلامة Toolbox Talk</h2><span class="tag">قالب</span></div>
+    <p class="sec-sub">اجتماع قصير ٥–١٠ دقائق قبل الوردية عن خطر محدد في شغل اليوم. املأ القالب وانسخه أو اعرضه للطباعة وسجل الحضور.</p>
+    <form class="card no-print" id="toolboxForm">
+      <div class="fgrid">
+        <label class="f"><span>موضوع الحديث</span><input name="ttopic" placeholder="مثال: السلامة في أعمال اللحام"></label>
+        <label class="f"><span>التاريخ والوردية</span><input name="tdate"></label>
+        <label class="f"><span>القسم / المكان</span><input name="tplace"></label>
+        <label class="f"><span>المقدّم</span><input name="tby"></label>
+        <label class="f f-wide"><span>النقاط الرئيسية</span><textarea name="tpoints" placeholder="٣–٥ نقاط قصيرة بلغة بسيطة، كل نقطة في سطر"></textarea></label>
+        <label class="f"><span>مثال أو حادثة قريبة</span><textarea name="texample"></textarea></label>
+        <label class="f"><span>أسئلة للمناقشة</span><textarea name="tquestions" placeholder="مثال: إيه أصعب حاجة بتقابلكم في الشغلانة دي؟"></textarea></label>
+        <label class="f f-wide"><span>الحضور (اسم في كل سطر)</span><textarea name="tattendees"></textarea></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn hot" id="showToolbox">عرض للطباعة</button>
+        <button type="button" class="btn" id="copyToolbox">نسخ الحديث</button>
+        <button type="button" class="btn alt" id="dlToolbox">تنزيل ملف نصي</button>
+      </div>
+    </form>
+    <div class="sheet" id="toolboxSheet"></div>
+  </section>
+
+  <!-- ============ TRAINING ============ -->
+  <section id="training">
+    <div class="sec-head"><h2>سجل التدريب</h2><span class="tag">قالب</span></div>
+    <p class="sec-sub">ضيف المتدربين واحد واحد، وبعدين انسخ السجل أو نزّله. السجل ده للتوثيق السريع — السجلات الرسمية بتتحفظ حسب نظام شركتك.</p>
+    <form class="card no-print" id="trainingForm">
+      <div class="fgrid">
+        <label class="f"><span>موضوع التدريب</span><input name="trtopic" placeholder="مثال: إطفاء حريق عملي"></label>
+        <label class="f"><span>التاريخ</span><input name="trdate" type="date"></label>
+        <label class="f"><span>المدرب</span><input name="trtrainer"></label>
+        <label class="f"><span>اسم المتدرب</span><input name="trname"></label>
+        <label class="f"><span>المسمى / القسم</span><input name="trjob"></label>
+        <label class="f"><span>النتيجة</span><select name="trresult"><option>حضر واجتاز</option><option>حضر</option><option>يحتاج إعادة</option></select></label>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn hot" id="addTrainee">ضيف المتدرب للسجل</button>
+        <button type="button" class="btn" id="copyTraining">نسخ السجل</button>
+        <button type="button" class="btn alt" id="dlTraining">تنزيل ملف نصي</button>
+      </div>
+    </form>
+    <div class="tblwrap" style="margin-top:14px">
+      <table><thead><tr><th>#</th><th>الاسم</th><th>المسمى / القسم</th><th>النتيجة</th></tr></thead>
+      <tbody id="trainingBody"><tr><td colspan="4" style="color:var(--muted)">لسه ما ضفتش حد — املأ الاسم ودوس «ضيف المتدرب».</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <!-- ============ KPI ============ -->
+  <section id="kpi">
+    <div class="sec-head"><h2>مؤشرات أداء السلامة KPI</h2><span class="tag">أمثلة وحساب</span></div>
+    <p class="sec-sub">مؤشرات متأخرة بتقيس اللي حصل (حوادث)، ومؤشرات استباقية بتقيس اللي بنعمله عشان نمنع الحوادث. الاتنين لازمين مع بعض.</p>
+    <div class="tblwrap searchable" data-search="kpi مؤشرات أداء سلامة ltifr trifr">
+      <table>
+        <thead><tr><th>المؤشر</th><th>بيقيس إيه</th><th>طريقة الحساب كمثال</th></tr></thead>
+        <tbody>
+          <tr><td data-l="المؤشر"><b>LTIFR</b> معدل إصابات الوقت الضائع</td><td data-l="بيقيس">إصابات سببت غياب عن العمل لكل مليون ساعة شغل</td><td data-l="الحساب">(عدد إصابات الوقت الضائع × 1,000,000) ÷ إجمالي ساعات العمل</td></tr>
+          <tr><td data-l="المؤشر"><b>TRIFR</b> معدل كل الإصابات المسجلة</td><td data-l="بيقيس">كل الإصابات القابلة للتسجيل لكل مليون ساعة</td><td data-l="الحساب">(عدد الإصابات المسجلة × 1,000,000) ÷ إجمالي ساعات العمل</td></tr>
+          <tr><td data-l="المؤشر"><b>أيام بدون حادث</b></td><td data-l="بيقيس">المدة من آخر حادثة بوقت ضائع</td><td data-l="الحساب">عدّاد أيام — مفيد للتحفيز بس ما يبقاش هدف يخوف الناس تبلّغ</td></tr>
+          <tr><td data-l="المؤشر"><b>بلاغات شبه الحوادث</b></td><td data-l="بيقيس">ثقافة الإبلاغ والتعلم قبل الإصابة (استباقي)</td><td data-l="الحساب">عدد البلاغات شهريًا ونسبة اللي اتقفلت بإجراءات</td></tr>
+          <tr><td data-l="المؤشر"><b>إغلاق ملاحظات التفتيش</b></td><td data-l="بيقيس">سرعة تصحيح المخاطر المكتشفة (استباقي)</td><td data-l="الحساب">(الملاحظات المغلقة في موعدها ÷ كل الملاحظات) × 100</td></tr>
+          <tr><td data-l="المؤشر"><b>نسبة إتمام التدريب</b></td><td data-l="بيقيس">تغطية التدريب الإلزامي (استباقي)</td><td data-l="الحساب">(اللي أتموا التدريب ÷ المطلوب تدريبهم) × 100</td></tr>
+          <tr><td data-l="المؤشر"><b>التزام تصاريح العمل</b></td><td data-l="بيقيس">جودة تطبيق نظام التصاريح (استباقي)</td><td data-l="الحساب">عينة تصاريح مراجعة: (المطابقة ÷ المراجعة) × 100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card searchable" style="margin-top:14px" data-search="حاسبة ltifr trifr مؤشر">
+      <h3 style="font-size:18px;margin-bottom:10px">حاسبة LTIFR / TRIFR</h3>
+      <form id="kpiForm"><div class="fgrid">
+        <label class="f"><span>عدد الإصابات</span><input name="kinj" type="number" min="0" value="1"></label>
+        <label class="f"><span>إجمالي ساعات العمل في الفترة</span><input name="khours" type="number" min="1" value="250000"></label>
+      </div></form>
+      <p class="risk-out" id="kpiOut" aria-live="polite"></p>
+      <p style="font-size:14px;color:var(--muted);margin:4px 0 0">مثال: إصابة واحدة في ٢٥٠ ألف ساعة = معدل ٤ لكل مليون ساعة. قارن دايمًا بنفس طريقة الحساب ونفس الفترة، وما تربطش مكافأة أو عقاب بصفر حوادث بس — ده بيخوف الناس تبلّغ وبيخفي المشاكل.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>أداة أحمس الشاملة للسلامة — قوالب وإرشادات عامة للمساعدة في العمل اليومي. المرجع الملزم: إجراءات شركتك المعتمدة، وSDS الأصلية من المورّد، والقوانين واللوائح المعمول بها.</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function $(s,r){return (r||document).querySelector(s);}
+function $all(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+var toastTimer=null;
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},3200);}
+function copyText(text,msg){
+  function done(){toast(msg||"اتنسخ — الصقه في أي مكان");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fallback();});}
+  else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){toast("النسخ ما نفعش هنا — نزّل الملف النصي بدل كده");}document.body.removeChild(ta);}
+}
+function downloadText(name,text){
+  var blob=new Blob(["\ufeff"+text],{type:"text/plain;charset=utf-8"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);toast("اتنزّل الملف النصي");
+}
+function formVals(form){var o={};$all("input,select,textarea",form).forEach(function(el){if(el.name)o[el.name]=el.value.trim();});return o;}
+function lines(text){return text.split("\n").map(function(s){return s.trim();}).filter(Boolean);}
+function sheetHTML(title,meta,blocks,sigs){
+  var h="<h3>"+esc(title)+"</h3><div class='meta'>";
+  meta.forEach(function(m){if(m[1])h+="<div><b>"+esc(m[0])+":</b> "+esc(m[1])+"</div>";});
+  h+="</div>";
+  blocks.forEach(function(b){
+    if(!b[1])return;
+    h+="<h4>"+esc(b[0])+"</h4>";
+    if(b[2]){h+="<ul>"+lines(b[1]).map(function(l){return "<li>"+esc(l)+"</li>";}).join("")+"</ul>";}
+    else h+="<p>"+esc(b[1]).replace(/\n/g,"<br>")+"</p>";
+  });
+  if(sigs&&sigs.length){h+="<div class='sigs'>"+sigs.map(function(s){return "<div>"+esc(s)+"<br>التوقيع: ……………………</div>";}).join("")+"</div>";}
+  h+="<p class='stamp'>قالب مساعد من أداة أحمس للسلامة — مش مستند رسمي. الاعتماد والتوقيع حسب نظام الشركة المعتمد.</p>";
+  return h;
+}
+function showSheet(el,html){
+  el.innerHTML=html;el.classList.add("show");
+  document.body.classList.add("print-sheet");
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+  toast("النسخة جاهزة — للطباعة أو PDF استخدم طباعة المتصفح/الجهاز");
+}
+document.addEventListener("click",function(e){
+  if(!e.target.closest(".sheet")&&!e.target.closest("button"))document.body.classList.remove("print-sheet");
+});
+
+/* ================= EXPLANATIONS (شرح كل قسم) ================= */
+var EXPLAIN={
+permits:{what:"تصريح العمل وثيقة مكتوبة بتأذن بشغلانة خطرة معينة في مكان ووقت محددين، بعد ما نتأكد إن المخاطر معروفة والضوابط جاهزة والمسؤوليات واضحة. هو مش ورقة روتينية — هو اتفاق سلامة بين مُصدر التصريح ومنفذ الشغل.",
+when:"أي شغل غير روتيني أو عالي الخطورة: لحام وقطع، دخول أماكن مغلقة، شغل كهرباء، ارتفاعات، حفر، رفع بأوناش، تعامل مع كيماويات خطرة، تصوير إشعاعي.",
+steps:["اختار نوع التصريح المناسب للشغلانة من الأزرار فوق.","املأ بيانات الشركة والمكان ووصف الشغل بدقة ومدة الصلاحية.","راجع المخاطر والضوابط ومهمات الوقاية اللي اتملت تلقائيًا وعدّلها حسب الواقع.","علّم على بنود قائمة التحقق بعد ما تتأكد منها في الموقع فعلًا، مش من المكتب.","اعرض النسخة للطباعة أو انسخ الملخص، وخلي المُصدر والمستلم يوقّعوا حسب نظام شركتك قبل بدء الشغل.","بعد انتهاء الشغل: اقفل التصريح وتأكد إن المكان رجع آمن."],
+example:"لحام قاعدة مكبس في عنبر الإنتاج: تصريح أعمال ساخنة، إبعاد المواد القابلة للاشتعال ١١ متر أو تغطيتها، طفاية ومراقب حريق، وفحص المكان بعد اللحام بساعة.",
+mistakes:["تصريح مفتوح المدة أو بيتمدد من غير إعادة فحص.","توقيع قائمة التحقق من غير نزول الموقع.","وصف شغل عام زي «صيانة» من غير تفاصيل.","بدء الشغل قبل توقيع المُصدر والمستلم."]},
+hazards:{what:"الخطر هو أي حاجة عندها قدرة تسبب ضرر: ماكينة، مادة، ضوضاء، طريقة شغل. الإرشادات دي بتجمع الأنواع الرئيسية وازاي نتحكم فيها بهرم التحكم: إزالة، استبدال، هندسي، إداري، وبعدين مهمات وقاية.",
+when:"لما تعمل تقييم مخاطر، أو تجهز تدريب، أو تحقق في حادثة، أو تراجع شغلانة جديدة وعايز تتأكد إنك ما نسيتش نوع خطر.",
+steps:["حدد الشغلانة والمكان.","افتح كل نوع خطر ممكن يكون موجود واسأل: ده عندنا؟","سجل الأمثلة اللي شفتها في موقعك والضوابط الموجودة فعلًا.","قيّم الخطر بالمصفوفة ٥×٥ وحدد ضوابط إضافية لو لازم."],
+example:"خط دهان: خطر كيميائي (مذيبات)، حريق (أبخرة قابلة للاشتعال)، ميكانيكي (سيور)، وإجهاد عضلي (رفع عبوات) — أربع أنواع في مكان واحد.",
+mistakes:["التركيز على خطر واحد ونسيان الباقي.","الاعتماد على مهمات الوقاية كحل وحيد.","نسخ ضوابط من كتاب من غير ما تناسب واقع الموقع."]},
+chemicals:{what:"نشرة السلامة SDS وثيقة من مورّد المادة الكيميائية فيها ١٦ قسم بيشرحوا مخاطرها وازاي تتعامل معاها وتخزنها وتسعف المصاب وتطفي حريقها. علامات GHS هي الصور التحذيرية على الملصق.",
+when:"قبل استخدام أي مادة جديدة، وعند التخزين، وتجهيز بطاقات المواد، وتدريب العمال، ووقت أي انسكاب أو إصابة كيميائية.",
+steps:["اطلب SDS من المورّد قبل ما المادة تدخل المصنع.","اقرأ أقسام ٢ و٤ و٥ و٧ و٨ و١٠ على الأقل: المخاطر والإسعاف والإطفاء والتخزين والوقاية والتوافق.","اتأكد إن ملصق العبوة مطابق وإن العمال فاهمين العلامات.","املأ بطاقة المادة من SDS نفسها وعلّقها عند مكان الاستخدام."],
+example:"تنر دهان: علامة لهب، كلمة «خطر»، يتخزن بعيد عن الحرارة ومصادر الشرر، جوانتي ونظارة وتهوية، وما يتخزنش جنب مؤكسدات.",
+mistakes:["نقل مادة لعبوة تانية من غير ملصق.","خلط مواد من غير ما تعرف توافقها (حمض + مبيض = غاز سام).","الاعتماد على الشم أو اللون لمعرفة المادة.","استخدام SDS قديمة أو بتاعة منتج شبيه مش نفس المنتج."]},
+risk:{what:"تقييم المخاطر تقدير منظم لاحتمالية الضرر وشدته قبل الضوابط وبعدها، عشان نقرر الشغل آمن كفاية ولا محتاج ضوابط أقوى. المصفوفة ٥×٥ أداة فرز سريعة، مش حقيقة مطلقة.",
+when:"قبل أي شغلانة خطرة، وعند تغيير معدة أو طريقة شغل، وبعد حادثة، وفي المراجعة الدورية لتقييمات المخاطر.",
+steps:["اكتب المهمة والخطر المحدد.","قدّر الاحتمالية والشدة قبل الضوابط بصدق.","اكتب الضوابط اللي هتطبقها فعلًا.","قدّر الخطر المتبقي — لو لسه عالي، قوّي الضوابط أو وقّف الشغل.","انسخ النتيجة وضمّنها في ملف التقييم."],
+example:"جلخ بدون واقي وجه: احتمالية ٤ × شدة ٣ = ١٢ عالٍ. بعد واقي وجه وحاجز وتدريب: ٢ × ٣ = ٦ متوسط مقبول بمتابعة.",
+mistakes:["تخفيض الدرجات عشان الشغل يمشي.","تقييم «الحادثة» بدل «الخطر».","ضوابط مكتوبة ومش مطبقة في الواقع.","نسيان إعادة التقييم بعد تغيير الشغل."]},
+rootcause:{what:"أربع طرق عالمية للوصول لسبب المشكلة الحقيقي بدل معالجة العرَض: HAZOP لمراجعة العمليات قبل الحوادث، عظمة السمكة لجمع الأسباب، Bow-Tie لعرض التهديدات والحواجز والعواقب، والخمسة لماذا للتعمق في سبب واحد.",
+when:"HAZOP قبل تشغيل أو تعديل عملية. عظمة السمكة والخمسة لماذا بعد حادثة أو عيب متكرر. Bow-Tie للمخاطر الكبيرة وعرضها على الإدارة والعمال.",
+steps:["افتح شرح الطريقة اللي هتستخدمها واقرأ خطواتها.","اختار قالبها من الأزرار واملأه مع الفريق مش لوحدك.","ابنِ كل إجابة على دليل من الموقع مش تخمين.","حوّل النتيجة لإجراءات تصحيحية بمسؤول وموعد، وتابع الإغلاق."],
+example:"تسرب زيت متكرر من مكبس: عظمة سمكة تجمع الأسباب، وخمسة لماذا توصل لإن خطة الصيانة الوقائية مش مطبقة — الإجراء يبقى تطبيق الخطة مش تغيير الجوان كل مرة.",
+mistakes:["الوقوف عند «العامل غلط» كسبب جذري.","تحليل فردي من غير فريق التشغيل والصيانة.","إجراءات من نوع «توعية العمال» بس من غير إصلاح في النظام.","عدم متابعة تنفيذ الإجراءات."]},
+incident:{what:"تقرير الحادث/شبه الحادثة توثيق منظم للي حصل وأسبابه والإجراءات اللي هتمنع تكراره. شبه الحادثة فرصة تعلم مجانية: الخطر ظهر من غير ما حد يتصاب.",
+when:"فورًا بعد أي إصابة أو ضرر أو شبه حادثة أو تسرب أو ملاحظة خطرة — وكل ما البلاغ بدري، الأدلة والذاكرة أوضح.",
+steps:["أمّن المكان واعمل إسعافات أولية وبلّغ حسب نظام شركتك.","اجمع الوقائع: صور، قياسات، شهود، حالة المعدة.","املأ القالب بالتسلسل الزمني من غير لوم أشخاص.","حلّل الأسباب بعظمة السمكة والخمسة لماذا.","حدد إجراءات تصحيحية بمسؤول وموعد وتابعها."],
+example:"رول حديد وقع من رافعة وما صابش حد: شبه حادثة تتسجل ويتحقق فيها زي الحادثة بالظبط — المرة الجاية ممكن يبقى في حد واقف.",
+mistakes:["لوم المصاب وإغلاق التحقيق عند «عدم انتباه».","تأخير البلاغ لحد ما الأدلة تختفي.","إجراءات عامة من غير مسؤول وموعد.","عدم إبلاغ العمال بنتيجة التحقيق والدروس المستفادة."]},
+inspection:{what:"التفتيش جولة مخططة بقائمة بنود للكشف عن المخاطر والمخالفات قبل ما تسبب حادثة. القائمة بتضمن إنك ما تنساش حاجة وإن التفتيش ثابت من مرة للتانية.",
+when:"دوريًا حسب خطة شركتك (يومي/أسبوعي/شهري)، وبعد أي تغيير في المكان أو المعدات، وقبل تشغيل خط بعد توقف طويل.",
+steps:["اختار قائمة التفتيش المناسبة.","امشِ في الموقع وعلّم على البنود السليمة بس بعد ما تشوفها.","اكتب كل ملاحظة بمكانها وإجراءها ومسؤولها.","انسخ التقرير وابعته للمسؤولين وتابع الإغلاق."],
+example:"تفتيش حريق شهري: طفاية منتهية في عنبر الدهان + مخرج طوارئ مقفول بكراكيب — ملاحظتين بإجراء فوري ومسؤول محدد.",
+mistakes:["التعليم على البنود من المكتب.","ملاحظات عامة زي «المكان محتاج ترتيب» من غير مكان محدد.","تفتيش من غير متابعة إغلاق الملاحظات القديمة."]},
+loto:{what:"LOTO اختصار Lockout/Tagout: عزل كل مصادر طاقة المعدة وقفلها بأقفال شخصية وبطاقات تحذير قبل الصيانة، عشان المعدة ما تشتغلش فجأة وحد شغال جواها.",
+when:"أي صيانة أو تنظيف أو فك انحشار يعرّض الجسم لأجزاء متحركة أو طاقة خطرة — حتى لو الشغلانة دقيقتين.",
+steps:["بلّغ المتأثرين وحدد كل مصادر الطاقة من إجراء عزل المعدة.","وقّف واعزل واقفل بقفلك الشخصي وحط بطاقتك.","فرّغ الطاقة المخزنة واتحقق بمحاولة التشغيل واختبار غياب الجهد.","بعد الشغل: اتأكد إن الكل بره، شيل قفلك بنفسك، وبلّغ قبل التشغيل."],
+example:"تغيير سكينة مكبس: فصل كهرباء وهواء مضغوط، قفلين على نقطتي العزل، تفريغ ضغط الأسطوانة، ومحاولة تشغيل للتأكد.",
+mistakes:["الاعتماد على زرار إيقاف الطوارئ كعزل.","شغل بقفل شخص تاني من غير قفلك.","نسيان الطاقة المخزنة: ضغط، نابض، جزء معلق.","شيل قفل زميل غايب من غير إجراء رسمي معتمد."]},
+confined:{what:"المكان المغلق مساحة دخولها وخروجها محدود ومش مصممة للتواجد المستمر، وممكن جوها يحتوي غازات سامة أو نقص أكسجين يقتل في ثواني من غير إنذار محسوس.",
+when:"دخول خزانات وصوامع وأوعية وغرف تفتيش ومجاري لأي سبب: تنظيف، صيانة، فحص، لحام.",
+steps:["تصريح دخول ومسؤول دخول ومراقب بره طول الوقت.","عزل كل الخطوط والأجزاء المتحركة وتنظيف وتهوية.","قياس غازات بجهاز معاير قبل الدخول وأثناءه.","معدات إنقاذ جاهزة عند الفتحة وخطة إنقاذ مجربة.","إخلاء فوري عند أي إنذار جهاز أو دوخة."],
+example:"تنظيف خزان مذيب: عزل خطوط، تهوية مستمرة، قياس أكسجين وLEL كل ربع ساعة، مراقب وونش إنقاذ عند الفتحة.",
+mistakes:["الدخول «لثواني» من غير تصريح وقياس.","المراقب يدخل ينقذ زميله فيموتوا الاتنين.","قياس مرة واحدة قبل الدخول وخلاص.","الاعتماد على الشم لاكتشاف الغاز."]},
+height:{what:"العمل على ارتفاع أي شغل ممكن تقع منه وتتصاب، سواء سقالة أو سطح أو سلم أو منصة. الحماية بتتدرج: تجنّب الشغل من فوق، امنع السقوط بحواجز، قيّد الحركة، وأخيرًا أوقف السقوط بحزام.",
+when:"صيانة أسطح وتركيبات، شغل على سقالات ومنصات، تحميل وتفريغ، أي وصول لمكان مرتفع.",
+steps:["اسأل: ينفع الشغل يتعمل من الأرض؟","اختار وسيلة وصول سليمة: سقالة مفحوصة أو منصة أو سلم مناسب.","افحص الحزام ونقطة التثبيت قبل الاستخدام.","اعزل المنطقة تحت الشغل وجهّز خطة إنقاذ سريعة."],
+example:"تغيير لمبة على ارتفاع ٦ متر: منصة رفع بدل سلم، حزام مربوط، وعزل المنطقة تحتها بحواجز.",
+mistakes:["الوقوف على كرسي أو برميل بدل وسيلة وصول صح.","حزام مربوط في ماسورة ضعيفة أو مش مربوط أصلًا.","سقالة من غير سور أو ألواح ناقصة.","مافيش خطة إنقاذ — التعليق في الحزام خطر بحد ذاته."]},
+ppe:{what:"مهمات الوقاية الشخصية آخر خط دفاع في هرم التحكم: بتحمي اللي لابسها بس، ولو اتلبست غلط أو كانت غير مناسبة حمايتها بتقل جدًا. عشان كده بتيجي بعد إزالة الخطر والضوابط الهندسية والإدارية.",
+when:"لما يفضل خطر بعد كل الضوابط التانية، وحسب تقييم مخاطر كل شغلانة وSDS المواد المستخدمة.",
+steps:["حدد الخطر بالظبط من تقييم المخاطر.","اختار المهمة المناسبة لنوع الخطر ومقاس العامل.","درّب العامل على اللبس والخلع والعناية والتخزين.","افحصها دوريًا واستبدل التالف فورًا."],
+example:"جلخ معدن: نظارة مغلقة + واقي وجه + حماية سمع + جوانتي مناسب — وكلها ما تغنيش عن حاجز الماكينة نفسه.",
+mistakes:["جوانتي قماش واسع جنب أجزاء دوارة.","كمامة غبار عادية مع أبخرة كيميائية.","خوذة بالمقلوب أو من غير ضبط مقاس.","مهمات تالفة ولسه بتستخدم."]},
+fire:{what:"طفاية الحريق وسيلة إطفاء يدوية للحريق الصغير في أوله بس، ونوعها لازم يناسب نوع الحريق. مثلث الحريق: وقود وحرارة وأكسجين — الطفاية بتكسر ضلع منهم.",
+when:"حريق صغير محدود وانت مدرب والطفاية الصح قريبة ومخرج الهروب وراك. غير كده الإخلاء والبلاغ أولًا.",
+steps:["بلّغ وفعّل الإنذار قبل ما تقاتل الحريق.","اختار الطفاية الصح لنوع الحريق من الجدول.","استخدم PASS: اسحب، وجّه لقاعدة اللهب، اضغط، حرّك.","لو الحريق كبر أو الدخان زاد: اخرج فورًا واقفل الباب."],
+example:"حريق لوحة كهرباء: طفاية CO₂ أو بودرة، وممنوع المية تمامًا. حريق عبوة مذيب: بودرة أو رغوة.",
+mistakes:["مية على كهرباء أو زيت مولّع.","محاربة حريق كبير أو من غير مخرج وراك.","طفاية منتهية أو مكانها مقفول عليه.","توجيه الطفاية للهب بدل قاعدته."]},
+emergency:{what:"الاستجابة للطوارئ خطة مسبقة للي هيحصل وقت حريق أو تسرب أو إصابة كبيرة: مين يبلّغ، الناس تخرج منين، تتجمع فين، ويتحصر عددهم ازاي.",
+when:"وقت الطارئ نفسه، وقبلها في التدريبات وتجارب الإخلاء الدورية عشان الخطة تبقى عادة مش ورقة.",
+steps:["بلّغ وفعّل الإنذار وحدد مكان ونوع الطارئ.","اخلي من أقرب مخرج من غير أسانسير ومن غير رجوع.","روح نقطة التجمع واثبت حضورك للحصر.","استنى إعلان انتهاء الطارئ قبل الرجوع."],
+example:"إنذار حريق في الوردية الليلية: إخلاء في ٣ دقائق، حصر كامل عند البوابة، واكتشاف إن مخرج جانبي كان مقفول — يتعالج قبل الطارئ الحقيقي.",
+mistakes:["الرجوع تجيب موبايل أو حاجة شخصية.","استخدام الأسانسير وقت الحريق.","عدم الحصر فيفضل حد جوه ومحدش عارف.","خطة مكتوبة وما اتجربتش أبدًا."]},
+firstaid:{what:"الإسعافات الأولية إجراءات فورية بسيطة بتتعمل في مكان الحادث لحد ما توصل مساعدة طبية متخصصة، هدفها حفظ الحياة ومنع تدهور الحالة.",
+when:"أي إصابة أو حالة مفاجئة: نزيف، حروق، صعق كهرباء، إغماء، كسور، تسمم كيميائي.",
+steps:["أمّن نفسك والمكان الأول — ما تبقاش مصاب تاني.","قيّم المصاب واتصل بالإسعاف 123 وادّي مكانك بدقة.","اعمل الإجراء المناسب من المرجع السريع تحت.","افضل مع المصاب وبلّغ المسعفين باللي عملته."],
+example:"قطع في اليد من صاج: ضغط مباشر بقطعة نظيفة ورفع اليد، ولو النزيف ما وقفش اتصال فوري بالإسعاف.",
+mistakes:["نقل مصاب اشتباه كسر عمود فقري من غير ضرورة.","وضع معجون أو زيوت على الحروق.","لمس مصاب صعق ولسه موصول بالكهرباء.","تأخير الاتصال بالإسعاف."]},
+toolbox:{what:"حديث السلامة اجتماع قصير قبل الوردية بيركز على خطر محدد في شغل اليوم، بلغة بسيطة ومناقشة مفتوحة — مش محاضرة.",
+when:"قبل الوردية أو قبل شغلانة خطرة، وبعد شبه حادثة، وعند دخول عمال أو مقاولين جداد.",
+steps:["اختار موضوع واحد مرتبط بشغل النهاردة.","جهز ٣–٥ نقاط ومثال قريب من الواقع.","اسأل العمال واسمع ملاحظاتهم وسجلها.","وثّق الحضور والموضوع وتابع أي ملاحظة طلعت."],
+example:"قبل وردية فيها لحام: حديث ٧ دقائق عن مراقب الحريق وفحص المكان بعد اللحام، مع سؤال العمال عن أصعب نقطة في الشغلانة.",
+mistakes:["قراءة ورقة من غير مناقشة.","موضوع عام مش مرتبط بشغل اليوم.","نفس الموضوع كل يوم لحد ما الناس تزهق.","ملاحظات العمال تتسجل وما يحصلش فيها حاجة."]},
+training:{what:"سجل التدريب توثيق مين اتدرب على إيه وإمتى ومين درّبه ونتيجته — دليل إن الشركة درّبت عمالها، ومرجع لمعرفة مين محتاج تجديد.",
+when:"بعد كل تدريب سلامة: تعريفي للجدد، إطفاء، إسعافات، LOTO، أماكن مغلقة، تشغيل معدات.",
+steps:["اكتب موضوع التدريب والتاريخ والمدرب.","ضيف كل متدرب باسمه ومسماه ونتيجته.","انسخ السجل أو نزّله واحفظه حسب نظام شركتك.","راجع السجلات دوريًا لمواعيد التجديد."],
+example:"تدريب إطفاء عملي لـ١٥ عامل: سجل بالأسماء والأقسام ونتيجة كل واحد، يتحفظ ويراجع بعد سنة للتجديد.",
+mistakes:["تدريب من غير توثيق حضور.","أسماء مكتوبة بخط مش مقروء أو ناقصة.","عدم متابعة اللي احتاجوا إعادة.","اعتبار التوقيع وحده دليل فهم."]},
+kpi:{what:"مؤشرات أداء السلامة أرقام بتقيس مستوى السلامة واتجاهه: مؤشرات متأخرة زي معدلات الإصابات، واستباقية زي بلاغات شبه الحوادث وإغلاق ملاحظات التفتيش.",
+when:"في تقارير شهرية للإدارة، ومراجعة خطط السلامة، ومقارنة الأداء عبر الفترات بنفس طريقة الحساب.",
+steps:["حدد المؤشر وتعريفه وطريقة حسابه بدقة.","اجمع البيانات من مصدر موثوق: ساعات عمل وإصابات مسجلة.","احسب وقارن بالفترة اللي فاتت وبالهدف.","حلّل الاتجاه وحوّله لقرارات، مش مجرد عرض أرقام."],
+example:"LTIFR نزل من ٦ لـ٤ في سنة، وبلاغات شبه الحوادث زادت — دي علامة ثقافة إبلاغ بتتحسن مش سلامة بتسوء.",
+mistakes:["ربط المكافآت بصفر حوادث فيخاف الناس تبلّغ.","مقارنة أرقام محسوبة بطرق مختلفة.","الاكتفاء بالمؤشرات المتأخرة.","أرقام حلوة على الورق وواقع مختلف في الموقع."]}
+};
+Object.keys(EXPLAIN).forEach(function(id){
+  var sec=document.getElementById(id);if(!sec)return;
+  var e=EXPLAIN[id];
+  var d=document.createElement("details");
+  d.className="card searchable explain";d.style.marginBottom="16px";
+  d.setAttribute("data-search","شرح "+id);
+  function ul(arr){return "<ul class='tight'>"+arr.map(function(x){return "<li>"+esc(x)+"</li>";}).join("")+"</ul>";}
+  d.innerHTML="<summary>شرح القسم ده — يعني إيه وإمتى وازاي تستخدمه</summary><div class='body'>"+
+    "<h4>يعني إيه؟</h4><p>"+esc(e.what)+"</p>"+
+    "<h4>إمتى تستخدمه؟</h4><p>"+esc(e.when)+"</p>"+
+    "<h4>خطوات الاستخدام</h4>"+ul(e.steps)+
+    "<h4>مثال من المصنع</h4><p>"+esc(e.example)+"</p>"+
+    "<h4>أخطاء شائعة خلي بالك منها</h4>"+ul(e.mistakes)+"</div>";
+  var sub=sec.querySelector(".sec-sub");
+  if(sub&&sub.nextSibling)sec.insertBefore(d,sub.nextSibling);else sec.appendChild(d);
+});
+</script>
+
+<script>
+"use strict";
+/* ================= PERMITS ================= */
+var PERMITS=[
+{id:"general",t:"تصريح عمل عام",d:"شغل غير روتيني منخفض الخطورة نسبيًا",gas:false,
+ hz:"انزلاق وتعثر، سقوط أدوات، إصابات يدوية، تداخل مع تشغيل مجاور",
+ ct:"ترتيب مكان العمل، عزل منطقة الشغل بحواجز، إضاءة كافية، أدوات سليمة ومفحوصة، تنسيق مع مشرف المنطقة",
+ ppe:"خوذة، حذاء أمان، جوانتي مناسب، نظارة أمان، سترة عاكسة عند الحاجة",
+ iso:"حسب طبيعة الشغل — حدد أي معدة لازم تتوقف أو تتعزل",
+ em:"معرفة أقرب مخرج وطفاية ونقطة إسعافات، وإبلاغ المشرف فورًا عند أي حادث",
+ extra:"أدوات ومعدات هتستخدم",
+ check:["مكان العمل اتفحص والمخاطر اتحددت","العمال فاهمين الشغلانة ومخاطرها","الأدوات والمعدات سليمة ومفحوصة","منطقة الشغل معزولة ومُعلّمة","مهمات الوقاية متوفرة ومتلبسة صح","تنسيق مع مشرف المنطقة تم"]},
+{id:"hot",t:"أعمال ساخنة",d:"لحام وقطع وجلخ ولهب مكشوف",gas:true,
+ hz:"حريق وانفجار من الشرر، حروق، أبخرة لحام، صعق كهرباء، إصابة عين من الشرر والأشعة",
+ ct:"إبعاد المواد القابلة للاشتعال ١١ متر على الأقل أو تغطيتها ببطانيات حريق، مراقب حريق أثناء الشغل وبعده، طفاية مناسبة جاهزة، تهوية أو شفط أبخرة، فحص المكان بعد الانتهاء بساعة على الأقل",
+ ppe:"قناع لحام، جوانتي جلد، مريلة جلد، حذاء أمان، نظارة تحت القناع، حماية سمع عند الجلخ",
+ iso:"عزل أي خطوط وقود أو غاز قريبة، والتأكد من خلو المكان من أبخرة قابلة للاشتعال",
+ em:"طفاية بودرة أو CO₂ في متناول اليد، مراقب حريق يعرف الإنذار والإخلاء، وعدم ترك المكان قبل التأكد من برودته",
+ extra:"نوع العمل الساخن والمعدة المستخدمة واسم مراقب الحريق",
+ check:["المواد القابلة للاشتعال اتبعدت أو اتغطت","طفاية سليمة وموجودة جنب الشغل","مراقب حريق معيّن وموجود","الأرضية والفتحات اللي تحت اتفحصت من الشرر المتساقط","معدة اللحام والكابلات مفحوصة","قياس غازات اتعمل لو المكان مغلق أو قريب من خزانات","خطة فحص بعد الانتهاء متفق عليها"]},
+{id:"confined",t:"دخول أماكن مغلقة",d:"خزانات وصوامع وغرف تفتيش",gas:true,
+ hz:"نقص أكسجين، غازات سامة أو قابلة للاشتعال، غرق أو انجراف مواد، أجزاء متحركة، حرارة عالية",
+ ct:"عزل كل الخطوط بسدّات أو فصل فعلي، تنظيف وتهوية مستمرة، قياس غازات قبل وأثناء الدخول، مراقب بره طول الوقت، معدات إنقاذ جاهزة عند الفتحة",
+ ppe:"حزام أمان كامل بحبل إنقاذ، خوذة، جوانتي، حماية تنفس حسب قياسات الغازات وSDS",
+ iso:"عزل كهرباء وميكانيكا LOTO، وسدّات على خطوط السوائل والغازات والبخار",
+ em:"ونش وحبل إنقاذ عند الفتحة، فريق إنقاذ مجهز، ممنوع دخول المراقب للإنقاذ، إخلاء فوري عند إنذار جهاز القياس",
+ extra:"اسم مسؤول الدخول والمراقب وعدد الداخلين ووسيلة الاتصال",
+ check:["المكان اتعزل واتنضف واتهوّى","قياس الغازات اتعمل بجهاز معاير والنتائج مقبولة","مراقب موجود بره وعلى اتصال بالداخلين","معدات الإنقاذ جاهزة ومفحوصة","كل داخل لابس حزام مربوط بحبل إنقاذ","خطة إخلاء وإنقاذ معروفة للكل"]},
+{id:"electrical",t:"كهرباء وعزل LOTO",d:"شغل على أو قرب كهرباء حية",gas:false,
+ hz:"صعق كهرباء، قوس كهربائي وحروق، تشغيل مفاجئ لمعدة أثناء الصيانة",
+ ct:"فصل وعزل كل مصادر الطاقة وقفلها LOTO، اختبار غياب الجهد، تأريض عند الحاجة، حواجز ولافتات، شغل بواسطة كهربائي مؤهل بس",
+ ppe:"جوانتي عازل بدرجة مناسبة، نظارة أو واقي وجه، ملابس مقاومة للقوس عند الحاجة، حذاء عازل",
+ iso:"فصل القاطع وقفله بقفل شخصي وبطاقة، تفريغ الطاقة المخزنة والمكثفات",
+ em:"عدم لمس مصاب صعق قبل فصل الكهرباء، إسعافات واتصال فوري بالطوارئ، طفاية CO₂ قريبة",
+ extra:"نقاط العزل وأرقام الأقفال واسم الكهربائي المؤهل",
+ check:["كل مصادر الطاقة اتحددت من إجراء عزل المعدة","العزل والقفل الشخصي والبطاقة اتركبوا","اختبار غياب الجهد اتعمل بجهاز سليم","الطاقة المخزنة اتفرغت","محاولة تشغيل للتأكد من العزل اتعملت","المتأثرون بالعزل اتبلّغوا"]},
+{id:"height",t:"عمل على ارتفاع",d:"سقالات وأسطح ومنصات",gas:false,
+ hz:"سقوط أشخاص، سقوط أدوات على اللي تحت، انهيار سقالة، رياح قوية",
+ ct:"وسيلة وصول سليمة ومفحوصة، سور حماية أو حزام مربوط بنقطة تثبيت معتمدة، عزل المنطقة تحت الشغل، ربط الأدوات، إيقاف الشغل عند رياح أو مطر",
+ ppe:"حزام أمان كامل مفحوص، خوذة بحزام ذقن، حذاء أمان مانع للانزلاق، جوانتي",
+ iso:"عزل أي خطوط كهرباء هوائية قريبة أو الحفاظ على مسافة أمان منها",
+ em:"خطة إنقاذ سريعة لشخص معلق في الحزام، وعدم ترك المصاب معلقًا مدة طويلة",
+ extra:"وسيلة الوصول ونقطة التثبيت وارتفاع العمل التقريبي",
+ check:["وسيلة الوصول مفحوصة وموسومة صالحة","الحزام ونقطة التثبيت اتفحصوا","المنطقة تحت الشغل معزولة بحواجز","الأدوات مربوطة أو في شنطة","حالة الجو مناسبة","خطة إنقاذ جاهزة ومعروفة"]},
+{id:"excavation",t:"حفر وخنادق",d:"حفر في الأرض وخنادق",gas:true,
+ hz:"انهيار جوانب الحفر ودفن العمال، ضرب كابلات أو مواسير مدفونة، سقوط في الحفر، غازات في الخندق",
+ ct:"معرفة أماكن المرافق المدفونة قبل الحفر، تدعيم أو ميل جوانب الحفر حسب العمق ونوع التربة، سلالم خروج قريبة، حواجز حول الحفر، فحص يومي وبعد المطر",
+ ppe:"خوذة، حذاء أمان، سترة عاكسة، جوانتي، حماية تنفس عند الغبار",
+ iso:"عزل أو حماية الكابلات والمواسير المكشوفة بالتنسيق مع الجهة المالكة",
+ em:"مخارج خروج كل مسافة قصيرة، ممنوع دخول خندق منهار، بلاغ فوري عند كشف مرفق غير متوقع",
+ extra:"عمق الحفر وطريقة التدعيم ونتائج مسح المرافق المدفونة",
+ check:["المرافق المدفونة اتحددت واتعلّمت على الأرض","تدعيم أو ميل الجوانب جاهز حسب العمق","سلالم خروج متوفرة وقريبة","حواجز ولافتات حول الحفر","فحص التربة والجوانب اتعمل النهاردة","ناتج الحفر بعيد عن الحافة"]},
+{id:"lifting",t:"رفع وأوناش",d:"رفع أحمال برافعات وأوناش",gas:false,
+ hz:"سقوط الحمل، انقلاب الرافعة، صدم أشخاص، ملامسة خطوط كهرباء هوائية",
+ ct:"خطة رفع للأحمال الثقيلة أو الحرجة، رافعة ومعدات رفع مفحوصة وموسومة، مشغّل وموجه إشارات مؤهلين، عزل منطقة الرفع، ممنوع الوقوف تحت الحمل",
+ ppe:"خوذة، سترة عاكسة، حذاء أمان، جوانتي",
+ iso:"الحفاظ على مسافة أمان من خطوط الكهرباء الهوائية أو عزلها بالتنسيق",
+ em:"إيقاف الرفع عند رياح قوية، خطة لإنزال الحمل بأمان عند أي طارئ",
+ extra:"وزن الحمل وقدرة الرافعة واسم المشغّل وموجه الإشارات",
+ check:["وزن الحمل معروف وأقل من قدرة الرافعة بأمان","معدات الرفع (وايرات، سلاسل، خطافات) مفحوصة وموسومة","المشغّل مؤهل وموجه الإشارات متفق على الإشارات","منطقة الرفع معزولة ومافيش حد تحت الحمل","الأرض ثابتة والدعامات مفتوحة بالكامل","حالة الجو والرياح مناسبة"]},
+{id:"chemical",t:"تعامل مع كيماويات",d:"نقل وتفريغ وخلط مواد خطرة",gas:true,
+ hz:"حروق كيميائية، استنشاق أبخرة سامة، حريق أو تفاعل عنيف عند خلط مواد غير متوافقة، انسكاب وتلوث",
+ ct:"قراءة SDS المادة قبل الشغل، تهوية كافية، احتواء انسكاب جاهز، فصل المواد غير المتوافقة، دش طوارئ وغسيل عين قريب وشغال",
+ ppe:"حسب SDS: جوانتي مقاوم كيميائيًا، نظارة مغلقة أو واقي وجه، مريلة، حماية تنفس مناسبة",
+ iso:"عزل خطوط المادة وتفريغ الضغط قبل فك أي وصلة، وسدّات عند الحاجة",
+ em:"دش طوارئ وغسيل عين في متناول ثواني، مواد امتصاص انسكاب، واتباع قسمي ٤ و٦ في SDS",
+ extra:"اسم المادة ورقم CAS وتاريخ SDS وكمية المادة",
+ check:["SDS المادة اتقرأت والعمال فاهمين مخاطرها","مهمات الوقاية حسب SDS متوفرة ومتلبسة","دش الطوارئ وغسيل العين قريبين وشغالين","مواد احتواء الانسكاب جاهزة","العبوات موسومة بملصقات واضحة","المواد غير المتوافقة بعيدة عن منطقة الشغل"]},
+{id:"cold",t:"أعمال باردة",d:"فك وتركيب وصيانة من غير لهب",gas:false,
+ hz:"إصابات يدوية وقطع، أجزاء متحركة، طاقة مخزنة، سقوط أجزاء مفكوكة",
+ ct:"عزل المعدة LOTO عند الحاجة، أدوات مناسبة وسليمة، تثبيت الأجزاء قبل فكها، ترتيب مكان العمل",
+ ppe:"خوذة، نظارة أمان، جوانتي مناسب، حذاء أمان",
+ iso:"عزل مصادر طاقة المعدة وقفلها قبل الفك، وتفريغ الضغط",
+ em:"نقطة إسعافات معروفة وإبلاغ المشرف عند أي إصابة",
+ extra:"المعدة والأدوات المستخدمة وقطع الغيار",
+ check:["المعدة معزولة ومقفولة LOTO لو لزم","الأجزاء الثقيلة مثبتة أو مدعومة قبل الفك","الأدوات مناسبة وسليمة","مكان العمل مرتب ومضاء كويس","مهمات الوقاية متلبسة"]},
+{id:"radiography",t:"تصوير إشعاعي",d:"فحص لحامات بأشعة جاما/إكس",gas:false,
+ hz:"تعرض إشعاعي للعمال والجمهور، فقدان أو سرقة مصدر مشع",
+ ct:"منطقة محظورة مُعلّمة ومراقبة، قياس جرعة شخصي، فريق مؤهل ومرخص بس، إعلان مسبق للمناطق المجاورة، أقل وقت تعرض وأكبر مسافة وتدريع",
+ ppe:"شارة قياس جرعة (دوسيميتر) وجهاز مسح إشعاعي معاير للفريق",
+ iso:"إخلاء المنطقة المحظورة بالكامل قبل بدء التصوير",
+ em:"عند فقدان مصدر أو عطل جهاز: إخلاء وتوسيع المنطقة المحظورة وإبلاغ مسؤول الوقاية الإشعاعية والجهة المختصة فورًا",
+ extra:"نوع المصدر ونشاطه واسم مسؤول الوقاية الإشعاعية وحدود المنطقة المحظورة",
+ check:["المنطقة المحظورة محددة ومُعلّمة ومراقبة","الفريق مؤهل ومرخص ولابس دوسيميتر","جهاز المسح الإشعاعي معاير وشغال","المناطق المجاورة اتبلّغت","خطة طوارئ فقدان مصدر معروفة للفريق"]}
+];
+var curPermit=PERMITS[1];
+var permitDone={};
+function renderPermitTypes(){
+  $("#permitTypes").innerHTML=PERMITS.map(function(p){
+    return "<button type='button' class='ptype searchable' data-id='"+p.id+"' aria-pressed='"+(p.id===curPermit.id)+"' data-search='تصريح "+esc(p.t)+" "+esc(p.d)+"'><b>"+esc(p.t)+"</b><small>"+esc(p.d)+"</small></button>";
+  }).join("");
+  $all("#permitTypes .ptype").forEach(function(b){b.addEventListener("click",function(){
+    curPermit=PERMITS.filter(function(p){return p.id===b.dataset.id;})[0];permitDone={};
+    renderPermitTypes();fillPermitDefaults();
+  });});
+}
+function fillPermitDefaults(){
+  var f=$("#permitForm");
+  $("#permitTitle").textContent=curPermit.t;
+  f.hazards.value=curPermit.hz;f.controls.value=curPermit.ct;f.ppe.value=curPermit.ppe;
+  f.iso.value=curPermit.iso;f.emergency.value=curPermit.em;
+  $("#extraLabel").textContent=curPermit.extra;
+  $("#gasBox").style.display=curPermit.gas?"":"none";
+  $("#checkLegend").textContent="قائمة تحقق: "+curPermit.t;
+  renderChecklist("#permitCheck",curPermit.check,permitDone,"#permitProgress");
+}
+function renderChecklist(sel,items,done,progSel){
+  var ul=$(sel);
+  ul.innerHTML=items.map(function(it,i){
+    return "<li class='"+(done[i]?"done":"")+"'><button type='button' data-i='"+i+"' aria-pressed='"+!!done[i]+"'><span class='box'>✓</span><span>"+esc(it)+"</span></button></li>";
+  }).join("");
+  $all("button",ul).forEach(function(b){b.addEventListener("click",function(){
+    var i=b.dataset.i;done[i]=!done[i];renderChecklist(sel,items,done,progSel);
+  });});
+  var n=items.filter(function(_,i){return done[i];}).length;
+  $(progSel).textContent="اتأكد من "+n+" من "+items.length+" بند"+(n===items.length?" — القائمة كاملة، راجع قبل التوقيع":"");
+}
+function permitText(){
+  var v=formVals($("#permitForm"));
+  var checked=curPermit.check.filter(function(_,i){return permitDone[i];});
+  var unchecked=curPermit.check.filter(function(_,i){return !permitDone[i];});
+  var gas=curPermit.gas?("\nقياس الغازات: أكسجين "+(v.o2||"—")+"% | LEL "+(v.lel||"—")+"% | H2S "+(v.h2s||"—")+" ppm | CO "+(v.co||"—")+" ppm | القائم بالقياس: "+(v.gasby||"—")+" | الوقت: "+(v.gastime||"—")):"";
+  return curPermit.t+(v.pno?" رقم "+v.pno:"")+"\n"+
+  "الشركة: "+(v.company||"—")+" | الموقع/القسم: "+(v.site||"—")+"\n"+
+  "التاريخ: "+(v.date||"—")+" | صالح من "+(v.from||"—")+" حتى "+(v.to||"—")+"\n"+
+  "مكان العمل: "+(v.location||"—")+"\nوصف العمل: "+(v.work||"—")+"\n"+
+  "العمال: "+(v.workers||"—").replace(/\n/g,"، ")+"\nالمشرف: "+(v.supervisor||"—")+"\n"+
+  "المخاطر: "+(v.hazards||"—")+"\nإجراءات التحكم: "+(v.controls||"—")+"\n"+
+  "مهمات الوقاية: "+(v.ppe||"—")+"\nالعزل: "+(v.iso||"—")+"\n"+
+  curPermit.extra+": "+(v.extra||"—")+"\nالطوارئ والإنقاذ: "+(v.emergency||"—")+gas+"\n"+
+  "بنود التحقق المؤكدة ("+checked.length+"/"+curPermit.check.length+"):\n"+checked.map(function(c){return "✓ "+c;}).join("\n")+
+  (unchecked.length?"\nبنود لسه ما اتأكدتش:\n"+unchecked.map(function(c){return "○ "+c;}).join("\n"):"")+
+  "\nمُصدر التصريح: "+(v.issuer||"—")+" | مستلم التصريح: "+(v.receiver||"—")+" | مسؤول السلامة: "+(v.safety||"—")+
+  "\n(قالب مساعد — مش تصريح رسمي، الاعتماد حسب نظام الشركة)";
+}
+$("#showSheet").addEventListener("click",function(){
+  var v=formVals($("#permitForm"));
+  var checked=curPermit.check.filter(function(_,i){return permitDone[i];});
+  var unchecked=curPermit.check.filter(function(_,i){return !permitDone[i];});
+  var gasTxt=curPermit.gas?("أكسجين: "+(v.o2||"—")+"% — LEL: "+(v.lel||"—")+"% — H₂S: "+(v.h2s||"—")+" ppm — CO: "+(v.co||"—")+" ppm — القائم بالقياس: "+(v.gasby||"—")+" — الوقت: "+(v.gastime||"—")):"";
+  showSheet($("#permitSheet"),sheetHTML(curPermit.t,
+    [["الشركة",v.company],["الموقع / القسم",v.site],["رقم التصريح",v.pno],["التاريخ",v.date],
+     ["صالح من",v.from],["صالح حتى",v.to],["مكان العمل",v.location],["المشرف المسؤول",v.supervisor]],
+    [["وصف العمل",v.work],["العمال المنفذون",v.workers,1],["المخاطر المتوقعة",v.hazards],
+     ["إجراءات التحكم",v.controls],["مهمات الوقاية PPE",v.ppe],["العزل وفصل مصادر الطاقة",v.iso],
+     [curPermit.extra,v.extra],["قياس الغازات",gasTxt],["إجراءات الطوارئ والإنقاذ",v.emergency],
+     ["بنود التحقق المؤكدة",checked.join("\n"),1],
+     ["بنود لسه ما اتأكدتش",unchecked.join("\n"),1]],
+    ["مُصدر التصريح: "+(v.issuer||"………………"),"مستلم التصريح: "+(v.receiver||"………………"),
+     "مسؤول السلامة: "+(v.safety||"………………"),"إغلاق التصريح بعد انتهاء العمل بأمان"]));
+});
+$("#copyPermit").addEventListener("click",function(){copyText(permitText(),"اتنسخ ملخص التصريح");});
+$("#dlPermit").addEventListener("click",function(){downloadText("permit-"+curPermit.id+".txt",permitText());});
+$("#clearPermit").addEventListener("click",function(){
+  var f=$("#permitForm");f.reset();permitDone={};fillPermitDefaults();
+  $("#permitSheet").classList.remove("show");toast("اتفرغت الحقول");
+});
+renderPermitTypes();fillPermitDefaults();
+(function(){var d=new Date();var f=$("#permitForm");if(f.date)f.date.value=d.toISOString().slice(0,10);})();
+</script>
+
+<script>
+"use strict";
+/* ================= HAZARDS ================= */
+var HAZARDS=[
+{t:"مخاطر ميكانيكية",ex:"أجزاء دوارة، مكابس، سيور وناقلات، شفرات قطع، رايش متطاير من جلخ ومخارط",harm:"بتر، كسور، سحق، جروح قطعية، إصابات عين",
+ ct:"إزالة: أتمتة التغذية بدل اليد. هندسي: حواجز ثابتة ومتشابكة، إيقاف طوارئ. إداري: LOTO قبل الصيانة، تدريب وتصاريح. وقاية: نظارة وجوانتي مناسب بعيد عن الأجزاء الدوارة",
+ ppe:"نظارة مغلقة، واقي وجه للجلخ، جوانتي مناسب للمهمة، حماية سمع",em:"إيقاف المعدة فورًا، ضغط على النزيف، إسعاف 123، وعدم تحريك جزء مبتور إلا بحفظه نظيفًا وباردًا مع المصاب"},
+{t:"مخاطر كهربائية",ex:"لوحات وكابلات تالفة، شغل على كهرباء حية، معدات من غير تأريض، مية جنب كهرباء",harm:"صعق ووفاة، حروق قوس كهربائي، حريق",
+ ct:"إزالة: فصل الطاقة قبل الشغل. هندسي: تأريض، قواطع تسرب أرضي RCD، عزل الكابلات. إداري: LOTO وكهربائي مؤهل بس. وقاية: جوانتي عازل وأدوات معزولة",
+ ppe:"جوانتي عازل بدرجة الجهد، واقي وجه، حذاء عازل",em:"افصل الكهرباء قبل لمس المصاب، ابعده بعازل جاف لو لزم، اتصل بالإسعاف وابدأ إنعاش لو مدرب والمصاب فاقد الوعي والنبض"},
+{t:"مخاطر كيميائية",ex:"أحماض وقلويات، مذيبات وتنر، دهانات، غازات وأبخرة، غبار سيليكا ومعادن",harm:"حروق كيميائية، تسمم، أمراض تنفسية وجلدية، سرطانات مهنية على المدى الطويل",
+ ct:"استبدال: مادة أقل خطورة. هندسي: تهوية وشفط موضعي، أنظمة مغلقة. إداري: SDS وبطاقات مواد وتدريب وتخزين متوافق. وقاية: حسب SDS بالظبط",
+ ppe:"جوانتي مقاوم كيميائيًا، نظارة مغلقة، حماية تنفس بفلتر مناسب، مريلة",em:"دش طوارئ وغسيل عين فوري، نقل المصاب لهواء نقي، واتباع قسم ٤ في SDS وطلب إسعاف"},
+{t:"مخاطر فيزيائية: ضوضاء وحرارة وإشعاع",ex:"مكابس وضواغط وجلخ (ضوضاء)، أفران وصيف حار (حرارة)، لحام وأشعة فوق بنفسجية ومصادر إشعاع",harm:"فقدان سمع تدريجي، إجهاد حراري وضربة شمس، حروق عين وجلد",
+ ct:"هندسي: كتم وعزل مصادر الضوضاء، تهوية وتظليل، حواجز إشعاع. إداري: قياسات دورية، تدوير عمال، راحة ومية. وقاية: حماية سمع وقناع لحام وملابس مناسبة",
+ ppe:"سدادات أو سماعات، قناع لحام، ملابس قطنية فاتحة وقبعة في الشمس",em:"إجهاد حراري: مكان بارد ومية وتبريد تدريجي وإسعاف لو فقد وعي أو توقف عرق مع سخونية شديدة"},
+{t:"مخاطر بيولوجية",ex:"مياه راكدة وبرك تبريد، صرف صحي، مخلفات عضوية، حشرات وقوارض، فيروسات وبكتيريا",harm:"التهابات، حمى، أمراض معدية، حساسية",
+ ct:"هندسي: تهوية ومعالجة مياه تبريد. إداري: نظافة وتطهير دوري، مكافحة آفات، تطعيمات عند الحاجة. وقاية: جوانتي وكمامة وغسيل إيدين",
+ ppe:"جوانتي، كمامة، نظارة عند رذاذ، ملابس عمل تتغسل دوريًا",em:"غسيل فوري لأي جرح أو رذاذ في العين، ومراجعة طبية عند حمى بعد تعرض لمياه ملوثة"},
+{t:"مخاطر إجهاد عضلي وهيكلي (إرغونومية)",ex:"رفع أحمال تقيلة، انحناء والتواء متكرر، شغل متكرر سريع، وضعيات ثابتة طويلة، اهتزاز أدوات",harm:"آلام ظهر ورقبة، إصابات عضلات وأوتار، متلازمة النفق الرسغي",
+ ct:"هندسي: رفع ميكانيكي، طاولات قابلة للضبط، تقريب الحمل من الجسم. إداري: تدريب رفع صحيح، تدوير مهام وفترات راحة. وقاية: جوانتي يقلل قوة القبضة المطلوبة",
+ ppe:"جوانتي مناسب، حذاء مريح مانع للانزلاق",em:"إيقاف الشغل عند ألم حاد، راحة وثلج للإجهاد العضلي، ومراجعة طبية لو الألم استمر أو فيه تنميل"},
+{t:"مخاطر نفسية واجتماعية",ex:"ضغط شغل ومواعيد ضيقة، ورديات ليلية طويلة، تنمر أو صراعات، عدم وضوح أدوار، خوف من فقدان الشغل",harm:"توتر وقلق واكتئاب، أخطاء وحوادث بسبب الإرهاق وقلة التركيز، غياب متكرر",
+ ct:"إداري أساسًا: توزيع عادل للشغل، ورديات معقولة وراحة كافية، إشراف داعم، قنوات بلاغ آمنة، تقدير ووضوح مهام",
+ ppe:"لا تنطبق — الحل في تنظيم الشغل والدعم الإنساني",em:"لو زميل في أزمة نفسية حادة: اسمعه بهدوء، ما تسيبوش لوحده، ووصّله بمساعدة مهنية أو طبية فورًا"},
+{t:"حريق وانفجار",ex:"مذيبات ووقود، غبار قابل للاشتعال، غازات مضغوطة، لحام جنب مواد قابلة للاشتعال، كهرباء ساكنة",harm:"حروق ووفيات، تدمير معدات ومباني، دخان سام",
+ ct:"إزالة/استبدال: مواد أقل اشتعالًا. هندسي: تهوية، تأريض ضد الكهرباء الساكنة، كشف وإطفاء تلقائي. إداري: تصريح أعمال ساخنة، تخزين سليم، تدريب إخلاء. وقاية: ملابس مقاومة لهب عند الحاجة",
+ ppe:"ملابس قطنية أو مقاومة لهب حسب الشغل، جوانتي ونظارة",em:"إنذار وإخلاء فوري، إطفاء بس لو الحريق صغير وانت مدرب ومخرجك وراك، واتصال بالمطافي 180"},
+{t:"سقوط من ارتفاع وانزلاق وتعثر",ex:"سقالات وأسطح وسلالم، أرضيات مبلولة أو زيتية، كابلات وكراكيب في الممرات، فتحات أرضية",harm:"كسور وإصابات رأس ووفاة من السقوط، التواءات وجروح من التعثر",
+ ct:"هندسي: سور حماية، أغطية فتحات، أرضيات مانعة انزلاق وإضاءة. إداري: ترتيب ونظافة، تصريح ارتفاع، فحص سقالات. وقاية: حزام أمان وحذاء مانع انزلاق",
+ ppe:"حزام كامل، خوذة بحزام ذقن، حذاء مانع انزلاق",em:"عدم تحريك مصاب اشتباه إصابة عمود فقري، تثبيت ودفء، وإسعاف فوري"},
+{t:"أماكن مغلقة",ex:"خزانات وصوامع وأوعية وغرف تفتيش ومجاري",harm:"اختناق بنقص أكسجين، تسمم غازي، غرق، وفاة سريعة صامتة",
+ ct:"هندسي: تهوية قسرية، قياس غازات مستمر. إداري: تصريح دخول ومراقب وخطة إنقاذ. وقاية: حزام بحبل إنقاذ وحماية تنفس حسب القياسات",
+ ppe:"حزام وحبل إنقاذ، جهاز قياس غازات شخصي، حماية تنفس عند الحاجة",em:"إنقاذ من بره بالونش والحبل — ممنوع دخول المراقب، وإسعاف وهواء نقي للمصاب"},
+{t:"رفع ومناولة أحمال",ex:"أوناش ورافعات شوكية، وايرات وسلاسل تالفة، أحمال غير مثبتة، رفع يدوي تقيل",harm:"سقوط حمل وسحق، انقلاب رافعة، إصابات ظهر",
+ ct:"هندسي: معدات رفع سليمة ومفحوصة، مثبتات أحمال. إداري: خطة رفع، مشغّل مؤهل، عزل منطقة الرفع، ممنوع تحت الحمل. وقاية: خوذة وسترة عاكسة",
+ ppe:"خوذة، سترة عاكسة، حذاء أمان، جوانتي",em:"إخلاء منطقة الخطر، عدم محاولة مسك حمل ساقط، إسعاف فوري للإصابات"},
+{t:"انهيار حفر وخنادق",ex:"خنادق عميقة من غير تدعيم، تربة رملية أو مبلولة، أحمال تقيلة جنب حافة الحفر",harm:"دفن واختناق، كسور، ضرب مرافق مدفونة يسبب صعق أو انفجار",
+ ct:"هندسي: تدعيم أو ميل جوانب، حواجز حافة. إداري: مسح مرافق مدفونة، فحص يومي، تصريح حفر. وقاية: خوذة وسترة عاكسة",
+ ppe:"خوذة، سترة عاكسة، حذاء أمان",em:"ممنوع دخول خندق منهار للإنقاذ العشوائي — بلّغ الطوارئ وفرق إنقاذ متخصصة فورًا"}
+];
+$("#hazardGrid").innerHTML=HAZARDS.map(function(h){
+  return "<details class='card searchable' data-search='"+esc(h.t+" "+h.ex)+"'><summary>"+esc(h.t)+"</summary><div class='body'>"+
+  "<h4>أمثلة من المصنع</h4><p>"+esc(h.ex)+"</p>"+
+  "<h4>الضرر المحتمل</h4><p>"+esc(h.harm)+"</p>"+
+  "<h4>إجراءات التحكم (بالهرم)</h4><p>"+esc(h.ct)+"</p>"+
+  "<h4>مهمات الوقاية</h4><p>"+esc(h.ppe)+"</p>"+
+  "<h4>التصرف في الطوارئ</h4><p>"+esc(h.em)+"</p></div></details>";
+}).join("");
+
+/* ================= SDS 16 ================= */
+var SDS=[
+["١","تعريف المادة والشركة","اسم المنتج واستخداماته وبيانات المورّد ورقم طوارئه — اتأكد إن النشرة دي بتاعة المنتج اللي في إيدك بالظبط."],
+["٢","تحديد المخاطر","أهم قسم للبداية: علامات GHS وكلمة التنبيه وعبارات الخطورة H — بيعرفك المادة خطرة ليه."],
+["٣","التركيب والمكونات","المكونات الخطرة ونسبها وأرقام CAS — مفيد للطبيب والمختبر ومقارنة المنتجات."],
+["٤","إسعافات أولية","تعمل إيه عند الاستنشاق أو البلع أو ملامسة الجلد والعين — ده اللي تلجأ له وقت الإصابة."],
+["٥","مكافحة الحريق","وسائل الإطفاء المناسبة والممنوعة ومخاطر الاحتراق — راجعه قبل ما تحط المادة جنب مصدر حرارة."],
+["٦","التعامل مع التسرب العرضي","احتواء الانسكاب وتنظيفه وحماية البيئة والبلاعات."],
+["٧","المناولة والتخزين","ازاي تنقل وتخزن بأمان: حرارة وتهوية وفصل عن مواد غير متوافقة."],
+["٨","ضوابط التعرض والوقاية الشخصية","حدود التعرض المهنية ومهمات الوقاية الدقيقة: نوع الجوانتي والفلتر والنظارة."],
+["٩","الخواص الفيزيائية والكيميائية","شكل ولون ورائحة ونقطة وميض وذوبان — نقطة الوميض بتحدد خطورة الاشتعال."],
+["١٠","الثبات والتفاعلية","المواد اللي ما تتخلطش معاها ونواتج التحلل الخطرة — قسم التوافق الحاسم."],
+["١١","المعلومات السمية","آثار المادة على الجسم حادة ومزمنة وطرق الدخول."],
+["١٢","المعلومات البيئية","أثرها على المية والتربة والكائنات — ليه ما تتصرفش في البلاعات."],
+["١٣","اعتبارات التخلص","ازاي تتخلص من المادة وعبواتها الفاضية بأمان وقانونيًا."],
+["١٤","معلومات النقل","تصنيف النقل البري والبحري والجوي وأرقام UN."],
+["١٥","المعلومات التنظيمية","القوانين واللوائح اللي بتنظم المادة."],
+["١٦","معلومات أخرى","تاريخ الإصدار والتعديلات وشرح الاختصارات — اتأكد إن نسختك حديثة."]
+];
+$("#sdsBody").innerHTML=SDS.map(function(r){
+  return "<tr class='searchable' data-search='sds قسم "+esc(r[1])+"'><td data-l='القسم'><b>"+r[0]+"</b></td><td data-l='الاسم'><b>"+esc(r[1])+"</b></td><td data-l='المحتوى'>"+esc(r[2])+"</td></tr>";
+}).join("");
+
+/* ================= GHS ================= */
+var GHS=[
+["🔥","قابل للاشتعال","لهب: سوائل وغازات ومواد صلبة تشتعل بسرعة — ابعد عن الحرارة والشرر"],
+["⭕","مؤكسد","لهب فوق دائرة: يزود اشتعال غيره — افصله عن الوقود والمذيبات"],
+["💥","متفجر","قنبلة منفجرة: خطر انفجار — تعامل متخصص جدًا"],
+["⚗","آكّال / مسبب تآكل","يأكل الجلد والعين والمعادن: أحماض وقلويات قوية — نظارة مغلقة وجوانتي"],
+["☠","سمية حادة","جمجمة وعظمتان: سام قاتل بجرعة صغيرة — ممنوع البلع والاستنشاق"],
+["!","خطر صحي / مهيج","علامة تعجب: تهيج جلد وعين وتنفس وحساسية"],
+["✦","خطر صحي جسيم","صورة صدر متفجر: سرطان وتشوهات وسمية أعضاء على المدى الطويل"],
+["▦","غاز مضغوط","أسطوانة غاز: خطر انفجار عند الحرارة أو السقوط — ثبّت الأسطوانات واقفة ومربوطة"],
+["🐟","خطر على البيئة","سمكة وشجرة ميتة: سام للمية والكائنات — ممنوع التصريف في البلاعات"]
+];
+$("#ghsGrid").innerHTML=GHS.map(function(g){
+  return "<div class='g searchable' data-search='ghs "+esc(g[1])+"'><div class='diamond'><span>"+g[0]+"</span></div><b>"+esc(g[1])+"</b><small>"+esc(g[2])+"</small></div>";
+}).join("");
+
+/* ================= CHEMICAL GROUPS ================= */
+var CHEMS=[
+{t:"الأحماض (كبريتيك، هيدروكلوريك، نيتريك)",hz:"حروق كيميائية شديدة للجلد والعين، أبخرة مهيجة للتنفس، تآكل معادن وانطلاق غاز هيدروجين قابل للاشتعال مع بعض المعادن",
+ st:"بعيد عن القلويات والمواد المؤكسدة والمعادن النشطة، عبوات مقاومة وفي حوض احتواء، والحمض المركز ما يتحطش عليه مية عند التخفيف — الحمض يضاف للمية ببطء",
+ ppe:"نظارة مغلقة وواقي وجه، جوانتي مقاوم للأحماض، مريلة وحذاء مقاوم",sp:"احتوِ برمل أو مادة معادلة مخصصة، ما تغسلش كمية كبيرة للبلاعات، وبلّغ السلامة",
+ fa:"جلد/عين: غسيل بمية جارية ١٥ دقيقة على الأقل وطلب طبية. بلع: ما تحفزش القيء واتصل بالإسعاف فورًا — حسب SDS المادة"},
+{t:"القلويات (صودا كاوية، بوتاسا، أمونيا)",hz:"حروق عميقة خصوصًا للعين، أبخرة الأمونيا خانقة ومهيجة، تفاعل عنيف مع الأحماض",
+ st:"بعيد عن الأحماض والألومنيوم (الصودا بتاكل الألومنيوم وتطلع هيدروجين)، مكان جاف ومهوّى وعبوات مغلقة",
+ ppe:"نظارة مغلقة، جوانتي قلوي مقاوم، مريلة، حماية تنفس مع الأمونيا",sp:"احتوِ واجمع بحذر من غير ما تنشر غبار، وهوّي المكان",
+ fa:"غسيل مية طويل خصوصًا العين ١٥ دقيقة ومراجعة طبية فورية — القلوي في العين طارئ خطير"},
+{t:"المذيبات والتنر (تولوين، زيلين، أسيتون)",hz:"سريعة الاشتعال، أبخرة تسبب دوخة وضرر عصبي وكبدي مع التعرض الطويل، تجفيف وتشقق جلد",
+ st:"مخزن مواد قابلة للاشتعال مهوّى بعيد عن الحرارة والشرر والمؤكسدات، عبوات مغلقة ومؤرضة عند التفريغ ضد الكهرباء الساكنة",
+ ppe:"جوانتي نتريل أو حسب SDS، نظارة، حماية تنفس بخرطوشة أبخرة عضوية عند الحاجة",sp:"ابعد مصادر الاشتعال، هوّي، احتوِ برمل وامتص وما تخليهوش للبلاعات",
+ fa:"هواء نقي للاستنشاق، غسيل جلد بمية وصابون، ومراجعة طبية عند دوخة أو غثيان مستمر"},
+{t:"الدهانات والطلاءات (بودرة، سائل، إيبوكسي)",hz:"أبخرة مذيبات قابلة للاشتعال، حساسية جلد وتنفس من الإيزوسيانات والإيبوكسي، غبار دهان بودرة",
+ st:"بعيد عن الحرارة واللهب، فصل المصلب عن الراتنج لحد الاستخدام، تهوية وشفط في كابينة الدهان",
+ ppe:"كمامة/قناع بفلتر مناسب لنوع الدهان، نظارة، جوانتي، بدلة دهان",sp:"احتوِ وامتص بمواد مخصصة، وما تستخدمش مذيب للتنظيف على الجلد أبدًا",
+ fa:"غسيل جلد بمية وصابون، هواء نقي، ومراجعة طبية عند ضيق تنفس أو حساسية"},
+{t:"الغازات المضغوطة (أكسجين، أسيتيلين، نيتروجين، LPG)",hz:"انفجار أسطوانة عند سقوط أو حرارة، الأكسجين يزود الاشتعال، النيتروجين يخنق بصمت، LPG والأسيتيلين قابلان للاشتعال",
+ st:"أسطوانات واقفة ومربوطة بسلاسل، أغطية صمامات، فصل الأكسجين عن الغازات القابلة للاشتعال، بعيد عن الحرارة والزيت والشحم خصوصًا الأكسجين",
+ ppe:"جوانتي ونظارة عند المناولة، حذاء أمان",sp:"تسرب: ابعد الناس، هوّي، اقفل الصمام لو آمن، وابعد مصادر الاشتعال وبلّغ الطوارئ",
+ fa:"نقل المصاب لهواء نقي واتصال بالإسعاف — الاختناق بالغاز الخامل بيحصل من غير إنذار"},
+{t:"الزيوت والشحوم ووقود (سولار، زيوت هيدروليك)",hz:"انزلاق، تهيج جلد والتهاب مع التعرض الطويل، حريق عند الحرارة، تلوث بيئي",
+ st:"أحواض احتواء، بعيد عن مصادر حرارة ومؤكسدات، عبوات موسومة ومغلقة",
+ ppe:"جوانتي نتريل، نظارة عند رذاذ، حذاء مانع انزلاق",sp:"احتوِ فورًا برمل أو وسائد امتصاص، نضّف الأرضية من الانزلاق، وما تصرفش للبلاعات",
+ fa:"غسيل جلد بمية وصابون، ومراجعة طبية لو دخلت العين أو اتبلعت كمية"}
+];
+$("#chemGrid").innerHTML=CHEMS.map(function(c){
+  return "<details class='card searchable' data-search='كيميائي "+esc(c.t)+"'><summary>"+esc(c.t)+"</summary><div class='body'>"+
+  "<h4>المخاطر</h4><p>"+esc(c.hz)+"</p><h4>التخزين والتوافق</h4><p>"+esc(c.st)+"</p>"+
+  "<h4>مهمات الوقاية</h4><p>"+esc(c.ppe)+"</p><h4>الانسكاب</h4><p>"+esc(c.sp)+"</p>"+
+  "<h4>إسعافات عامة</h4><p>"+esc(c.fa)+"</p>"+
+  "<p class='callout danger'>إرشاد عام بس — المرجع الملزم SDS المورّد للمادة نفسها وتركيزها.</p></div></details>";
+}).join("");
+
+/* chemical card */
+function chemText(){
+  var v=formVals($("#chemForm"));
+  return "بطاقة مادة كيميائية: "+(v.cname||"—")+"\nالاسم الكيميائي/CAS: "+(v.ccas||"—")+
+  "\nالمورّد وطوارئه: "+(v.csupplier||"—")+"\nمكان التخزين/الاستخدام: "+(v.cplace||"—")+
+  "\nالمخاطر: "+(v.chaz||"—")+"\nمهمات الوقاية: "+(v.cppe||"—")+
+  "\nالتخزين وغير المتوافق: "+(v.cstore||"—")+"\nالانسكاب: "+(v.cspill||"—")+
+  "\nالإسعافات الأولية: "+(v.cfirst||"—")+"\nإطفاء الحريق: "+(v.cfire||"—")+
+  "\nتاريخ SDS المستخدمة: "+(v.csdsdate||"—")+"\n(منقولة من SDS المورّد — راجع الأصل دايمًا)";
+}
+$("#showChem").addEventListener("click",function(){
+  var v=formVals($("#chemForm"));
+  showSheet($("#chemSheet"),sheetHTML("بطاقة مادة كيميائية — "+(v.cname||""),
+    [["الاسم الكيميائي / CAS",v.ccas],["المورّد وطوارئه",v.csupplier],["مكان التخزين / الاستخدام",v.cplace],["تاريخ SDS",v.csdsdate]],
+    [["المخاطر",v.chaz],["مهمات الوقاية",v.cppe],["التخزين والمواد غير المتوافقة",v.cstore],
+     ["التعامل مع الانسكاب",v.cspill],["الإسعافات الأولية",v.cfirst],["إطفاء الحريق",v.cfire]],null));
+});
+$("#copyChem").addEventListener("click",function(){copyText(chemText(),"اتنسخت بطاقة المادة");});
+$("#dlChem").addEventListener("click",function(){downloadText("chemical-card.txt",chemText());});
+
+/* ================= RISK ================= */
+function riskLevel(s){
+  if(s<=4)return["منخفض","r1","مقبول مع المتابعة الدورية."];
+  if(s<=9)return["متوسط","r3","يحتاج ضوابط مخططة ومتابعة وموعد تنفيذ."];
+  if(s<=16)return["عالٍ","r4","ما يبدأش الشغل غير بضوابط فعالة واعتماد مسؤول."];
+  return["شديد جدًا","r5","وقّف الشغل فورًا لحد ما الخطر ينزل لمستوى مقبول."];
+}
+function renderMatrix(like,sev){
+  var h="";
+  for(var s=5;s>=1;s--)for(var l=1;l<=5;l++){
+    var sc=l*s;var cls=sc<=4?"r1":sc<=9?"r3":sc<=16?"r4":"r5";
+    h+="<div class='"+cls+(l===like&&s===sev?" sel":"")+"'>"+sc+"</div>";
+  }
+  $("#riskMatrix").innerHTML=h;
+}
+function updateRisk(){
+  var v=formVals($("#riskForm"));
+  var l=+v.rlike,s=+v.rsev,score=l*s,lv=riskLevel(score);
+  renderMatrix(l,s);
+  $("#riskOut").innerHTML="درجة الخطر قبل الضوابط: <span class='pill "+lv[1]+"'>"+score+" — "+lv[0]+"</span>";
+  $("#riskAction").textContent="الإجراء: "+lv[2];
+  var l2=+v.rlike2,s2=+v.rsev2,score2=l2*s2,lv2=riskLevel(score2);
+  $("#riskOut2").innerHTML="الخطر المتبقي بعد الضوابط: <span class='pill "+lv2[1]+"'>"+score2+" — "+lv2[0]+"</span>";
+}
+$("#riskForm").addEventListener("input",updateRisk);updateRisk();
+function riskText(){
+  var v=formVals($("#riskForm"));
+  var sc=(+v.rlike)*(+v.rsev),sc2=(+v.rlike2)*(+v.rsev2);
+  return "تقييم مخاطر ٥×٥\nالمهمة: "+(v.rtask||"—")+"\nالخطر: "+(v.rhaz||"—")+
+  "\nقبل الضوابط: احتمالية "+v.rlike+" × شدة "+v.rsev+" = "+sc+" ("+riskLevel(sc)[0]+") — "+riskLevel(sc)[2]+
+  "\nإجراءات التحكم: "+(v.rcontrols||"—")+
+  "\nالخطر المتبقي: احتمالية "+v.rlike2+" × شدة "+v.rsev2+" = "+sc2+" ("+riskLevel(sc2)[0]+")";
+}
+$("#copyRisk").addEventListener("click",function(){copyText(riskText(),"اتنسخت نتيجة التقييم");});
+$("#dlRisk").addEventListener("click",function(){downloadText("risk-assessment.txt",riskText());});
+
+/* ================= ROOT CAUSE TEMPLATES ================= */
+var RC=[
+{id:"whys",t:"الخمسة لماذا",d:"5 Whys — تعمق في سبب واحد",fields:[
+ ["problem","المشكلة / الحادثة (حقيقة محددة: إيه وإمتى وفين)","ta"],
+ ["w1","ليه حصلت؟ (السبب الأول)","ta"],["w2","وليه ده حصل؟ (الثاني)","ta"],
+ ["w3","وليه؟ (الثالث)","ta"],["w4","وليه؟ (الرابع)","ta"],["w5","وليه؟ (الخامس — غالبًا السبب الجذري)","ta"],
+ ["root","السبب الجذري المؤكد بالدليل","ta"],
+ ["action","الإجراء التصحيحي اللي يمنع التكرار (إجراء — مسؤول — موعد)","ta"]]},
+{id:"fish",t:"عظمة السمكة",d:"Ishikawa — جمع كل الأسباب",fields:[
+ ["problem","المشكلة (رأس السمكة)","ta"],
+ ["man","الإنسان Man — أسباب محتملة (سطر لكل سبب)","ta"],
+ ["machine","الماكينة Machine","ta"],["method","الطريقة Method","ta"],
+ ["material","الخامة Material","ta"],["env","البيئة Environment","ta"],
+ ["measure","القياس Measurement","ta"],
+ ["likely","الأسباب الأرجح بعد التحقق بالدليل","ta"],
+ ["action","الإجراءات التصحيحية (إجراء — مسؤول — موعد)","ta"]]},
+{id:"bowtie",t:"Bow-Tie",d:"ربطة الفراشة — تهديدات وحواجز وعواقب",fields:[
+ ["hazard","الخطر (مثال: مذيبات قابلة للاشتعال)","ta"],
+ ["event","الحدث الخطر في النص (مثال: اشتعال بخار المذيب)","ta"],
+ ["threats","التهديدات على الشمال (سطر لكل تهديد)","ta"],
+ ["prevent","الحواجز الوقائية لكل تهديد","ta"],
+ ["conseq","العواقب على اليمين (سطر لكل عاقبة)","ta"],
+ ["recover","الحواجز العلاجية لكل عاقبة","ta"],
+ ["weak","عوامل إضعاف الحواجز وضوابطها (صيانة، تجاوز إنذار…)","ta"],
+ ["action","إجراءات تقوية الحواجز (إجراء — مسؤول — موعد)","ta"]]},
+{id:"hazop",t:"HAZOP",d:"دراسة انحرافات العملية",fields:[
+ ["node","العقدة / جزء العملية المدروس","ta"],
+ ["team","فريق الدراسة (سلامة، تشغيل، صيانة، هندسة)","ta"],
+ ["dev1","انحراف ١: الكلمة الإرشادية + المتغير (مثال: أكثر + مستوى)","ta"],
+ ["cause1","سببه وعاقبته","ta"],["safe1","الضوابط الموجودة والإجراء المطلوب ومسؤوله","ta"],
+ ["dev2","انحراف ٢: الكلمة الإرشادية + المتغير","ta"],
+ ["cause2","سببه وعاقبته","ta"],["safe2","الضوابط الموجودة والإجراء المطلوب ومسؤوله","ta"],
+ ["dev3","انحراف ٣: الكلمة الإرشادية + المتغير","ta"],
+ ["cause3","سببه وعاقبته","ta"],["safe3","الضوابط الموجودة والإجراء المطلوب ومسؤوله","ta"],
+ ["follow","متابعة تنفيذ الإجراءات لحد الإغلاق","ta"]]}
+];
+var curRC=RC[0];
+function renderRCTypes(){
+  $("#rcTypes").innerHTML=RC.map(function(r){
+    return "<button type='button' class='ptype' data-id='"+r.id+"' aria-pressed='"+(r.id===curRC.id)+"'><b>"+esc(r.t)+"</b><small>"+esc(r.d)+"</small></button>";
+  }).join("");
+  $all("#rcTypes .ptype").forEach(function(b){b.addEventListener("click",function(){
+    curRC=RC.filter(function(r){return r.id===b.dataset.id;})[0];renderRCTypes();renderRCFields();
+  });});
+}
+function renderRCFields(){
+  $("#rcTitle").textContent="قالب "+curRC.t;
+  $("#rcFields").innerHTML=curRC.fields.map(function(f){
+    return "<label class='f f-wide'><span>"+esc(f[1])+"</span><textarea name='"+f[0]+"'></textarea></label>";
+  }).join("");
+  $("#rcSheet").classList.remove("show");
+}
+function rcText(){
+  var v=formVals($("#rcForm"));
+  return "تحليل "+curRC.t+"\n"+curRC.fields.map(function(f){
+    return f[1]+":\n"+(v[f[0]]||"—");
+  }).join("\n");
+}
+$("#showRc").addEventListener("click",function(){
+  var v=formVals($("#rcForm"));
+  showSheet($("#rcSheet"),sheetHTML("تحليل "+curRC.t,[],
+    curRC.fields.map(function(f){return [f[1],v[f[0]],1];}),null));
+});
+$("#copyRc").addEventListener("click",function(){copyText(rcText(),"اتنسخ التحليل");});
+$("#dlRc").addEventListener("click",function(){downloadText("root-cause-"+curRC.id+".txt",rcText());});
+renderRCTypes();renderRCFields();
+</script>
+
+<script>
+"use strict";
+/* ================= INCIDENT ================= */
+function incidentText(){
+  var v=formVals($("#incidentForm"));
+  return "تقرير "+(v.itype||"حادث")+"\nالتاريخ والوقت: "+(v.idate||"—").replace("T"," ")+
+  "\nالمكان/القسم: "+(v.iplace||"—")+"\nالمصاب/المعني: "+(v.iperson||"—")+
+  "\nوصف اللي حصل: "+(v.idesc||"—")+"\nالإصابة/الضرر: "+(v.iharm||"—")+
+  "\nالإجراء الفوري: "+(v.ifirst||"—")+"\nالأسباب المباشرة: "+(v.idirect||"—")+
+  "\nالأسباب الجذرية: "+(v.iroot||"—")+"\nالإجراءات التصحيحية: "+(v.iactions||"—")+
+  "\nالشهود: "+(v.iwitness||"—")+"\nالمُبلّغ/المحقق: "+(v.ireporter||"—");
+}
+$("#showIncident").addEventListener("click",function(){
+  var v=formVals($("#incidentForm"));
+  showSheet($("#incidentSheet"),sheetHTML("تقرير "+(v.itype||"حادث"),
+    [["التاريخ والوقت",(v.idate||"").replace("T"," ")],["المكان / القسم",v.iplace],
+     ["المصاب / المعني",v.iperson],["الشهود",v.iwitness]],
+    [["وصف اللي حصل",v.idesc],["الإصابة / الضرر",v.iharm],["الإسعاف / الإجراء الفوري",v.ifirst],
+     ["الأسباب المباشرة",v.idirect],["الأسباب الجذرية",v.iroot],
+     ["الإجراءات التصحيحية والوقائية",v.iactions,1]],
+    ["المُبلّغ / المحقق: "+(v.ireporter||"………………"),"اعتماد مسؤول السلامة"]));
+});
+$("#copyIncident").addEventListener("click",function(){copyText(incidentText(),"اتنسخ التقرير");});
+$("#dlIncident").addEventListener("click",function(){downloadText("incident-report.txt",incidentText());});
+
+/* ================= INSPECTION ================= */
+var INSPECTIONS=[
+{t:"تفتيش عام",items:["الممرات والمخارج خالية من العوائق","الإضاءة كافية في كل مناطق الشغل","الأرضيات نظيفة ومافيش انزلاق أو تعثر","اللافتات التحذيرية موجودة ومقروءة","مهمات الوقاية متوفرة وبتتلبس","أدوات ومعدات في أماكنها وسليمة","صناديق إسعافات موجودة ومجهزة","أرقام الطوارئ معلقة وواضحة","المواد مخزنة بثبات ومش معرضة للسقوط","ملاحظات التفتيش اللي فات اتقفلت"]},
+{t:"تفتيش حريق",items:["الطفايات في أماكنها ومؤشر الضغط في الأخضر","صلاحية الطفايات سارية وفحصها الشهري موثق","مخارج الطوارئ مفتوحة ومُعلّمة ومضاءة","أبواب الحريق بتقفل لوحدها ومش مربوطة مفتوحة","كاشفات الدخان والحرارة سليمة ومختبرة","نقط التجمع مُعلّمة ومعروفة للعمال","المواد القابلة للاشتعال مخزنة صح وبعيدة عن الحرارة","مافيش تخزين تحت السلالم أو قدام اللوحات","خراطيم وبكرات الحريق سليمة وقابلة للوصول","خطة الإخلاء معلقة وآخر تجربة إخلاء موثقة"]},
+{t:"تفتيش كهرباء",items:["اللوحات الكهربائية مقفولة ومُعلّمة وقدامها مساحة خالية","مافيش كابلات مكشوفة أو تالفة أو وصلات عشوائية","القواطع ومفاتيح التسرب الأرضي مختبرة","التأريض سليم وموصل بالمعدات","المعدات المحمولة مفحوصة وموسومة","مافيش تحميل زائد على المشتركات والفيش","أدوات كهربائية بعزل سليم ومقابض غير مكسورة","لافتات خطر كهرباء على اللوحات والمحولات","إضاءة طوارئ شغالة","شغل الكهرباء بيتم بكهربائي مؤهل وتصريح"]},
+{t:"تفتيش ماكينات",items:["حواجز الأجزاء المتحركة موجودة ومثبتة","أزرار إيقاف الطوارئ شغالة وقابلة للوصول","إجراءات LOTO معلقة على المعدة والأقفال متوفرة","مافيش تسريب زيت أو هواء أو اهتزاز غير طبيعي","أدوات القطع والشفرات سليمة ومحمية","منطقة المعدة نظيفة ومافيش رايش متراكم","المشغّل مدرب ومصرح له على المعدة","صيانة دورية موثقة وملصق آخر صيانة موجود","إنذارات ومؤشرات المعدة شغالة","مهمات الوقاية الخاصة بالمعدة متوفرة"]},
+{t:"ترتيب ونظافة Housekeeping",items:["كل حاجة ليها مكان ومحطوطة فيه","الممرات محددة بخطوط وخالية","مخلفات ورايش بتتشال أول بأول في حاويات مخصصة","انسكابات بتتنضف فورًا وما بتتسابش","عبوات كيميائية مقفولة وموسومة ومش على الأرض","أدوات مش متسابة على الأرض أو فوق ماكينات","سلالم ومنصات خالية من الكراكيب","صناديق قمامة بتتفرغ دوريًا","تخزين رأسي ثابت ومش مايل أو زيادة عن الحمل","أرضيات جافة ومافيش زيت أو مية راكدة"]}
+];
+var curInsp=INSPECTIONS[0],inspDone={};
+function renderInspTypes(){
+  $("#inspTypes").innerHTML=INSPECTIONS.map(function(x,i){
+    return "<button type='button' class='ptype' data-i='"+i+"' aria-pressed='"+(x===curInsp)+"'><b>"+esc(x.t)+"</b><small>"+x.items.length+" بند</small></button>";
+  }).join("");
+  $all("#inspTypes .ptype").forEach(function(b){b.addEventListener("click",function(){
+    curInsp=INSPECTIONS[+b.dataset.i];inspDone={};renderInspTypes();renderInsp();
+  });});
+}
+function renderInsp(){
+  $("#inspTitle").textContent="قائمة "+curInsp.t;
+  renderChecklist("#inspCheck",curInsp.items,inspDone,"#inspProgress");
+}
+function inspText(){
+  var ok=curInsp.items.filter(function(_,i){return inspDone[i];});
+  var bad=curInsp.items.filter(function(_,i){return !inspDone[i];});
+  return "تقرير "+curInsp.t+" — "+new Date().toLocaleDateString("ar-EG")+
+  "\nبنود سليمة ("+ok.length+"/"+curInsp.items.length+"):\n"+ok.map(function(x){return "✓ "+x;}).join("\n")+
+  (bad.length?"\nبنود محتاجة متابعة:\n"+bad.map(function(x){return "○ "+x;}).join("\n"):"")+
+  "\nالملاحظات والمخالفات:\n"+($("#inspNotes").value.trim()||"—");
+}
+$("#copyInsp").addEventListener("click",function(){copyText(inspText(),"اتنسخ تقرير التفتيش");});
+$("#dlInsp").addEventListener("click",function(){downloadText("inspection.txt",inspText());});
+$("#resetInsp").addEventListener("click",function(){inspDone={};renderInsp();toast("اتصفرت العلامات");});
+renderInspTypes();renderInsp();
+
+/* ================= FIRST AID ================= */
+var FIRSTAID=[
+{t:"نزيف شديد",b:"اضغط مباشرة على الجرح بقطعة قماش نظيفة بقوة وثبات، وارفع العضو المصاب فوق مستوى القلب لو أمكن. ما تشيلش جسم مغروس في الجرح. اتصل بالإسعاف 123 فورًا لو النزيف ما وقفش أو المصاب شاحب ودايخ."},
+{t:"حروق",b:"برّد بمية جارية فاترة ٢٠ دقيقة، شيل الخواتم والساعة قبل التورم، وغطّي بضمادة معقمة نظيفة. ممنوع الثلج والمعجون والزيوت وفقع الفقاعات. حروق الوجه واليدين والمساحات الكبيرة والكيميائية والكهربائية تحتاج مستشفى فورًا."},
+{t:"صعق كهرباء",b:"ما تلمسش المصاب قبل فصل الكهرباء من المصدر. لو مش قادر تفصل، ابعده بعازل جاف غير موصل. اتصل بالإسعاف، ولو فاقد الوعي ومش بيتنفس ابدأ إنعاش قلبي لو مدرب."},
+{t:"إغماء",b:"مدّد المصاب على ضهره وارفع رجليه، فك الملابس الضيقة وهوّي المكان. لو ما فاقش بسرعة أو بيتنفس بصعوبة اتصل بالإسعاف. ما تديلوش أكل أو شرب وهو مش واعي بالكامل."},
+{t:"كسور وخلع",b:"ثبّت العضو المصاب في وضعه من غير ما تحاول تعدّله، وحط ثلج ملفوف في قماش على التورم. اشتباه كسر عمود فقري أو رقبة: ما تحركش المصاب أبدًا غير لو في خطر مباشر، واتصل بالإسعاف."},
+{t:"إصابة عين (رايش أو كيميائي)",b:"كيميائي: اغسل بمية جارية ١٥ دقيقة على الأقل من ناحية الأنف لبره وروح مستشفى. رايش مغروس: ما تشيلوش وما تفركش العين، غطّيها وروح طوارئ عيون فورًا."},
+{t:"إجهاد حراري وضربة شمس",b:"انقل المصاب لضل أو مكان بارد، فك ملابسه، برّده بمية وتهوية، واديله مية لو واعي. سخونية شديدة وتوقف عرق وتشوش وعي = ضربة شمس: إسعاف فوري وتبريد سريع."},
+{t:"اختناق بجسم غريب",b:"شجع المصاب يكح لو قادر. لو مش قادر يتنفس أو يتكلم: ضربات بين لوحي الكتف ودفعات بطن (هيمليك) لو مدرب، واتصل بالإسعاف. لو فقد الوعي ابدأ إنعاش."}
+];
+$("#firstAidGrid").innerHTML=FIRSTAID.map(function(f){
+  return "<div class='card searchable' data-search='إسعافات "+esc(f.t)+"'><h3 style='font-size:17px;margin-bottom:6px'>"+esc(f.t)+"</h3><p style='margin:0;font-size:14.5px'>"+esc(f.b)+"</p></div>";
+}).join("")+
+"<p class='callout danger searchable' data-search='إسعافات تنبيه طبي' style='grid-column:1/-1;margin:0'>مرجع توعية عام بس — مش نصيحة طبية ومش بديل عن تدريب إسعافات معتمد. الحالات الخطرة مكانها الإسعاف والمستشفى: 123.</p>";
+
+/* ================= TOOLBOX ================= */
+function toolboxText(){
+  var v=formVals($("#toolboxForm"));
+  return "حديث سلامة Toolbox Talk\nالموضوع: "+(v.ttopic||"—")+"\nالتاريخ/الوردية: "+(v.tdate||"—")+
+  "\nالقسم/المكان: "+(v.tplace||"—")+" | المقدّم: "+(v.tby||"—")+
+  "\nالنقاط الرئيسية:\n"+(v.tpoints||"—")+"\nمثال/حادثة قريبة: "+(v.texample||"—")+
+  "\nأسئلة للمناقشة:\n"+(v.tquestions||"—")+"\nالحضور:\n"+(v.tattendees||"—");
+}
+$("#showToolbox").addEventListener("click",function(){
+  var v=formVals($("#toolboxForm"));
+  showSheet($("#toolboxSheet"),sheetHTML("حديث سلامة — "+(v.ttopic||""),
+    [["التاريخ / الوردية",v.tdate],["القسم / المكان",v.tplace],["المقدّم",v.tby]],
+    [["النقاط الرئيسية",v.tpoints,1],["مثال أو حادثة قريبة",v.texample],
+     ["أسئلة للمناقشة",v.tquestions,1],["الحضور",v.tattendees,1]],
+    ["المقدّم: "+(v.tby||"………………"),"مشرف القسم"]));
+});
+$("#copyToolbox").addEventListener("click",function(){copyText(toolboxText(),"اتنسخ حديث السلامة");});
+$("#dlToolbox").addEventListener("click",function(){downloadText("toolbox-talk.txt",toolboxText());});
+
+/* ================= TRAINING ================= */
+var trainees=[];
+function renderTrainees(){
+  var tb=$("#trainingBody");
+  if(!trainees.length){tb.innerHTML="<tr><td colspan='4' style='color:var(--muted)'>لسه ما ضفتش حد — املأ الاسم ودوس «ضيف المتدرب».</td></tr>";return;}
+  tb.innerHTML=trainees.map(function(t,i){
+    return "<tr><td data-l='#'>"+(i+1)+"</td><td data-l='الاسم'><b>"+esc(t.name)+"</b></td><td data-l='المسمى / القسم'>"+esc(t.job)+"</td><td data-l='النتيجة'>"+esc(t.result)+"</td></tr>";
+  }).join("");
+}
+$("#addTrainee").addEventListener("click",function(){
+  var f=$("#trainingForm"),v=formVals(f);
+  if(!v.trname){toast("اكتب اسم المتدرب الأول");f.trname.focus();return;}
+  trainees.push({name:v.trname,job:v.trjob,result:v.trresult});
+  f.trname.value="";f.trjob.value="";f.trname.focus();renderTrainees();
+  toast("اتضاف "+v.trname+" — العدد دلوقتي "+trainees.length);
+});
+function trainingText(){
+  var v=formVals($("#trainingForm"));
+  return "سجل تدريب\nالموضوع: "+(v.trtopic||"—")+"\nالتاريخ: "+(v.trdate||"—")+" | المدرب: "+(v.trtrainer||"—")+
+  "\nالمتدربون ("+trainees.length+"):\n"+
+  trainees.map(function(t,i){return (i+1)+". "+t.name+" — "+(t.job||"—")+" — "+t.result;}).join("\n");
+}
+$("#copyTraining").addEventListener("click",function(){
+  if(!trainees.length){toast("ضيف متدربين الأول");return;}
+  copyText(trainingText(),"اتنسخ سجل التدريب");
+});
+$("#dlTraining").addEventListener("click",function(){
+  if(!trainees.length){toast("ضيف متدربين الأول");return;}
+  downloadText("training-record.txt",trainingText());
+});
+
+/* ================= KPI ================= */
+function updateKpi(){
+  var v=formVals($("#kpiForm"));
+  var inj=+v.kinj||0,hours=+v.khours||0;
+  if(hours<=0){$("#kpiOut").textContent="اكتب ساعات عمل أكبر من صفر";return;}
+  var rate=(inj*1000000/hours);
+  $("#kpiOut").innerHTML="المعدل = <span class='pill r3'>"+rate.toFixed(2)+"</span> لكل مليون ساعة عمل";
+}
+$("#kpiForm").addEventListener("input",updateKpi);updateKpi();
+
+/* ================= SEARCH ================= */
+var searchInput=$("#search");
+searchInput.addEventListener("input",function(){
+  var q=searchInput.value.trim().toLowerCase();
+  var items=$all(".searchable");
+  if(!q){
+    items.forEach(function(el){el.classList.remove("hidden-by-search");});
+    $("#searchCount").textContent="";return;
+  }
+  var shown=0;
+  items.forEach(function(el){
+    var hay=((el.getAttribute("data-search")||"")+" "+el.textContent).toLowerCase();
+    var match=hay.indexOf(q)>-1;
+    el.classList.toggle("hidden-by-search",!match);
+    if(match)shown++;
+  });
+  $("#searchCount").textContent=shown?("لقينا "+shown+" نتيجة"):"مافيش نتائج — جرّب كلمة تانية";
+});
+</script>
+
+<div id="pwaBar" style="position:fixed;inset-inline:12px;bottom:12px;z-index:9999;background:#083f39;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 10px 30px rgba(0,0,0,.25);font-family:system-ui,Tahoma,Arial">
+ <div style="line-height:1.5"><b>📴 تشتغل أوفلاين</b><div id="pwaStatus" style="font-size:13px;opacity:.9">افتحها مرة بالنت، وبعدها من غير نت. بياناتك بتتحفظ على موبايلك.</div></div>
+ <button id="installBtn" style="background:#e86a17;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-weight:800;white-space:nowrap">ثبّت التطبيق</button>
+ <button id="pwaClose" aria-label="إغلاق" style="background:transparent;color:#fff;border:0;font-size:20px">×</button>
+</div>
+<script>
+(function(){
+ const KEY='ahmos_safety_pwa_v1';
+ const status=document.getElementById('pwaStatus');
+ function fields(){return [...document.querySelectorAll('input,select,textarea')].filter(e=>e.type!=='file'&&e.type!=='password')}
+ function save(){try{const d={};fields().forEach((e,i)=>{const k=e.id||e.name||('f'+i);d[k]=(e.type==='checkbox'||e.type==='radio')?e.checked:e.value});localStorage.setItem(KEY,JSON.stringify(d));if(status)status.textContent='✅ اتحفظ على موبايلك — وتشتغل أوفلاين بعد أول فتح.'}catch(e){}}
+ function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');fields().forEach((e,i)=>{const k=e.id||e.name||('f'+i);if(k in d){if(e.type==='checkbox'||e.type==='radio')e.checked=!!d[k];else e.value=d[k];e.dispatchEvent(new Event('change',{bubbles:true}))}})}catch(e){}}
+ document.addEventListener('input',()=>{clearTimeout(window.__ahmosSave);window.__ahmosSave=setTimeout(save,400)});
+ document.addEventListener('change',save);
+ window.addEventListener('beforeunload',save);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load);else load();
+ function net(){if(status)status.textContent=navigator.onLine?'✅ جاهزة أوفلاين — بياناتك على موبايلك.':'📴 إنت أوفلاين دلوقتي — الأداة شغالة وبياناتك محفوظة.'}
+ window.addEventListener('online',net);window.addEventListener('offline',net);net();
+ let deferred=null;const btn=document.getElementById('installBtn');
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;btn.textContent='ثبّت التطبيق'});
+ btn.addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{alert('من قائمة المتصفح اختار: تثبيت التطبيق / إضافة إلى الشاشة الرئيسية')}});
+ document.getElementById('pwaClose').onclick=()=>document.getElementById('pwaBar').remove();
+ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>net()).catch(()=>{}))}
+})();
+</script>
+</body>
+</html>
