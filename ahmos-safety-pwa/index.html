@@ -172,6 +172,27 @@ footer{margin-top:52px;color:var(--muted);font-size:13.5px;text-align:center}
   body.print-sheet section.sheet-host>*:not(.sheet){display:none!important}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+
+/* smart home icon grid */
+.smart-home{margin:18px 0 8px}
+.smart-home h2{font-size:21px;font-weight:900;margin-bottom:4px}
+.smart-home p{margin:0 0 14px;color:var(--muted);font-size:14.5px}
+.icon-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:520px){.icon-grid{grid-template-columns:repeat(2,1fr)}}
+.topic-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:right;background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px 14px;box-shadow:var(--shadow);min-height:132px}
+.topic-card:hover,.topic-card:focus-visible{border-color:var(--brand);outline:2px solid var(--brand);outline-offset:1px}
+.topic-card:active{transform:scale(.98)}
+.topic-icon{font-size:34px;line-height:1.1}
+.topic-title{font-weight:900;font-size:16.5px;line-height:1.4}
+.topic-desc{color:var(--muted);font-size:13px;line-height:1.55}
+.topic-card.card-hidden{display:none}
+.backbar{display:none;position:sticky;top:0;z-index:50;background:var(--bg);padding:10px 0;margin-bottom:6px}
+.backbar button{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:900;font-size:15px}
+body.topic-open .backbar{display:block}
+body.topic-open .smart-home,body.topic-open nav.chips{display:none}
+body:not(.topic-open) .wrap>section{display:none}
+.no-results{display:none;color:var(--muted);font-weight:700;padding:14px 2px}
+@media print{.smart-home,.backbar{display:none!important}body:not(.topic-open) .wrap>section{display:block}}
 </style>
 </head>
 <body>
@@ -195,6 +216,32 @@ footer{margin-top:52px;color:var(--muted);font-size:13.5px;text-align:center}
     <span id="searchCount" aria-live="polite"></span>
   </div>
 
+
+  <div class="backbar no-print"><button type="button" id="backHome">⬅ كل المواضيع</button></div>
+  <div class="smart-home no-print" id="smartHome">
+    <h2>عايز تفهم إيه النهاردة؟ 👇</h2>
+    <p>دوس على أيقونة أي موضوع، هتفتح صفحته بشرحه الكامل: يعني إيه، إمتى تستخدمه، خطواته، مثال من المصنع، وأخطاء شائعة — ومعاه القالب الجاهز. كله شغال أوفلاين.</p>
+    <div class="icon-grid" id="iconGrid">
+<button type="button" class="topic-card" data-topic="permits" data-search="تصاريح العمل ١٠ أنواع: ساخن، مغلق، كهرباء، ارتفاع… تصريح لحام ساخن حفر رفع كهرباء"><span class="topic-icon" aria-hidden="true">📋</span><span class="topic-title">تصاريح العمل</span><span class="topic-desc">١٠ أنواع: ساخن، مغلق، كهرباء، ارتفاع…</span></button>
+<button type="button" class="topic-card" data-topic="hazards" data-search="إرشادات المخاطر ١٢ نوع خطر وازاي تتحكم فيه خطر ميكانيكي كيميائي ضوضاء حرارة"><span class="topic-icon" aria-hidden="true">⚠️</span><span class="topic-title">إرشادات المخاطر</span><span class="topic-desc">١٢ نوع خطر وازاي تتحكم فيه</span></button>
+<button type="button" class="topic-card" data-topic="chemicals" data-search="الكيماويات وSDS نشرة السلامة ١٦ قسم وعلامات GHS sds كيميائي مادة تنر حمض تخزين ملصق"><span class="topic-icon" aria-hidden="true">🧪</span><span class="topic-title">الكيماويات وSDS</span><span class="topic-desc">نشرة السلامة ١٦ قسم وعلامات GHS</span></button>
+<button type="button" class="topic-card" data-topic="risk" data-search="تقييم المخاطر ٥×٥ حاسبة الاحتمالية × الشدة مصفوفة خطر احتمالية شدة تقييم"><span class="topic-icon" aria-hidden="true">📊</span><span class="topic-title">تقييم المخاطر ٥×٥</span><span class="topic-desc">حاسبة الاحتمالية × الشدة</span></button>
+<button type="button" class="topic-card" data-topic="rootcause" data-search="تحليل الأسباب HAZOP وعظمة السمكة وBow-Tie و5 Whys hazop عظمة سمكة bow tie سبب جذري"><span class="topic-icon" aria-hidden="true">🐟</span><span class="topic-title">تحليل الأسباب</span><span class="topic-desc">HAZOP وعظمة السمكة وBow-Tie و5 Whys</span></button>
+<button type="button" class="topic-card" data-topic="incident" data-search="تقرير حادث حادث وشبه حادثة Near Miss حادث إصابة شبه حادثة near miss تحقيق"><span class="topic-icon" aria-hidden="true">🚨</span><span class="topic-title">تقرير حادث</span><span class="topic-desc">حادث وشبه حادثة Near Miss</span></button>
+<button type="button" class="topic-card" data-topic="inspection" data-search="قوائم التفتيش ٥ قوائم جاهزة للجولة تفتيش جولة فحص ملاحظات"><span class="topic-icon" aria-hidden="true">🔍</span><span class="topic-title">قوائم التفتيش</span><span class="topic-desc">٥ قوائم جاهزة للجولة</span></button>
+<button type="button" class="topic-card" data-topic="loto" data-search="العزل LOTO قفل مصادر الطاقة قبل الصيانة عزل قفل طاقة صيانة lockout"><span class="topic-icon" aria-hidden="true">🔒</span><span class="topic-title">العزل LOTO</span><span class="topic-desc">قفل مصادر الطاقة قبل الصيانة</span></button>
+<button type="button" class="topic-card" data-topic="confined" data-search="الأماكن المغلقة خزانات وصوامع وقياس غازات خزان صومعة غاز أكسجين دخول"><span class="topic-icon" aria-hidden="true">🕳️</span><span class="topic-title">الأماكن المغلقة</span><span class="topic-desc">خزانات وصوامع وقياس غازات</span></button>
+<button type="button" class="topic-card" data-topic="height" data-search="العمل على ارتفاع سقالات وحزام ومنع السقوط ارتفاع سقالة سلم حزام سقوط"><span class="topic-icon" aria-hidden="true">🪜</span><span class="topic-title">العمل على ارتفاع</span><span class="topic-desc">سقالات وحزام ومنع السقوط</span></button>
+<button type="button" class="topic-card" data-topic="ppe" data-search="مهمات الوقاية PPE خوذة ونظارة وجوانتي صح خوذة نظارة جوانتي كمامة وقاية"><span class="topic-icon" aria-hidden="true">🦺</span><span class="topic-title">مهمات الوقاية PPE</span><span class="topic-desc">خوذة ونظارة وجوانتي صح</span></button>
+<button type="button" class="topic-card" data-topic="fire" data-search="طفايات الحريق النوع الصح لكل حريق طفاية حريق co2 بودرة رغوة"><span class="topic-icon" aria-hidden="true">🧯</span><span class="topic-title">طفايات الحريق</span><span class="topic-desc">النوع الصح لكل حريق</span></button>
+<button type="button" class="topic-card" data-topic="emergency" data-search="الاستجابة للطوارئ إخلاء ونقطة تجمع وحصر طوارئ إخلاء إنذار تجمع"><span class="topic-icon" aria-hidden="true">🆘</span><span class="topic-title">الاستجابة للطوارئ</span><span class="topic-desc">إخلاء ونقطة تجمع وحصر</span></button>
+<button type="button" class="topic-card" data-topic="firstaid" data-search="إسعافات أولية مرجع سريع: نزيف، حروق، صعق إسعاف نزيف حرق صعق إغماء كسر"><span class="topic-icon" aria-hidden="true">⛑️</span><span class="topic-title">إسعافات أولية</span><span class="topic-desc">مرجع سريع: نزيف، حروق، صعق</span></button>
+<button type="button" class="topic-card" data-topic="toolbox" data-search="حديث السلامة Toolbox Talk قبل الوردية حديث وردية اجتماع توعية"><span class="topic-icon" aria-hidden="true">🗣️</span><span class="topic-title">حديث السلامة</span><span class="topic-desc">Toolbox Talk قبل الوردية</span></button>
+<button type="button" class="topic-card" data-topic="training" data-search="سجل التدريب توثيق المتدربين والنتائج تدريب متدرب سجل حضور"><span class="topic-icon" aria-hidden="true">🎓</span><span class="topic-title">سجل التدريب</span><span class="topic-desc">توثيق المتدربين والنتائج</span></button>
+<button type="button" class="topic-card" data-topic="kpi" data-search="مؤشرات KPI LTIFR وحساب الأداء مؤشر أداء ltifr معدل إصابات"><span class="topic-icon" aria-hidden="true">📈</span><span class="topic-title">مؤشرات KPI</span><span class="topic-desc">LTIFR وحساب الأداء</span></button>
+    </div>
+    <p class="no-results" id="noResults">مافيش موضوع بالكلمة دي — جرّب كلمة تانية زي: لحام، غاز، طفاية.</p>
+  </div>
   <nav class="chips no-print" aria-label="أقسام الأداة">
     <a href="#permits">تصاريح العمل</a><a href="#hazards">إرشادات المخاطر</a><a href="#chemicals">الكيماويات وSDS</a>
     <a href="#risk">تقييم المخاطر ٥×٥</a><a href="#rootcause">تحليل الأسباب HAZOP وعظمة السمكة</a><a href="#incident">تقرير حادث</a><a href="#inspection">قوائم التفتيش</a>
@@ -1480,6 +1527,56 @@ searchInput.addEventListener("input",function(){
  btn.addEventListener('click',async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null}else{alert('من قائمة المتصفح اختار: تثبيت التطبيق / إضافة إلى الشاشة الرئيسية')}});
  document.getElementById('pwaClose').onclick=()=>document.getElementById('pwaBar').remove();
  if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(()=>net()).catch(()=>{}))}
+})();
+</script>
+
+<script>
+/* smart home: icon grid -> topic page */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.topic-card'));
+  var sections={};
+  cards.forEach(function(c){var id=c.getAttribute('data-topic');var sec=document.getElementById(id);if(sec)sections[id]=sec;});
+  function openTopic(id,push){
+    if(!sections[id])return false;
+    Object.keys(sections).forEach(function(k){sections[k].style.display=(k===id?'':'none');});
+    document.body.classList.add('topic-open');
+    var ex=sections[id].querySelector('details.explain'); if(ex)ex.open=true;
+    if(push!==false){try{history.pushState({topic:id},'','#'+id);}catch(e){location.hash=id;}}
+    window.scrollTo({top:0,behavior:'instant' in window?'instant':'auto'});
+    return true;
+  }
+  function goHome(push){
+    document.body.classList.remove('topic-open');
+    Object.keys(sections).forEach(function(k){sections[k].style.display='';});
+    if(push!==false){try{history.pushState({},'',location.pathname+location.search);}catch(e){}}
+    window.scrollTo(0,0);
+  }
+  cards.forEach(function(c){c.addEventListener('click',function(){openTopic(c.getAttribute('data-topic'));});});
+  document.getElementById('backHome').addEventListener('click',function(){goHome();});
+  document.querySelectorAll('nav.chips a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(ev){var id=a.getAttribute('href').slice(1);if(openTopic(id))ev.preventDefault();});
+  });
+  window.addEventListener('popstate',function(){
+    var id=(location.hash||'').slice(1);
+    if(sections[id])openTopic(id,false);else goHome(false);
+  });
+  /* search filters the icon grid (runs after the built-in section search) */
+  var input=document.getElementById('search');
+  if(input){
+    input.addEventListener('input',function(){
+      var q=input.value.trim().toLowerCase();var shown=0;
+      if(document.body.classList.contains('topic-open')&&q)goHome(false);
+      cards.forEach(function(c){
+        var match=!q||c.getAttribute('data-search').toLowerCase().indexOf(q)>-1;
+        c.classList.toggle('card-hidden',!match); if(match)shown++;
+      });
+      document.getElementById('noResults').style.display=(q&&!shown)?'block':'none';
+      var cnt=document.getElementById('searchCount');
+      if(cnt)cnt.textContent=q?(shown?('لقينا '+shown+' موضوع'):'مافيش نتائج'):'';
+    });
+  }
+  var start=(location.hash||'').slice(1);
+  if(sections[start])openTopic(start,false);
 })();
 </script>
 </body>
