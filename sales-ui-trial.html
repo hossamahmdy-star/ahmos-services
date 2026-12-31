@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أحمس — إعلانك يوقف الإصبع | معاينة واجهة</title>
+<meta name="description" content="إعلانات قصيرة وتصميم وأدوات سلامة من حسام حمدي. عينة 8 ثواني قبل الاتفاق.">
+<style>
+:root{--navy:#081426;--navy2:#0B1F3A;--gold:#C9A227;--gold2:#E8C95A;--cream:#F7EFE0;--teal:#128C8C;--ink:#14202e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.7}
+.hero{background:radial-gradient(900px 480px at 85% -10%,#1d3a63 0,transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:56px 20px 44px;text-align:center;overflow:hidden}
+.pills{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pill{border:1px solid #c9a22788;color:var(--gold2);border-radius:999px;padding:2px 14px;font-size:13px;background:#ffffff10}
+h1{font-size:clamp(32px,7.5vw,58px);line-height:1.25;margin:18px auto 10px;max-width:760px}
+h1 b{color:var(--gold2)}
+.hero p{max-width:620px;margin:0 auto 22px;opacity:.93;font-size:17px}
+.btn{display:inline-block;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1405;font-weight:800;text-decoration:none;border-radius:14px;padding:14px 30px;margin:4px;box-shadow:0 8px 24px #c9a22744;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+.stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stat{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:12px 20px;min-width:128px}
+.stat b{display:block;font-size:26px;color:var(--gold2);line-height:1.2}
+.stat span{font-size:13px;opacity:.85}
+.marquee{overflow:hidden;background:var(--gold);color:#1a1405;font-weight:800;padding:8px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}html{scroll-behavior:auto}}
+main{max-width:1000px;margin:0 auto;padding:30px 16px 100px}
+h2{color:var(--navy2);font-size:clamp(22px,4.5vw,30px);margin:40px 0 6px}
+.sub{color:#5a6a7a;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e5dcc4;border-radius:18px;padding:20px;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0b1f3a14}
+.card.hot{border:2px solid var(--gold);position:relative}
+.tag{position:absolute;top:-12px;inset-inline-start:16px;background:var(--gold);color:#1a1405;font-size:12px;font-weight:800;border-radius:999px;padding:1px 12px}
+.card h3{margin:0 0 6px;color:var(--navy2)}
+.price{font-size:30px;font-weight:900;color:var(--teal);line-height:1.3}
+.price small{font-size:14px;color:#5a6a7a;font-weight:600}
+.card a{color:var(--teal);font-weight:800;text-decoration:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.step{background:var(--navy2);color:#fff;border-radius:18px;padding:20px}
+.step b{color:var(--gold2);font-size:22px}
+.note{background:#fff7e0;border:1px solid var(--gold);border-radius:14px;padding:14px 18px;font-size:15px;margin-top:34px}
+footer{text-align:center;padding:26px;color:#5a6a7a;font-size:14px}
+.sticky{position:fixed;bottom:0;inset-inline:0;background:#081426f2;backdrop-filter:blur(6px);padding:12px;text-align:center;z-index:9}
+.sticky a{color:#fff;text-decoration:none;font-weight:800;font-size:16px}
+.sticky b{color:var(--gold2)}
+
+/* ===== UI trial: NumberFlow + Liquid Glass + Motion easing (vanilla, no React) ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+/* Liquid glass: pills, stat cards, sticky bar */
+.pill,.stat,.sticky{
+  background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.22);
+}
+.stat{position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 60px at 20% 0%,rgba(255,255,255,.35),transparent 70%);pointer-events:none}
+.sticky{background:linear-gradient(135deg,rgba(8,20,38,.72),rgba(11,31,58,.55));border-inline:0;border-bottom:0}
+.btn{transition:transform .45s var(--ease-spring),box-shadow .3s var(--ease-out)}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+.btn:active{transform:scale(.97);transition-duration:.08s}
+.card,.step{transition:transform .5s var(--ease-out),box-shadow .5s var(--ease-out),opacity .6s var(--ease-out)}
+/* Scroll reveal (Motion-style) */
+.reveal{opacity:0;transform:translateY(26px)}
+.reveal.in{opacity:1;transform:none}
+/* NumberFlow rolling digits */
+.nf{display:inline-flex;direction:ltr;vertical-align:baseline;font-variant-numeric:tabular-nums}
+.nf-col{display:inline-block;height:1em;overflow:hidden;line-height:1}
+.nf-strip{display:flex;flex-direction:column;transform:translateY(0);transition:transform 1.1s var(--ease-out)}
+.nf-strip span{flex:0 0 1em;height:1em;line-height:1;display:block;text-align:center}
+.nf-sep{display:inline-block}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .nf-strip{transition:none}
+  .btn,.card,.step{transition:none}
+}
+</style></head><body>
+<header class="hero">
+<div class="pills"><span class="pill">أحمس ١</span><span class="pill">حسام حمدي</span><span class="pill">عينة قبل الاتفاق</span><span class="pill">✨ معاينة واجهة جديدة</span></div>
+<h1>إعلانك يوقف الإصبع<br>من <b>أول ثانية</b></h1>
+<p>بنعمل كل حاجة لنشاطك في مكان واحد: إعلانات، تصميم، مواقع، متاجر، سلامة، أدوات وIT. شوف العينة الأول، وبعدين قرر.</p>
+<a class="btn" href="https://wa.me/201277793709?text=%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B9%D9%8A%D9%86%D8%A9%208%20%D8%AB%D9%88%D8%A7%D9%86%D9%8A">اطلب عينة 8 ثواني</a>
+<a class="btn ghost" href="samples.html">شوف العينات</a>
+<a class="btn ghost" href="https://www.linkedin.com/in/hossam-hamdy-4089b412b/" target="_blank" rel="noopener">لينكدإن حسام</a>
+<div class="stats">
+<div class="stat"><b>150 ج</b><span>إعلان 30 ثانية</span></div>
+<div class="stat"><b>20</b><span>أداة قابلة للتجربة</span></div>
+<div class="stat"><b>8 ثواني</b><span>عينة بشعارك</span></div>
+<div class="stat"><b>1,999 ج</b><span>مساعد سلامة للشركة</span></div>
+</div>
+</header>
+<div class="marquee" aria-hidden="true"><div>هوك أول ثانية ✦ صوت مصري ✦ كابشن جاهز ✦ تصميم منيو ✦ مساعد سلامة ✦ قالب ووردبريس ✦ هوك أول ثانية ✦ صوت مصري ✦ كابشن جاهز ✦ تصميم منيو ✦ مساعد سلامة ✦ قالب ووردبريس ✦&nbsp;</div></div>
+<main>
+<h2>الخدمات والأسعار</h2><p class="sub">سعر واضح قبل ما نبدأ، وتعديل واحد داخل السعر.</p>
+<div class="grid">
+<div class="card hot"><span class="tag">الأكثر طلبًا</span><h3>إعلان فيديو 30 ثانية</h3><div class="price">150 <small>جنيه</small></div><p>سكريبت وهوك، صوت مصري، نص على الشاشة وكابشن جاهز للنشر. الدفع مقدمًا.</p></div>
+<div class="card"><h3>فيديو كمية UGC</h3><div class="price">250 <small>جنيه / فيديو</small></div><p>حتى 10 ثواني عند طلب كمية. 20 فيديو أسبوعيًا بـ4,500 جنيه مقدمًا.</p></div>
+<div class="card"><h3>تصميم سوشيال ومنيو</h3><div class="price">5 بـ300 <small>جنيه</small></div><p>هوية موحدة للنشاط: منيو وبوستات وعروض بألوانك وشعارك.</p></div>
+<div class="card"><h3>مساعد سلامة للشركات</h3><div class="price">1,999 <small>جنيه مرة واحدة</small></div><p>نسخة باسم شركتكم: تصاريح وLOTO وأماكن مغلقة وتقارير وExcel. <a href="https://hossamahmdy-star.github.io/ahmos-safety-assistant/">جرّب المساعد ←</a></p></div>
+</div>
+
+<h2>جرّب بنفسك قبل ما تدفع</h2><p class="sub">كل اللي تحت شغال فعلًا، افتح وجرب.</p>
+<div class="grid">
+<div class="card"><h3>🎬 مكتبة العينات</h3><p>إعلان أكل 8 ثواني بصوت مصري، صورة منتج، وتقرير تفتيش إنجليزي تجريبي.</p><a href="samples.html">افتح المكتبة ←</a></div>
+<div class="card"><h3>🧰 20 أداة أحمس</h3><p>تقرير سلامة بصوتك، منيو بيكلم بـQR، عرض سعر في دقيقة، فاتورة وعربون وبنك هوكات.</p><a href="ideas.html">جرّب الأدوات ←</a></div>
+<div class="card"><h3>📝 تقارير سلامة إنجليزية</h3><p>اكتب طلبك بالعربي، ويطلع تقرير HSE إنجليزي جاهز للطباعة أو Word.</p><a href="https://hossamahmdy-star.github.io/ahmos-safety-assistant/reports.html">افتح الأداة ←</a></div>
+<div class="card"><h3>🛒 قالب ووردبريس ووكومرس</h3><p>قالب Ahmos Store عربي RTL: متجر وسلة ودفع ونموذج طلب خدمة.</p><a href="https://github.com/hossamahmdy-star/ahmos-services/tree/main/wordpress/ahmos-store">شوف القالب ←</a></div>
+<div class="card"><h3>🎨 جرافيك وهوية</h3><p>هوية بصرية وبطاقة أعمال وسوشيال ومنيو، بملفات مصدر قابلة للتعديل.</p><a href="https://github.com/hossamahmdy-star/ahmos-services/tree/main/design-it">شوف الشغل ←</a></div>
+<div class="card"><h3>🖥️ خدمات IT</h3><p>قوالب فحص أجهزة وشبكات صغيرة وأمن أساسي وتذاكر دعم ونسخ احتياطي 3-2-1.</p><a href="https://github.com/hossamahmdy-star/ahmos-services/tree/main/design-it">شوف الحزمة ←</a></div>
+</div>
+
+<h2>مهارات تصميم وتطوير المواقع</h2><p class="sub">شغل مبني ومختبر محليًا، وحدوده مكتوبة بصراحة تحت.</p>
+<div class="grid">
+<div class="card"><h3>🎨 فرونت إند</h3><p>واجهات عربية RTL متجاوبة للموبايل: صفحات بيع وخدمات وعينات، بأزرار واتساب وروابط واضحة.</p></div>
+<div class="card"><h3>⚙️ باك إند</h3><p>API لطلبات الخدمة مع تحقق وصلاحيات وسجل تدقيق ونسخ احتياطي، مختبر محليًا من الطرف للطرف.</p></div>
+<div class="card"><h3>🛒 ووردبريس / ووكومرس</h3><p>قالب Ahmos Store عربي RTL للمتجر والسلة وإتمام الطلب ونموذج طلب خدمة.</p><a href="https://github.com/hossamahmdy-star/ahmos-services/tree/main/wordpress/ahmos-store">شوف القالب ←</a></div>
+<div class="card"><h3>🗄️ MySQL</h3><p>مخطط قاعدة بيانات للعملاء والطلبات والخدمات والمدفوعات والمتابعة، وربط الباك إند بها مع SQLite احتياطي.</p></div>
+</div>
+
+<h2>تسعيرة تصميم المواقع</h2><p class="sub">أسعار بداية واقعية، والسعر النهائي يتأكد حسب النطاق والمحتوى والمزايا قبل التنفيذ. العربون 50% قبل الشغل، والباقي قبل التسليم النهائي.</p>
+<div class="grid">
+<div class="card"><h3>صفحة هبوط</h3><div class="price">تبدأ من 1,999 <small>جنيه</small></div><p>صفحة عربية متجاوبة لعرض منتج أو خدمة، بأزرار واتساب ونموذج طلب بسيط.</p></div>
+<div class="card hot"><span class="tag">للشركات</span><h3>موقع شركة</h3><div class="price">يبدأ من 4,999 <small>جنيه</small></div><p>صفحات تعريف وخدمات وتواصل، فرونت إند عربي RTL وربط واتساب وخرائط عند توفر البيانات.</p></div>
+<div class="card"><h3>متجر ووكومرس</h3><div class="price">يبدأ من 7,999 <small>جنيه</small></div><p>ووردبريس وووكومرس: منتجات وسلة وإتمام طلب، وضبط الدفع والشحن حسب حسابات صاحب المتجر.</p></div>
+</div>
+<p class="sub">تكاليف خارجية تقريبية بأسعار ديسمبر 2026: دومين حوالي 799 جنيه، استضافة من 1,990 إلى 4,187 جنيه، ومتجر حوالي 9,388 جنيه تقريبًا. دي أسعار شركات خارجية تتأكد قبل الشراء، والاستضافة والدومين وبوابات الدفع والصور المدفوعة على حساب العميل وباسمه ولا تُشترى إلا بموافقته. المحتوى والصور والشعار من العميل، وأي مزايا إضافية أو باك إند/MySQL مخصص يتسعر حسب النطاق.</p>
+
+<h2>إزاي بنشتغل</h2><p class="sub">ثلاث خطوات، من غير لف.</p>
+<div class="steps">
+<div class="step"><b>1. عينة الأول</b><p>عينة 8 ثواني بشعار نشاطك قبل أي اتفاق كبير.</p></div>
+<div class="step"><b>2. عربون واضح</b><p>50% قبل الشغل، والباقي قبل النسخة النظيفة النهائية.</p></div>
+<div class="step"><b>3. تسليم جاهز</b><p>فيديو وكابشن وأول تعليق، كل حاجة جاهزة للنشر من موبايلك.</p></div>
+</div>
+
+<p class="note"><b>بصراحة:</b> الأدوات قوالب محلية للتجربة والتشغيل، مش ذكاء حر ولا اعتماد رسمي، وقالب الووردبريس لسه ما اتجربش على استضافة حية، والباك إند وMySQL مختبرين محليًا وبالمحاكاة ولسه ما اتنشروش على خادم حي. الأسعار للخدمات المذكورة، وأي نطاق أكبر يتسعر قبل التنفيذ. مفيش وعد بمبيعات أو مشاهدات — الشغل بيتقاس برسائل العملاء والنتائج الفعلية.</p>
+</main>
+<footer>أحمس ١ — حسام حمدي · واتساب 01277793709 · <a href="https://www.linkedin.com/in/hossam-hamdy-4089b412b/" target="_blank" rel="noopener">لينكدإن</a></footer>
+<div class="sticky"><a href="https://wa.me/201277793709">عايز عينة؟ <b>كلمنا واتساب 01277793709</b></a></div>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // --- NumberFlow: wrap digits in .stat b and .price (first text node numbers) ---
+  function rollify(el){
+    // walk text nodes, replace digit runs (incl commas) with rolling columns
+    var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(node){
+      if(!/[0-9]/.test(node.nodeValue))return;
+      var frag=document.createDocumentFragment();
+      node.nodeValue.split(/([0-9][0-9,]*)/).forEach(function(part){
+        if(/^[0-9][0-9,]*$/.test(part)){
+          var nf=document.createElement('span');nf.className='nf';nf.setAttribute('aria-label',part);
+          part.split('').forEach(function(ch){
+            if(ch===','){var sep=document.createElement('span');sep.className='nf-sep';sep.textContent=',';nf.appendChild(sep);return;}
+            var col=document.createElement('span');col.className='nf-col';col.setAttribute('aria-hidden','true');
+            var strip=document.createElement('span');strip.className='nf-strip';
+            for(var d=0;d<=9;d++){var sp=document.createElement('span');sp.textContent=d;strip.appendChild(sp);}
+            strip.dataset.target=ch;col.appendChild(strip);nf.appendChild(col);
+          });
+          frag.appendChild(nf);
+        }else if(part){frag.appendChild(document.createTextNode(part));}
+      });
+      node.parentNode.replaceChild(frag,node);
+    });
+  }
+  document.querySelectorAll('.stat b,.price').forEach(rollify);
+  function spin(scope){
+    scope.querySelectorAll('.nf-strip').forEach(function(strip,i){
+      var t=+strip.dataset.target;
+      if(reduced){strip.style.transform='translateY(-'+t+'em)';return;}
+      strip.style.transitionDelay=(i*70)+'ms';
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        strip.style.transform='translateY(-'+t+'em)';
+      });});
+    });
+  }
+  // --- Reveal + spin when visible ---
+  var revealEls=document.querySelectorAll('.card,.step,h2,.note');
+  if(!reduced)revealEls.forEach(function(el,i){el.classList.add('reveal');el.style.transitionDelay=((i%3)*80)+'ms';});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.classList.add('in');spin(e.target);io.unobserve(e.target);
+    });
+  },{threshold:.25});
+  revealEls.forEach(function(el){io.observe(el);});
+  // hero stats spin on load
+  var hero=document.querySelector('.stats');
+  if(hero){var io2=new IntersectionObserver(function(en){if(en[0].isIntersecting){spin(hero);io2.disconnect();}},{threshold:.3});io2.observe(hero);}
+  // safety: never leave digits at 0 or cards hidden if observer misses
+  setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});spin(document.body);},3500);
+})();
+</script>
+</body></html>
